@@ -1,14 +1,9 @@
 // React
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 // Material Ui
-import {
-    IconButton,
-    TextField,
-    Button,
-    CardActions,
-    Container,
-} from "@mui/material";
+import { Box, Button, IconButton, Typography } from "@mui/material";
 
 // Mui Icons
 import AddIcon from "@mui/icons-material/Add";
@@ -20,6 +15,7 @@ import PropTypes from "prop-types";
 /* Imports */
 
 const ItemsCounter = ({ initial, OnAdd }) => {
+    const { t } = useTranslation();
     const [count, setCount] = useState(initial);
 
     const remove = () => {
@@ -29,41 +25,53 @@ const ItemsCounter = ({ initial, OnAdd }) => {
     };
 
     const add = () => {
-        if (count >= 1) {
-            setCount(count + 1);
-        }
+        setCount(count + 1);
     };
 
     return (
-        <section>
-            <div>
-                <IconButton onClick={remove}>
-                    <RemoveIcon fontSize='large' />
+        <Box
+            sx={{
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                gap: 2,
+            }}>
+            <Box
+                sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    border: "1px solid",
+                    borderColor: "divider",
+                    borderRadius: 999,
+                    px: 0.5,
+                }}>
+                <IconButton
+                    aria-label="decrease quantity"
+                    onClick={remove}>
+                    <RemoveIcon fontSize="small" />
                 </IconButton>
 
-                <TextField
-                    id='filled-basic'
-                    label='Quantity'
-                    variant='filled'
-                    value={count}
-                    className='quantity-textfield'
-                />
+                <Typography
+                    component="span"
+                    sx={{ minWidth: 32, textAlign: "center", fontWeight: 600 }}>
+                    {count}
+                </Typography>
 
-                <IconButton onClick={add}>
-                    <AddIcon fontSize='large' />
+                <IconButton
+                    aria-label="increase quantity"
+                    onClick={add}>
+                    <AddIcon fontSize="small" />
                 </IconButton>
+            </Box>
 
-                <Container className='quantity-selector-container'>
-                    <CardActions>
-                        <Button
-                            variant='contained'
-                            onClick={() => OnAdd(count)}>
-                            Add to cart
-                        </Button>
-                    </CardActions>
-                </Container>
-            </div>
-        </section>
+            <Button
+                variant="contained"
+                color="secondary"
+                size="large"
+                onClick={() => OnAdd(count)}>
+                {t("product.addToCart")}
+            </Button>
+        </Box>
     );
 };
 

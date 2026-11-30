@@ -1,8 +1,8 @@
-// React Router Dom
+import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 
 // Material Ui
-import { IconButton, InputBase } from "@mui/material";
+import { Box, IconButton, InputBase } from "@mui/material";
 
 // Icons
 import CloseIcon from "@mui/icons-material/Close";
@@ -11,6 +11,7 @@ import SearchIcon from "@mui/icons-material/Search";
 /* Imports */
 
 const Searcher = () => {
+    const { t } = useTranslation();
     const [searchParams, setSearchParams] = useSearchParams();
     const query = searchParams.get("q") || "";
 
@@ -28,28 +29,38 @@ const Searcher = () => {
     };
 
     return (
-        <div className="search">
-            <div className="search-icon-wrapper">
-                <SearchIcon />
-            </div>
+        <Box
+            sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: 0.5,
+                height: 40,
+                px: 1.5,
+                borderRadius: 999,
+                bgcolor: "#f3f1ec",
+            }}>
+            <SearchIcon
+                fontSize="small"
+                sx={{ color: "text.secondary" }}
+            />
 
             <InputBase
-                placeholder="Search…"
-                inputProps={{ "aria-label": "search products" }}
-                className="input-base"
+                placeholder={t("nav.searchPlaceholder")}
+                inputProps={{ "aria-label": t("nav.searchPlaceholder") }}
+                sx={{ flex: 1, fontSize: 14 }}
                 value={query}
                 onChange={(event) => updateQuery(event.target.value)}
             />
 
             {query && (
                 <IconButton
-                    aria-label="Clear search"
+                    aria-label={t("nav.clearSearch")}
                     size="small"
                     onClick={() => updateQuery("")}>
                     <CloseIcon fontSize="small" />
                 </IconButton>
             )}
-        </div>
+        </Box>
     );
 };
 

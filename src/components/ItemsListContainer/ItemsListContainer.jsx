@@ -1,5 +1,6 @@
 // React
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 
 // React Router Dom
 import { useParams, useSearchParams } from "react-router-dom";
@@ -22,6 +23,7 @@ const normalize = (value) =>
         .replace(/[\u0300-\u036f]/g, "");
 
 const ItemsListContainer = () => {
+    const { t } = useTranslation();
     const { categoryId } = useParams();
     const [searchParams, setSearchParams] = useSearchParams();
     const { data = [], isLoading, isError, error } = useProducts();
@@ -70,7 +72,7 @@ const ItemsListContainer = () => {
         return (
             <Box sx={{ py: 6, textAlign: "center" }}>
                 <Typography variant="h6">
-                    We could not load the products.
+                    {t("products.loadError")}
                 </Typography>
                 <Typography color="text.secondary">
                     {error?.message}
@@ -88,9 +90,11 @@ const ItemsListContainer = () => {
 
             {!isLoading && filteredProducts.length === 0 && (
                 <Box sx={{ py: 6, textAlign: "center" }}>
-                    <Typography variant="h6">No products found</Typography>
+                    <Typography variant="h6">
+                        {t("products.empty")}
+                    </Typography>
                     <Typography color="text.secondary">
-                        Try another search term or category.
+                        {t("products.emptyHint")}
                     </Typography>
                 </Box>
             )}
@@ -107,7 +111,9 @@ const ItemsListContainer = () => {
                     <Typography
                         variant="body2"
                         color="text.secondary">
-                        {filteredProducts.length} products
+                        {t("home.productsCount", {
+                            count: filteredProducts.length,
+                        })}
                     </Typography>
 
                     {pageCount > 1 && (
@@ -116,6 +122,7 @@ const ItemsListContainer = () => {
                             page={page}
                             onChange={handlePageChange}
                             color="primary"
+                            shape="rounded"
                         />
                     )}
                 </Box>

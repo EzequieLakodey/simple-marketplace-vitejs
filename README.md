@@ -1,193 +1,197 @@
-# 🛒 BoombleGoom Ecommerce
+# Simple Marketplace
 
-Ecommerce personal de **BoombleGoom**: un marketplace donde las personas pueden
-comprar y vender productos físicos, servicios y productos digitales por internet.
-Este es el frente de usuario (frontend) del proyecto, construido con **React 18**,
-**Vite**, **Material-UI (MUI)** y **Firebase** como backend.
+A modern e-commerce demo built as a portfolio project with **React 18**, **Vite**, **Material UI**, **Firebase** and **Stripe**.
 
-> Desarrollado como proyecto universitario / portfolio personal. El creador es
-> Ezequiel (ella.webdeveloper@gmail.com), developer full stack en formación.
-
----
-
-## ✨ ¿Qué hace?
-
-- **Catálogo de productos**: listado en grid con cards, filtrado por categoría y
-  búsqueda. Cada producto tiene ficha de detalle con imágenes, precio, descripción
-  y botón de agregar al carrito.
-- **Carrito de compras**: persistente en `localStorage`, con capacidad de
-  incrementar / decrementar cantidades y botón de checkout.
-- **Formulario de pedido** (`OrderForm`): captura de datos del cliente (nombre,
-  email, dirección) usando **Formik** con validación **Yup** (campos obligatorios,
-  formato de email, longitud de texto).
-- **Autenticación**: login y registro con **Auth0** (`@auth0/auth0-react`). El
-  usuario logueado ve opciones de cierre de sesión y sus datos de perfil.
-- **Panel de usuario** (`UserData`): muestra la información almacenada y permite
-  actualizar los datos personales.
-- **Navegación lateral** (`Navigator`): acceso rápido a Inicio, Catálogo, Carrito,
-  Pedidos y Perfil, con rutas protegidas.
-- **Estado global**: carrito y usuario gestionados mediante **React Context** (Cart
-  Context + TanStack Query para fetching de productos).
-- **Consultas optimizadas**: **TanStack React Query** (`useQuery`, `useMutation`)
-  para obtener productos de Firestore con paginación y filtrado por categoría.
+> **Live demo:** https://simple-marketplace-tyyp.vercel.app/
+>
+> **Demo account:** `demo@simple-marketplace.dev` / `Demo1234!`
+>
+> Stripe runs in **test mode**: use card `4242 4242 4242 4242`, any future date and any CVC.
 
 ---
 
-## 🧱 Stack técnico
+## About
 
-| Tecnología | Uso |
+Simple Marketplace is a full front-end e-commerce flow: a real product catalog stored in Firestore, authentication, a persistent cart, bilingual UI (ES/EN) and a Stripe Checkout payment flow with orders persisted in Firestore.
+
+The project is intentionally focused on the client side plus a small serverless layer for payments. It is not a production business; it is a showcase of architecture, UX and code quality.
+
+## Features
+
+- **Catalog** with 24 products, local WebP images and graceful image fallbacks.
+- **Search** by title, description and category (`?q=`), accent-insensitive.
+- **Category filters** derived from the catalog.
+- **Pagination** with URL state (`?page=`), skeletons and empty states.
+- **Cart** persisted in `localStorage` with quantity controls and totals.
+- **Authentication** with Firebase Auth (email/password) and protected routes.
+- **Checkout** with shipping details and **Stripe Checkout** (test mode).
+- **Orders** stored in Firestore after the payment is verified.
+- **Bilingual UI** (English / Spanish) with automatic detection and persistence.
+- **Responsive** layout with a custom MUI theme.
+- **Quality**: ESLint, lazy-loaded routes, code splitting and accessible labels.
+
+## Tech stack
+
+| Layer | Technology |
 |---|---|
-| **React 18** | Librería principal de UI (funciones + hooks) |
-| **Vite** | Bundler y servidor de desarrollo (HMR rápido) |
-| **Material-UI (MUI) v5** | Componentes de interfaz (buttons, grids, dialogs, etc.) |
-| **React Router DOM v6** | Rutas protegidas y navegación SPA |
-| **TanStack React Query v4** | Fetch y caché de productos en Firestore |
-| **Formik v2** + **Yup v1** | Formularios y validación en OrderForm |
-| **Auth0** | Autenticación de usuarios (login/registro/logout) |
-| **Firebase Firestore** | Base de datos NoSQL para productos y pedidos |
-| **localStorage** | Persistencia del carrito de compras en el cliente |
-| **SCSS** | Estilo modular (variables, anidación) en `src/scss/` |
-| **ESLint** | Configurado con `eslint-plugin-react` y `eslint-plugin-react-hooks` |
+| UI | React 18, Material UI v5, Emotion |
+| Build | Vite 4 |
+| Routing | React Router v6 |
+| Data fetching | TanStack React Query v4 |
+| Forms | Formik + Yup |
+| Backend | Firebase (Firestore + Authentication) |
+| Payments | Stripe Checkout (serverless functions on Vercel) |
+| i18n | i18next + react-i18next |
+| Tooling | ESLint, Sass, Firebase Admin SDK (scripts) |
 
----
-
-## 📁 Estructura
+## Architecture
 
 ```
-boomblegoom-ecommerce/
-├── .gitignore                  # Ignora node_modules/, .env/, dist/
-├── index.html                  # Punto de entrada HTML
-├── package.json                # Dependencias y scripts
-├── vite.config.js              # Config de Vite (React plugin, aliases)
-├── .eslintrc.cjs               # Linting config
-├── README.md                   # Este archivo
-└── src/
-    ├── main.jsx               # Entry point: Router + Context + Provider
-    ├── App.jsx                # Layout: Router + Routes + CartProvider
-    ├── App.scss               # Import principal SCSS
-    ├── main.scss              # Variables y mixins globales
-    ├── pages/
-    │   ├── Home/Home.jsx      # Página principal con catálogo
-    │   ├── ItemDetail/ItemDetail.jsx  # Ficha de producto
-    │   ├── Cart/Cart.jsx      # Carrito de compras
-    │   ├── OrderForm/OrderForm.jsx  # Formulario de pedido
-    │   └── User/UserData.jsx      # Panel de usuario
-    ├── components/
-    │   ├── Navigator/Navigator.jsx  # Menú lateral y rutas
-    │   └── ... (otros componentes puros)
-    ├── context/
-    │   ├── Cart/CartContext.jsx       # Contexto del carrito (localStorage)
-    │   └── ... (otros contextos)
-    ├── pages/ItemsCategories/ItemsCateogries.jsx  # Catálogo por categoría
-    ├── scss/                    # Archivos SCSS parciales
-    ├── utils/                 # Funciones auxiliares (si las hay)
-    └── firebase/              # Configuración inicial de Firebase (api keys)
+.
+├── api/                      # Vercel serverless functions
+│   ├── create-checkout-session.js
+│   └── verify-session.js
+├── public/
+│   ├── products/             # Self-hosted product images (WebP)
+│   └── favicon.svg
+├── scripts/                  # Admin scripts (run locally)
+│   ├── products.json         # Seed catalog
+│   ├── seed-products.mjs
+│   ├── download-images.mjs
+│   ├── create-demo-user.mjs
+│   └── deploy-rules.mjs
+├── src/
+│   ├── components/
+│   ├── context/              # Auth + Cart providers
+│   ├── i18n/                 # Locales and i18next setup
+│   ├── pages/
+│   ├── theme/                # MUI theme and design tokens
+│   └── utils/firebase/       # Firebase client config
+├── firestore.rules
+├── firebase.json
+├── vercel.json
+└── main.jsx
 ```
 
----
+### Data model (Firestore)
 
-## 🚀 Clonar y preparar
+- `products/{id}` — `title`, `price`, `description`, `category`, `image`, `stock`, `rating`.
+- `users/{uid}` — `displayName`, `email`, `createdAt` (never passwords).
+- `orders/{id}` — `userId`, `items[]`, `total`, `customer`, `stripeSessionId`, `status`, `createdAt`.
 
-Requisitos: **Node.js 18+** y **npm** (o yarn/pnpm).
+Security rules (`firestore.rules`):
+
+- `products`: public read, no client writes (seeding uses the Admin SDK).
+- `users`: only the owner can read/update; no password fields.
+- `orders`: authenticated users can create/read their own orders.
+
+## Getting started
+
+### 1. Requirements
+
+- Node.js 18+
+- A Firebase project with **Firestore** and **Email/Password** auth enabled
+- A Stripe account (test mode) for the checkout flow
+
+### 2. Install
 
 ```bash
-# 1. Clonar
-git clone https://github.com/EzequieLakodey/boomblegoom-ecommerce.git
-cd boomblegoom-ecommerce
-
-# 2. Instalar dependencias
 npm install
-
-# 3. Configurar Firebase
-# --------------------
-# Crear una cuenta en https://firebase.google.com y un proyecto nuevo.
-# En la consola de Firebase: Authentication → Email/Password y Firestore Database.
-# Copiar la configuración de firebaseConfig y pegarla en src/firebase/init.jsx
-# (o el archivo que corresponda; este proyecto usa las credenciales en el
-# código cliente, propio de la modalidad educativa/copia local).
-
-# 4. Poner en marcha
-npm run dev          # Vite: http://localhost:5173
-npm run build        # Vite build a ./dist
-npm run preview      # Servir build en localhost:4173
 ```
 
-### Configuración de Firebase (pasos detallados)
+### 3. Environment variables
 
-1. Íntevate a la [Firebase Console](https://console.firebase.google.com/).
-2. Crear un nuevo proyecto (nombre: `boomblegoom` o el que prefieras).
-3. En **Authentication**, agregar proveedor **Email/Password**.
-4. En **Firestore Database**, crear base de datos en modo "Modo prueba" y
-   región elegida.
-5. Ir a **Configuración del proyecto** → **SDK web** y copiar el objeto
-   `firebaseConfig` que incluye `apiKey`, `authDomain`, `projectId`, `storageBucket`,
-   `messagingSenderId`, `appId`.
-6. Pegar ese objeto en el archivo `src/firebase/init.jsx` (o crear si no existe),
-   quedando algo como:
+Copy `.env.example` to `.env` and fill in the values:
 
-```js
-import { initializeApp } from "firebase/app";
-import { getFirestore } from "firebase/firestore";
-import { getAuth } from "firebase/auth";
-
-const firebaseConfig = {
-  apiKey: "TU_API_KEY_AQUÍ",
-  authDomain: "TU_PROYECTO.firebaseapp.com",
-  projectId: "TU_PROYECTO",
-  storageBucket: "TU_PROYECTO.appspot.com",
-  messagingSenderId: "TU_MESSAGING_SENDER_ID",
-  appId: "TU_APP_ID_AQUÍ"
-};
-
-const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app);
-export const auth = getAuth(app);
+```bash
+cp .env.example .env
 ```
 
-> Nota: Este proyecto almacena las credenciales de Firebase en el frontend
-> (propia de la modalidad educativa). En producción se recomienda usar las
-> funciones server-side de Firebase o un backend propio para proteger las keys.
+```env
+VITE_FIREBASE_API_KEY=
+VITE_FIREBASE_AUTH_DOMAIN=
+VITE_FIREBASE_PROJECT_ID=
+VITE_FIREBASE_STORAGE_BUCKET=
+VITE_FIREBASE_MESSAGING_SENDER_ID=
+VITE_FIREBASE_APP_ID=
 
----
+# Server-side only (never prefix with VITE_)
+STRIPE_SECRET_KEY=
+PUBLIC_SITE_URL=
+```
 
-## 🔌 Rutas (React Router DOM v6)
+> `VITE_*` variables are inlined at build time. The Stripe secret is only read by the serverless functions.
 
-| Ruta | Componente | Descripción |
-|---|---|---|
-| `/` | `Home` | Catálogo principal, filtrado y búsqueda |
-| `/page/:pageNum` | `Home` | Paginación opcional (número de página) |
-| `/category/:categoryId` | `Home` | Filtrar productos por categoría |
-| `/cart` | `Cart` | Ver y modificar carrito |
-| `/order` | `OrderForm` | Formulario de datos del cliente |
-| `/user` | `UserData` | Datos y perfil del usuario logueado |
+### 4. Seed the catalog and rules
 
----
+The seed scripts use a Firebase **service account** (Project settings → Service accounts). Keep the JSON file **outside the repository**, for example at `~/.config/simple-marketplace/service-account.json`, and export its path:
 
-## 🔌 API / Puntos de integración
+```bash
+export GOOGLE_APPLICATION_CREDENTIALS="$HOME/.config/simple-marketplace/service-account.json"
 
-- **Firestore colecciones**:
-  - `productos`: documentos con `id`, `nombre`, `categoria`, `precio`, `imagen`,
-    `descripción`, `stock`.
-  - `pedidos`: documentos auto-generados con `id`, `usuario`, `productos[]`,
-    `total`, `fecha`, `estado`.
-- **Auth0** gestiona el login/logout; el contexto de usuario está disponible en
-  todo el árbol mediante `useAuth0()`.
+npm run images:download   # download product images into public/products
+npm run seed              # reset + seed the products collection
+npm run seed:demo         # optional: create the demo account
+npm run deploy:rules      # deploy firestore.rules through the Rules API
+```
 
----
+Add your domains under **Firebase Authentication → Settings → Authorized domains** (`localhost` and your Vercel domain).
 
-## 🗺️ Roadmap / ideas futuras
+### 5. Run locally
 
-- [ ] Migrar Auth0 a Firebase Auth nativo o a un backend propio con JWT.
-- [ ] Implementar carrito persistente en Firestore en lugar de `localStorage`.
-- [ ] Agregar pasarela de pago (Stripe / PayPal) en el flujo de `OrderForm`.
-- [ ] Añadir carrusel de imágenes en `ItemDetail` con zoom.
-- [ ] Hacer el diseño 100% responsive para móvil (ya es responsive pero probar
-  en dispositivos reales).
-- [ ] Añadir tests unitarios con React Testing Library.
-- [ ] Migrar a React 19 / Vite 5 y aprovechar las nuevas features.
+```bash
+npm run dev
+```
 
----
+The Vite dev server does not run the `api/` functions. To test the Stripe flow locally use the Vercel CLI:
 
-## 📄 Licencia
+```bash
+npx vercel dev
+```
 
-Sin licencia definida todavía. Uso educativo / portfolio personal.
+## Scripts
+
+| Script | Description |
+|---|---|
+| `npm run dev` | Start Vite dev server |
+| `npm run build` | Production build |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Run ESLint |
+| `npm run seed` | Reset and seed `products` in Firestore |
+| `npm run images:download` | Download catalog images into `public/products` |
+| `npm run seed:demo` | Create/update the demo user |
+| `npm run deploy:rules` | Deploy Firestore security rules |
+
+## Deployment
+
+The app is deployed on **Vercel**:
+
+1. Import the repository in Vercel.
+2. Install command: `npm install`. Build command: `npm run build`.
+3. Add the environment variables in **Production** and **Preview**:
+   - all `VITE_FIREBASE_*`
+   - `STRIPE_SECRET_KEY`
+   - optional `PUBLIC_SITE_URL` (e.g. `https://simple-marketplace-tyyp.vercel.app`)
+4. `vercel.json` adds the SPA rewrite and keeps `/api/*` as serverless functions.
+5. Add the Vercel domain to Firebase **Authorized domains**.
+
+### Payment flow
+
+1. The checkout form posts the cart to `POST /api/create-checkout-session`.
+2. The function validates prices against Firestore and creates a Stripe Checkout Session.
+3. Stripe redirects back to `/checkout/success?session_id=...`.
+4. `/api/verify-session` confirms the payment; the authenticated client stores the order in Firestore and clears the cart.
+
+No Stripe webhook is required for this demo.
+
+## Roadmap
+
+- [ ] Order history page for authenticated users.
+- [ ] Admin panel for product management.
+- [ ] Automated tests (Vitest + React Testing Library).
+- [ ] Stripe webhook for server-side order creation.
+- [ ] Image zoom / gallery on the product detail page.
+
+## License
+
+ISC. Portfolio project by [Ezequiel](mailto:ela.webdeveloper@gmail.com).

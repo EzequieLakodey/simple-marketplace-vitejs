@@ -1,4 +1,4 @@
-// React Router Dom
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
 // Material Ui
@@ -9,6 +9,7 @@ import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import { useCart } from "../../../../context/Cart/CartContext";
 
 const CartButton = () => {
+    const { t } = useTranslation();
     const { cartCount } = useCart();
     const navigate = useNavigate();
 
@@ -18,12 +19,9 @@ const CartButton = () => {
             color="secondary"
             overlap="circular">
             <IconButton
-                aria-label={`Cart with ${cartCount} items`}
+                aria-label={t("nav.cart")}
                 onClick={() => navigate("/cart")}>
-                <ShoppingCartIcon
-                    sx={{ color: "rgba(255,255,255,0.85)" }}
-                    className="cart-icon"
-                />
+                <ShoppingCartIcon sx={{ color: "text.primary" }} />
             </IconButton>
         </Badge>
     );

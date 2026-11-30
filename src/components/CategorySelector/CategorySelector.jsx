@@ -1,14 +1,12 @@
-// Router Dom
+import { useTranslation } from "react-i18next";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 
 // Material Ui
 import {
-    Container,
     FormControl,
     InputLabel,
     MenuItem,
     Select,
-    Typography,
 } from "@mui/material";
 
 // Data Hook
@@ -21,6 +19,7 @@ const formatCategory = (category) =>
         .join(" ");
 
 const CategorySelector = () => {
+    const { t } = useTranslation();
     const { data: categories = [] } = useCategories();
     const { categoryId } = useParams();
     const [searchParams] = useSearchParams();
@@ -30,56 +29,34 @@ const CategorySelector = () => {
     const handleCategoryChanger = (category) => {
         const query = searchParams.get("q");
         const search = query ? `?q=${encodeURIComponent(query)}` : "";
-        const pathname =
-            category === "All" ? "/" : `/category/${category}`;
+        const pathname = category === "All" ? "/" : `/category/${category}`;
 
         navigateToPage(`${pathname}${search}`);
     };
 
     return (
-        <div>
-            <FormControl className="category-selector-container">
-                <InputLabel>Category</InputLabel>
+        <FormControl sx={{ minWidth: 220 }}>
+            <InputLabel id="category-label">{t("nav.category")}</InputLabel>
 
-                <Select
-                    sx={{
-                        textAlign: "center",
-                    }}
-                    label="Category"
-                    value={selectedCategory}
-                    onChange={(event) => {
-                        handleCategoryChanger(event.target.value);
-                    }}>
+            <Select
+                labelId="category-label"
+                label={t("nav.category")}
+                size="small"
+                value={selectedCategory}
+                onChange={(event) => {
+                    handleCategoryChanger(event.target.value);
+                }}>
+                <MenuItem value="All">{t("nav.all")}</MenuItem>
+
+                {categories.map((category) => (
                     <MenuItem
-                        className="category-selector-options"
-                        value={"All"}
-                        key="menu-item-all">
-                        <Container disableGutters>
-                            <Typography
-                                component={"h3"}
-                                variant="inherit">
-                                All
-                            </Typography>
-                        </Container>
+                        key={category}
+                        value={category}>
+                        {formatCategory(category)}
                     </MenuItem>
-
-                    {categories.map((category) => (
-                        <MenuItem
-                            key={`menu-item-${category}`}
-                            className="category-selector-options"
-                            value={category}>
-                            <Container disableGutters>
-                                <Typography
-                                    component={"h3"}
-                                    variant="inherit">
-                                    {formatCategory(category)}
-                                </Typography>
-                            </Container>
-                        </MenuItem>
-                    ))}
-                </Select>
-            </FormControl>
-        </div>
+                ))}
+            </Select>
+        </FormControl>
     );
 };
 

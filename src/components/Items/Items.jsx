@@ -1,11 +1,11 @@
-// Router Dom
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
 // Material Ui
 import {
+    Box,
     Button,
     Card,
-    CardActionArea,
     CardContent,
     CardMedia,
     Typography,
@@ -21,9 +21,10 @@ import PropTypes from "prop-types";
 /* Imports */
 
 const Item = ({ producto }) => {
+    const { t } = useTranslation();
     const navigateToPage = useNavigate();
     const { AddItemsToCart } = useCart();
-    const { id, title, price, image, rating } = producto;
+    const { id, title, price, image, category, rating } = producto;
 
     const handleAddToCart = (event) => {
         event.stopPropagation();
@@ -32,77 +33,103 @@ const Item = ({ producto }) => {
 
     return (
         <Grid
-            className="items-card-container"
             xs={12}
-            sm={4}
-            xl={3}>
+            sm={6}
+            md={4}
+            lg={3}>
             <Card
                 onClick={() => navigateToPage(`/item/${id}`)}
-                className="card-item"
-                sx={{ m: 0, p: 0 }}>
-                <Grid
-                    container
-                    direction={"column"}
-                    className="card-content-container">
-                    <CardActionArea className="item-action-area">
-                        <CardContent
-                            className="item-card-img"
-                            sx={{ m: 0, p: 0 }}>
-                            <CardMedia
-                                component="img"
-                                image={image}
-                                alt={title}
-                                loading="lazy"
-                                decoding="async"
-                                sx={{
-                                    width: "100%",
-                                    height: 208,
-                                    objectFit: "contain",
-                                    p: 1,
-                                }}
-                                onError={(event) => {
-                                    event.currentTarget.onerror = null;
-                                    event.currentTarget.src =
-                                        "/products/placeholder.svg";
-                                }}
-                            />
-                        </CardContent>
+                sx={{
+                    height: "100%",
+                    display: "flex",
+                    flexDirection: "column",
+                    border: "1px solid",
+                    borderColor: "divider",
+                    cursor: "pointer",
+                    transition: "transform 0.2s ease, box-shadow 0.2s ease",
+                    "&:hover": {
+                        transform: "translateY(-4px)",
+                        boxShadow: "0 16px 40px rgba(31,41,55,0.10)",
+                    },
+                }}>
+                <Box sx={{ bgcolor: "#f5f3ef", p: 2 }}>
+                    <CardMedia
+                        component="img"
+                        image={image}
+                        alt={title}
+                        loading="lazy"
+                        decoding="async"
+                        sx={{
+                            width: "100%",
+                            height: 200,
+                            objectFit: "contain",
+                        }}
+                        onError={(event) => {
+                            event.currentTarget.onerror = null;
+                            event.currentTarget.src =
+                                "/products/placeholder.svg";
+                        }}
+                    />
+                </Box>
 
-                        <CardContent sx={{ m: 0, p: 0 }}>
-                            <Typography
-                                className="card-item-title"
-                                variant="inherit"
-                                component="h4">
-                                {title}
-                            </Typography>
+                <CardContent
+                    sx={{
+                        flexGrow: 1,
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: 0.5,
+                    }}>
+                    <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        sx={{ textTransform: "capitalize" }}>
+                        {category}
+                    </Typography>
 
-                            <Typography
-                                className="card-item-rating"
-                                variant="inherit"
-                                component="p">
-                                {typeof rating === "number"
-                                    ? `★ ${rating.toFixed(1)}`
-                                    : "No rating"}
-                            </Typography>
+                    <Typography
+                        variant="subtitle1"
+                        component="h3"
+                        sx={{
+                            fontWeight: 600,
+                            lineHeight: 1.3,
+                            minHeight: 48,
+                        }}>
+                        {title}
+                    </Typography>
 
-                            <Typography
-                                className="card-item-price"
-                                variant="inherit"
-                                component="h4">
-                                {"$" + price}
-                            </Typography>
-                        </CardContent>
-                    </CardActionArea>
+                    <Box
+                        sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                            mt: "auto",
+                            pt: 1,
+                        }}>
+                        <Typography
+                            variant="h6"
+                            sx={{ fontWeight: 600 }}>
+                            ${price}
+                        </Typography>
 
+                        <Typography
+                            variant="body2"
+                            color="text.secondary">
+                            {typeof rating === "number"
+                                ? `★ ${rating.toFixed(1)}`
+                                : t("product.noRating")}
+                        </Typography>
+                    </Box>
+                </CardContent>
+
+                <Box sx={{ p: 2, pt: 0 }}>
                     <Button
+                        fullWidth
                         variant="contained"
                         color="secondary"
-                        sx={{ height: "2rem" }}
-                        fullWidth
                         onClick={handleAddToCart}>
-                        Add to cart
+                        {t("product.addToCart")}
                     </Button>
-                </Grid>
+                </Box>
             </Card>
         </Grid>
     );
@@ -114,6 +141,7 @@ Item.propTypes = {
         title: PropTypes.string.isRequired,
         price: PropTypes.number.isRequired,
         image: PropTypes.string.isRequired,
+        category: PropTypes.string,
         rating: PropTypes.number,
     }).isRequired,
 };

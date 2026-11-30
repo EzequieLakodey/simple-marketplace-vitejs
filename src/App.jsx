@@ -1,29 +1,35 @@
-// CSS
-import "./App.scss";
+// React
+import { lazy, Suspense } from "react";
 
 // React Router Dom
-import {
-    BrowserRouter as Router,
-    Navigate,
-    Route,
-    Routes,
-} from "react-router-dom";
+import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+
+// Material Ui
+import { Box, CircularProgress } from "@mui/material";
 
 // Context
 import { CartProvider } from "./context/Cart/CartContext";
 
 // Components
+import Footer from "./components/Footer/Footer";
 import Navigator from "./components/Navigator/Navigator";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
 
 // Pages
-import Home from "./pages/Home/Home";
-import ItemDetail from "./pages/ItemDetail/ItemDetail";
-import Cart from "./pages/Cart/Cart";
-import Login from "./pages/Login/Login";
-import Register from "./pages/Register/Register";
-import OrderForm from "./pages/OrderForm/OrderForm";
-import UserData from "./pages/User/UserData";
+const Home = lazy(() => import("./pages/Home/Home"));
+const ItemDetail = lazy(() => import("./pages/ItemDetail/ItemDetail"));
+const CartPage = lazy(() => import("./pages/Cart/Cart"));
+const Login = lazy(() => import("./pages/Login/Login"));
+const Register = lazy(() => import("./pages/Register/Register"));
+const OrderForm = lazy(() => import("./pages/OrderForm/OrderForm"));
+const UserData = lazy(() => import("./pages/User/UserData"));
+const CheckoutSuccess = lazy(
+    () => import("./pages/CheckoutSuccess/CheckoutSuccess")
+);
+const CheckoutCancel = lazy(
+    () => import("./pages/CheckoutCancel/CheckoutCancel")
+);
+const NotFound = lazy(() => import("./pages/NotFound/NotFound"));
 
 // TanStack
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -32,73 +38,106 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 const queryClient = new QueryClient();
 
+const PageFallback = () => (
+    <Box
+        sx={{
+            display: "grid",
+            placeItems: "center",
+            minHeight: "50vh",
+        }}>
+        <CircularProgress />
+    </Box>
+);
+
 function App() {
     return (
         <div className="App">
             <Router>
                 <QueryClientProvider client={queryClient}>
                     <CartProvider>
-                        <Navigator />
+                        <Box
+                            sx={{
+                                display: "flex",
+                                flexDirection: "column",
+                                minHeight: "100vh",
+                            }}>
+                            <Navigator />
 
-                        <Routes>
-                            <Route
-                                path="/"
-                                element={<Home />}
-                            />
+                            <Box sx={{ flexGrow: 1 }}>
+                                <Suspense fallback={<PageFallback />}>
+                                    <Routes>
+                                        <Route
+                                            path="/"
+                                            element={<Home />}
+                                        />
 
-                            <Route
-                                path="/category/:categoryId"
-                                element={<Home />}
-                            />
+                                        <Route
+                                            path="/category/:categoryId"
+                                            element={<Home />}
+                                        />
 
-                            <Route
-                                path="/item/:id"
-                                element={<ItemDetail />}
-                            />
+                                        <Route
+                                            path="/item/:id"
+                                            element={<ItemDetail />}
+                                        />
 
-                            <Route
-                                path="/cart"
-                                element={<Cart />}
-                            />
+                                        <Route
+                                            path="/cart"
+                                            element={<CartPage />}
+                                        />
 
-                            <Route
-                                path="/login"
-                                element={<Login />}
-                            />
+                                        <Route
+                                            path="/login"
+                                            element={<Login />}
+                                        />
 
-                            <Route
-                                path="/register"
-                                element={<Register />}
-                            />
+                                        <Route
+                                            path="/register"
+                                            element={<Register />}
+                                        />
 
-                            <Route
-                                path="/order"
-                                element={
-                                    <ProtectedRoute>
-                                        <OrderForm />
-                                    </ProtectedRoute>
-                                }
-                            />
+                                        <Route
+                                            path="/order"
+                                            element={
+                                                <ProtectedRoute>
+                                                    <OrderForm />
+                                                </ProtectedRoute>
+                                            }
+                                        />
 
-                            <Route
-                                path="/user"
-                                element={
-                                    <ProtectedRoute>
-                                        <UserData />
-                                    </ProtectedRoute>
-                                }
-                            />
+                                        <Route
+                                            path="/user"
+                                            element={
+                                                <ProtectedRoute>
+                                                    <UserData />
+                                                </ProtectedRoute>
+                                            }
+                                        />
 
-                            <Route
-                                path="*"
-                                element={
-                                    <Navigate
-                                        to="/"
-                                        replace
-                                    />
-                                }
-                            />
-                        </Routes>
+                                        <Route
+                                            path="/checkout/success"
+                                            element={
+                                                <ProtectedRoute>
+                                                    <CheckoutSuccess />
+                                                </ProtectedRoute>
+                                            }
+                                        />
+
+                                        <Route
+                                            path="/checkout/cancel"
+                                            element={<CheckoutCancel />}
+                                        />
+
+                                        <Route
+                                            path="*"
+                                            element={<NotFound />}
+                                        />
+                                    </Routes>
+                                </Suspense>
+                            </Box>
+
+                            <Footer />
+                        </Box>
                     </CartProvider>
                 </QueryClientProvider>
             </Router>

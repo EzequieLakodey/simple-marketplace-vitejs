@@ -1,0 +1,120 @@
+{
+    "brand": { "name": "Simple Marketplace" },
+    "nav": {
+        "cart": "Cart",
+        "searchPlaceholder": "Search products",
+        "clearSearch": "Clear search",
+        "language": "Language",
+        "category": "Category",
+        "all": "All"
+    },
+    "account": {
+        "menu": "Account",
+        "myAccount": "My account",
+        "login": "Sign in",
+        "register": "Create account",
+        "logout": "Log out",
+        "guest": "Guest user"
+    },
+    "home": {
+        "heroEyebrow": "New season",
+        "heroTitle": "Everyday essentials, curated.",
+        "heroSubtitle": "A modern marketplace demo with a real catalog, secure authentication and a complete checkout flow.",
+        "heroCta": "Shop the catalog",
+        "shopTitle": "Shop",
+        "shopSubtitle": "Browse the catalog and filter by category or search.",
+        "productsCount_one": "{{count}} product",
+        "productsCount_other": "{{count}} products"
+    },
+    "product": {
+        "addToCart": "Add to cart",
+        "noRating": "No rating",
+        "notFound": "Product not found",
+        "backToShop": "Back to shop",
+        "each": "{{price}} each",
+        "inStock": "{{count}} in stock"
+    },
+    "products": {
+        "loadError": "We could not load the products.",
+        "empty": "No products found",
+        "emptyHint": "Try another search term or category."
+    },
+    "cart": {
+        "title": "Your cart",
+        "empty": "Your cart is empty",
+        "emptyHint": "Add some products to start shopping.",
+        "browse": "Browse products",
+        "total": "Total",
+        "clear": "Clear cart",
+        "checkout": "Proceed to checkout",
+        "decrease": "Decrease quantity of {{title}}",
+        "increase": "Increase quantity of {{title}}",
+        "remove": "Remove {{title}}",
+        "itemsCount_one": "{{count}} item",
+        "itemsCount_other": "{{count}} items"
+    },
+    "auth": {
+        "signInTitle": "Welcome back",
+        "signInSubtitle": "Sign in to continue to your account.",
+        "registerTitle": "Create your account",
+        "registerSubtitle": "It only takes a minute.",
+        "email": "Email",
+        "password": "Password",
+        "confirmPassword": "Confirm password",
+        "name": "Name",
+        "signIn": "Sign in",
+        "createAccount": "Create account",
+        "haveAccount": "I already have an account",
+        "noAccount": "Create an account",
+        "invalidCredentials": "Invalid email or password.",
+        "registerError": "We could not create your account. The email may already be in use.",
+        "accountTitle": "My account",
+        "signedInAs": "Signed in as"
+    },
+    "validation": {
+        "required": "{{field}} is required",
+        "email": "Enter a valid email address",
+        "min": "{{field}} must be at least {{min}} characters",
+        "max": "{{field}} must be at most {{max}} characters",
+        "passwordMatch": "Passwords must match"
+    },
+    "checkout": {
+        "title": "Checkout",
+        "subtitle": "Enter your shipping details to complete the purchase.",
+        "name": "First name",
+        "lastName": "Last name",
+        "email": "Email",
+        "city": "City",
+        "postalCode": "Postal code",
+        "pay": "Pay with card",
+        "processing": "Redirecting to secure payment…",
+        "error": "We could not start the payment. Please try again.",
+        "summary": "Order summary",
+        "empty": "Your cart is empty. Add products before checking out.",
+        "successTitle": "Payment successful",
+        "successMessage": "Thanks for your purchase! Your order has been registered.",
+        "orderId": "Order ID: {{id}}",
+        "verifying": "Verifying your payment…",
+        "notPaid": "We could not confirm the payment.",
+        "cancelTitle": "Checkout cancelled",
+        "cancelMessage": "Your payment was cancelled. Your cart is still available.",
+        "backToCart": "Back to cart",
+        "continueShopping": "Continue shopping",
+        "secureNote": "Payments are processed by Stripe in test mode."
+    },
+    "footer": {
+        "tagline": "A portfolio e-commerce built with React, Vite, Material UI and Firebase.",
+        "rights": "© {{year}} Simple Marketplace",
+        "demo": "Demo project — payments run in Stripe test mode."
+    },
+    "notFound": {
+        "title": "Page not found",
+        "hint": "The page you are looking for does not exist or was moved.",
+        "back": "Back to shop"
+    },
+    "common": {
+        "loading": "Loading…",
+        "error": "Something went wrong",
+        "retry": "Retry"
+    }
+}

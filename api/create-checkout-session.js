@@ -1,0 +1,134 @@
+import Stripe from "stripe";
+
+const getStripe = () => {
+    const secretKey =
+        process.env.STRIPE_SECRET_KEY || process.env.STRIPE_API;
+
+    if (!secretKey) {
+        throw new Error("Stripe secret key is not configured.");
+    }
+
+    return new Stripe(secretKey);
+};
+
+const getSiteUrl = () => {
+    if (process.env.PUBLIC_SITE_URL) {
+        return process.env.PUBLIC_SITE_URL.replace(/\/$/, "");
+    }
+
+    if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+        return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+    }
+
+    if (process.env.VERCEL_URL) {
+        return `https://${process.env.VERCEL_URL}`;
+    }
+
+    return "http://localhost:5173";
+};
+
+const getFirebaseConfig = () => {
+    const projectId =
+        process.env.FIREBASE_PROJECT_ID || process.env.VITE_FIREBASE_PROJECT_ID;
+    const apiKey =
+        process.env.FIREBASE_API_KEY || process.env.VITE_FIREBASE_API_KEY;
+
+    if (!projectId || !apiKey) {
+        throw new Error("Firebase project configuration is missing.");
+    }
+
+    return { projectId, apiKey };
+};
+
+const fetchProduct = async (id) => {
+    const { projectId, apiKey } = getFirebaseConfig();
+    const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/products/${encodeURIComponent(
+        id
+    )}?key=${apiKey}`;
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error(`Product ${id} was not found.`);
+    }
+
+    const document = await response.json();
+    const fields = document.fields || {};
+
+    const price = Number(
+        fields.price?.doubleValue ?? fields.price?.integerValue ?? 0
+    );
+    const title = fields.title?.stringValue;
+    const image = fields.image?.stringValue;
+
+    if (!title || !Number.isFinite(price) || price <= 0) {
+        throw new Error(`Product ${id} is invalid.`);
+    }
+
+    return { id, title, price, image };
+};
+
+export default async function handler(req, res) {
+    if (req.method !== "POST") {
+        return res.status(405).json({ error: "Method not allowed" });
+    }
+
+    try {
+        const stripe = getStripe();
+        const siteUrl = getSiteUrl();
+        const body =
+            typeof req.body === "string" ? JSON.parse(req.body) : req.body;
+        const { items, customer, userId } = body || {};
+
+        if (!Array.isArray(items) || items.length === 0) {
+            return res.status(400).json({ error: "Cart is empty." });
+        }
+
+        const lineItems = await Promise.all(
+            items.map(async (item) => {
+                const product = await fetchProduct(item.id);
+                const quantity = Math.min(
+                    99,
+                    Math.max(1, Math.floor(Number(item.quantity) || 1))
+                );
+
+                return {
+                    quantity,
+                    price_data: {
+                        currency: "usd",
+                        unit_amount: Math.round(product.price * 100),
+                        product_data: {
+                            name: product.title,
+                            images:
+                                product.image && product.image.startsWith("/")
+                                    ? [`${siteUrl}${product.image}`]
+                                    : product.image
+                                    ? [product.image]
+                                    : [],
+                        },
+                    },
+                };
+            })
+        );
+
+        const session = await stripe.checkout.sessions.create({
+            mode: "payment",
+            line_items: lineItems,
+            customer_email: customer?.email,
+            client_reference_id: userId || undefined,
+            metadata: {
+                userId: userId || "",
+                customerName: `${customer?.name || ""} ${
+                    customer?.lastName || ""
+                }`.trim(),
+            },
+            success_url: `${siteUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
+            cancel_url: `${siteUrl}/checkout/cancel`,
+        });
+
+        return res.status(200).json({ id: session.id, url: session.url });
+    } catch (error) {
+        console.error("create-checkout-session:", error);
+        return res.status(500).json({ error: error.message });
+    }
+}

@@ -1,21 +1,22 @@
-// React Router Dom
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
 // Material ui
 import {
     Box,
     Button,
-    Card,
-    CardContent,
     CardMedia,
     Container,
+    Divider,
     IconButton,
+    Paper,
     Typography,
 } from "@mui/material";
 import Grid from "@mui/material/Unstable_Grid2";
 import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 import DeleteIcon from "@mui/icons-material/Delete";
+import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
 
 // Context
 import { useCart } from "../../context/Cart/CartContext";
@@ -23,8 +24,10 @@ import { useCart } from "../../context/Cart/CartContext";
 /* Imports */
 
 const Cart = () => {
+    const { t, i18n } = useTranslation();
     const {
         cart,
+        cartCount,
         cartTotal,
         incrementItem,
         decrementItem,
@@ -33,117 +36,224 @@ const Cart = () => {
     } = useCart();
     const navigateToPage = useNavigate();
 
+    const formatPrice = (value) =>
+        new Intl.NumberFormat(i18n.language, {
+            style: "currency",
+            currency: "USD",
+        }).format(value);
+
     return (
-        <article>
-            <Container maxWidth={"lg"}>
-                <Grid>
-                    <Container className="card-box-container">
+        <Container
+            maxWidth="lg"
+            sx={{ py: { xs: 4, md: 6 } }}>
+            <Typography
+                variant="h3"
+                component="h1"
+                gutterBottom>
+                {t("cart.title")}
+            </Typography>
+
+            <Typography
+                color="text.secondary"
+                sx={{ mb: 4 }}>
+                {t("cart.itemsCount", { count: cartCount })}
+            </Typography>
+
+            <Grid
+                container
+                spacing={4}>
+                <Grid
+                    xs={12}
+                    md={8}>
+                    <Box
+                        sx={{
+                            display: "flex",
+                            flexDirection: "column",
+                            gap: 2,
+                        }}>
                         {cart.map((item) => (
-                            <Card
-                                className="card-container"
-                                key={item.id}>
-                                <CardContent className="cart-cards-content">
+                            <Paper
+                                key={item.id}
+                                elevation={0}
+                                sx={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    gap: 2,
+                                    p: 2,
+                                    border: "1px solid",
+                                    borderColor: "divider",
+                                    borderRadius: 3,
+                                    flexWrap: { xs: "wrap", sm: "nowrap" },
+                                }}>
+                                <Box
+                                    sx={{
+                                        width: 80,
+                                        height: 80,
+                                        flexShrink: 0,
+                                        bgcolor: "#f5f3ef",
+                                        borderRadius: 2,
+                                        p: 1,
+                                    }}>
                                     <CardMedia
-                                        style={{ maxWidth: 50 }}
                                         component="img"
                                         image={item.image}
                                         alt={item.title}
+                                        sx={{
+                                            width: "100%",
+                                            height: "100%",
+                                            objectFit: "contain",
+                                        }}
                                         onError={(event) => {
                                             event.currentTarget.onerror = null;
                                             event.currentTarget.src =
                                                 "/products/placeholder.svg";
                                         }}
                                     />
+                                </Box>
 
-                                    <Container className="cart-typography-container">
-                                        <Typography
-                                            component="p"
-                                            variant="inherit">
-                                            {item.title}
-                                        </Typography>
+                                <Box sx={{ flexGrow: 1, minWidth: 160 }}>
+                                    <Typography
+                                        component="h3"
+                                        sx={{ fontWeight: 600 }}>
+                                        {item.title}
+                                    </Typography>
 
-                                        <Typography
-                                            variant="inherit"
-                                            component="p">
-                                            ${item.price} each
-                                        </Typography>
-                                    </Container>
+                                    <Typography
+                                        variant="body2"
+                                        color="text.secondary">
+                                        {formatPrice(item.price)}
+                                    </Typography>
+                                </Box>
 
+                                <Box
+                                    sx={{
+                                        display: "flex",
+                                        alignItems: "center",
+                                        border: "1px solid",
+                                        borderColor: "divider",
+                                        borderRadius: 999,
+                                        px: 0.5,
+                                    }}>
                                     <IconButton
-                                        aria-label={`Decrease quantity of ${item.title}`}
+                                        aria-label={t("cart.decrease", {
+                                            title: item.title,
+                                        })}
+                                        size="small"
                                         onClick={() => decrementItem(item.id)}>
                                         <RemoveIcon fontSize="small" />
                                     </IconButton>
 
                                     <Typography
                                         component="span"
-                                        sx={{ minWidth: 24, textAlign: "center" }}>
+                                        sx={{
+                                            minWidth: 28,
+                                            textAlign: "center",
+                                            fontWeight: 600,
+                                        }}>
                                         {item.count}
                                     </Typography>
 
                                     <IconButton
-                                        aria-label={`Increase quantity of ${item.title}`}
+                                        aria-label={t("cart.increase", {
+                                            title: item.title,
+                                        })}
+                                        size="small"
                                         onClick={() => incrementItem(item.id)}>
                                         <AddIcon fontSize="small" />
                                     </IconButton>
+                                </Box>
 
-                                    <Typography
-                                        component="span"
-                                        sx={{
-                                            minWidth: 80,
-                                            textAlign: "right",
-                                            fontWeight: 600,
-                                        }}>
-                                        $
-                                        {(item.price * item.count).toFixed(2)}
-                                    </Typography>
+                                <Typography
+                                    component="span"
+                                    sx={{
+                                        minWidth: 84,
+                                        textAlign: "right",
+                                        fontWeight: 600,
+                                    }}>
+                                    {formatPrice(item.price * item.count)}
+                                </Typography>
 
-                                    <IconButton
-                                        aria-label={`Remove ${item.title}`}
-                                        onClick={() =>
-                                            removeItemFromCart(item)
-                                        }>
-                                        <DeleteIcon fontSize="small" />
-                                    </IconButton>
-                                </CardContent>
-                            </Card>
+                                <IconButton
+                                    aria-label={t("cart.remove", {
+                                        title: item.title,
+                                    })}
+                                    onClick={() => removeItemFromCart(item)}>
+                                    <DeleteIcon fontSize="small" />
+                                </IconButton>
+                            </Paper>
                         ))}
+                    </Box>
+                </Grid>
+
+                <Grid
+                    xs={12}
+                    md={4}>
+                    <Paper
+                        elevation={0}
+                        sx={{
+                            p: 3,
+                            border: "1px solid",
+                            borderColor: "divider",
+                            borderRadius: 3,
+                            position: { md: "sticky" },
+                            top: 96,
+                        }}>
+                        <Typography
+                            variant="h6"
+                            gutterBottom>
+                            {t("checkout.summary")}
+                        </Typography>
+
+                        <Divider sx={{ my: 2 }} />
 
                         <Box
-                            className="cart-btns-container"
                             sx={{
                                 display: "flex",
-                                flexDirection: "column",
-                                alignItems: "flex-end",
-                                gap: 1,
-                                mt: 2,
+                                justifyContent: "space-between",
+                                mb: 1,
                             }}>
-                            <Typography variant="h6">
-                                Total: ${cartTotal.toFixed(2)}
+                            <Typography color="text.secondary">
+                                {t("cart.itemsCount", { count: cartCount })}
                             </Typography>
-
-                            <Box sx={{ display: "flex", gap: 1 }}>
-                                <Button
-                                    variant="outlined"
-                                    onClick={clearCart}
-                                    className="cart-clear-btn">
-                                    Clear cart
-                                </Button>
-
-                                <Button
-                                    className="cart-proceed-btn"
-                                    variant="contained"
-                                    onClick={() => {
-                                        navigateToPage("/order");
-                                    }}>
-                                    Proceed to checkout
-                                </Button>
-                            </Box>
                         </Box>
-                    </Container>
+
+                        <Box
+                            sx={{
+                                display: "flex",
+                                justifyContent: "space-between",
+                                alignItems: "center",
+                                mb: 3,
+                            }}>
+                            <Typography sx={{ fontWeight: 600 }}>
+                                {t("cart.total")}
+                            </Typography>
+                            <Typography
+                                variant="h5"
+                                sx={{ fontWeight: 600 }}>
+                                {formatPrice(cartTotal)}
+                            </Typography>
+                        </Box>
+
+                        <Button
+                            fullWidth
+                            variant="contained"
+                            size="large"
+                            startIcon={<ShoppingBagOutlinedIcon />}
+                            onClick={() => navigateToPage("/order")}>
+                            {t("cart.checkout")}
+                        </Button>
+
+                        <Button
+                            fullWidth
+                            variant="text"
+                            sx={{ mt: 1 }}
+                            onClick={clearCart}>
+                            {t("cart.clear")}
+                        </Button>
+                    </Paper>
                 </Grid>
-            </Container>
-        </article>
+            </Grid>
+        </Container>
     );
 };
 

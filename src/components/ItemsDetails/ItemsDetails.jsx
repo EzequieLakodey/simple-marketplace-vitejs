@@ -1,4 +1,4 @@
-// React Router Dom
+import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router-dom";
 
 // Material Ui
@@ -7,6 +7,8 @@ import {
     Button,
     CardMedia,
     CircularProgress,
+    Container,
+    Paper,
     Typography,
 } from "@mui/material";
 import Grid from "@mui/material/Unstable_Grid2";
@@ -23,6 +25,7 @@ import { useProduct } from "../../utils/hooks/useProduct";
 /* Imports */
 
 const ItemsDetails = () => {
+    const { t } = useTranslation();
     const { id } = useParams();
     const { data: product, isLoading } = useProduct(id);
     const { AddItemsToCart } = useCart();
@@ -43,93 +46,126 @@ const ItemsDetails = () => {
 
     if (!product) {
         return (
-            <Box sx={{ py: 8, textAlign: "center" }}>
-                <Typography
-                    variant="h5"
-                    component="h1"
-                    gutterBottom>
-                    Product not found
-                </Typography>
+            <Container>
+                <Box sx={{ py: 8, textAlign: "center" }}>
+                    <Typography
+                        variant="h4"
+                        component="h1"
+                        gutterBottom>
+                        {t("product.notFound")}
+                    </Typography>
 
-                <Button
-                    variant="contained"
-                    onClick={() => navigateToPage("/")}>
-                    Back to shop
-                </Button>
-            </Box>
+                    <Button
+                        variant="contained"
+                        onClick={() => navigateToPage("/")}>
+                        {t("product.backToShop")}
+                    </Button>
+                </Box>
+            </Container>
         );
     }
 
     return (
-        <Grid
-            container
-            spacing={4}
-            sx={{ justifyContent: "center", py: 4 }}>
+        <Container maxWidth="lg">
             <Grid
-                xs={12}
-                md={5}>
-                <CardMedia
-                    component="img"
-                    image={product.image}
-                    alt={product.title}
-                    sx={{
-                        width: "100%",
-                        maxHeight: 420,
-                        objectFit: "contain",
-                    }}
-                    onError={(event) => {
-                        event.currentTarget.onerror = null;
-                        event.currentTarget.src =
-                            "/products/placeholder.svg";
-                    }}
-                />
-            </Grid>
+                container
+                spacing={4}
+                sx={{ py: { xs: 4, md: 6 } }}>
+                <Grid
+                    xs={12}
+                    md={6}>
+                    <Paper
+                        elevation={0}
+                        sx={{
+                            bgcolor: "#f5f3ef",
+                            border: "1px solid",
+                            borderColor: "divider",
+                            borderRadius: 4,
+                            p: 3,
+                            display: "grid",
+                            placeItems: "center",
+                            minHeight: 380,
+                        }}>
+                        <CardMedia
+                            component="img"
+                            image={product.image}
+                            alt={product.title}
+                            sx={{
+                                width: "100%",
+                                maxHeight: 420,
+                                objectFit: "contain",
+                            }}
+                            onError={(event) => {
+                                event.currentTarget.onerror = null;
+                                event.currentTarget.src =
+                                    "/products/placeholder.svg";
+                            }}
+                        />
+                    </Paper>
+                </Grid>
 
-            <Grid
-                xs={12}
-                md={6}>
-                <Typography
-                    variant="overline"
-                    color="text.secondary">
-                    {product.category}
-                </Typography>
-
-                <Typography
-                    variant="h4"
-                    component="h1"
-                    gutterBottom>
-                    {product.title}
-                </Typography>
-
-                <Typography
-                    variant="h5"
-                    color="primary"
-                    gutterBottom>
-                    ${product.price}
-                </Typography>
-
-                {typeof product.rating === "number" && (
+                <Grid
+                    xs={12}
+                    md={6}>
                     <Typography
-                        variant="body2"
-                        color="text.secondary"
-                        gutterBottom>
-                        ★ {product.rating.toFixed(1)}
+                        variant="overline"
+                        color="secondary.main"
+                        sx={{ textTransform: "capitalize", fontWeight: 600 }}>
+                        {product.category}
                     </Typography>
-                )}
 
-                <Typography
-                    variant="body1"
-                    color="text.secondary"
-                    paragraph>
-                    {product.description}
-                </Typography>
+                    <Typography
+                        variant="h3"
+                        component="h1"
+                        gutterBottom>
+                        {product.title}
+                    </Typography>
 
-                <ItemsCounter
-                    initial={1}
-                    OnAdd={handleAdd}
-                />
+                    <Box
+                        sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 2,
+                            mb: 2,
+                        }}>
+                        <Typography
+                            variant="h4"
+                            color="primary">
+                            ${product.price}
+                        </Typography>
+
+                        {typeof product.rating === "number" && (
+                            <Typography
+                                variant="body2"
+                                color="text.secondary">
+                                ★ {product.rating.toFixed(1)}
+                            </Typography>
+                        )}
+                    </Box>
+
+                    {typeof product.stock === "number" && (
+                        <Typography
+                            variant="body2"
+                            color="text.secondary"
+                            sx={{ mb: 2 }}>
+                            {t("product.inStock", { count: product.stock })}
+                        </Typography>
+                    )}
+
+                    <Typography
+                        variant="body1"
+                        color="text.secondary"
+                        sx={{ mb: 3 }}>
+                        {product.description}
+                    </Typography>
+
+                    <ItemsCounter
+                        initial={1}
+                        OnAdd={handleAdd}
+                    />
+                </Grid>
             </Grid>
-        </Grid>
+        </Container>
     );
 };
 

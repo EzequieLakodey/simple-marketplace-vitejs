@@ -1,47 +1,6 @@
 // Abstracts
 @use './scss/abstracts/variables';
-@use './scss/abstracts/mixins';
 
 // Base
 @use './scss/base/base';
 @use './scss/base/resets';
-
-/******* Components *******/
-
-/* Navigator */
-@use './components/Navigator/Header/Header';
-@use './components/Navigator/Header/DashBoard/DashBoard';
-@use './components/Navigator/Header/Searcher/Searcher';
-@use './components/Navigator/NavBar/NavBar';
-@use './components/Navigator/Navigator.scss';
-/* Navigator */
-
-// Items
-@use './components/Items/Items';
-
-// ItemsList
-@use './components/ItemsList/ItemsList';
-
-// ItemsListContainer
-@use './components/ItemsListContainer/ItemListContainer';
-
-// ItemsDetails
-@use './components/ItemsDetails/ItemsDetails';
-
-// Cart
-@use './components/Cart/Cart';
-
-// ItemsCounter
-@use './components/ItemsCounter/ItemsCounter';
-
-// OrderCreator
-@use './components/OrderCreator/OrderCreator';
-
-// CategorySelector
-@use './components/CategorySelector/CategorySelector';
-
-// Shop
-@use './components/Shop/Shop';
-
-// Home
-@use './pages/Home/Home';
