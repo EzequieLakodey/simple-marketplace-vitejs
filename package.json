@@ -10,6 +10,7 @@
     "lint": "eslint src --ext .js,.jsx",
     "seed": "node scripts/seed-products.mjs",
     "seed:demo": "node scripts/create-demo-user.mjs",
+    "admin:grant": "node scripts/set-admin.mjs",
     "images:download": "node scripts/download-images.mjs",
     "deploy:rules": "node scripts/deploy-rules.mjs",
     "start": "vite"

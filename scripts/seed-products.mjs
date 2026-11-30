@@ -24,7 +24,10 @@ const batch = db.batch();
 
 products.forEach((product) => {
     const { sourceImage, ...data } = product;
-    batch.set(db.collection('products').doc(product.slug), data);
+    batch.set(db.collection('products').doc(product.slug), {
+        ...data,
+        visible: true,
+    });
 });
 
 await batch.commit();

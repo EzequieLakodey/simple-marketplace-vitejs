@@ -90,6 +90,9 @@
         "noAccount": "Crear una cuenta",
         "invalidCredentials": "Email o contraseña incorrectos.",
         "registerError": "No pudimos crear tu cuenta. Es posible que el email ya esté en uso.",
+        "continueWithGoogle": "Continuar con Google",
+        "or": "o",
+        "socialError": "No pudimos iniciar sesión con Google. Si ya tenés una cuenta con este email, iniciá sesión con tu contraseña.",
         "accountTitle": "Mi cuenta",
         "signedInAs": "Sesión iniciada como"
     },
@@ -177,6 +180,12 @@
         "title": "Página no encontrada",
         "hint": "La página que buscás no existe o fue movida.",
         "back": "Volver a la tienda"
+    },
+    "admin": {
+        "title": "Panel de administración",
+        "noAccess": "No tenés acceso al panel de administración.",
+        "back": "Volver a la tienda",
+        "placeholder": "El panel de administración está en preparación."
     },
     "common": {
         "loading": "Cargando…",

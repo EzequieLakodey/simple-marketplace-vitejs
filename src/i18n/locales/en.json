@@ -90,6 +90,9 @@
         "noAccount": "Create an account",
         "invalidCredentials": "Invalid email or password.",
         "registerError": "We could not create your account. The email may already be in use.",
+        "continueWithGoogle": "Continue with Google",
+        "or": "or",
+        "socialError": "We could not sign you in with Google. If you already have an account with this email, sign in with your password instead.",
         "accountTitle": "My account",
         "signedInAs": "Signed in as"
     },
@@ -177,6 +180,12 @@
         "title": "Page not found",
         "hint": "The page you are looking for does not exist or was moved.",
         "back": "Back to shop"
+    },
+    "admin": {
+        "title": "Admin panel",
+        "noAccess": "You do not have access to the admin panel.",
+        "back": "Back to shop",
+        "placeholder": "The admin dashboard is being prepared."
     },
     "common": {
         "loading": "Loading…",

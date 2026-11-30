@@ -11,10 +11,12 @@ import {
     Box,
     Button,
     Container,
+    Divider,
     Paper,
     TextField,
     Typography,
 } from "@mui/material";
+import GoogleIcon from "@mui/icons-material/Google";
 
 // Formik
 import { Formik } from "formik";
@@ -27,7 +29,7 @@ import { useAuth } from "../../context/Auth/AuthContext";
 
 const Register = () => {
     const { t } = useTranslation();
-    const { register } = useAuth();
+    const { register, loginWithGoogle } = useAuth();
     const navigate = useNavigate();
     const [error, setError] = useState("");
 
@@ -66,6 +68,17 @@ const Register = () => {
         }
     };
 
+    const handleGoogle = async () => {
+        setError("");
+
+        try {
+            await loginWithGoogle();
+            navigate("/", { replace: true });
+        } catch {
+            setError(t("auth.socialError"));
+        }
+    };
+
     return (
         <Container maxWidth="sm">
             <Box sx={{ py: { xs: 5, md: 8 } }}>
@@ -97,6 +110,17 @@ const Register = () => {
                             {error}
                         </Alert>
                     )}
+
+                    <Button
+                        fullWidth
+                        variant="outlined"
+                        startIcon={<GoogleIcon />}
+                        onClick={handleGoogle}
+                        sx={{ mb: 2 }}>
+                        {t("auth.continueWithGoogle")}
+                    </Button>
+
+                    <Divider sx={{ mb: 2 }}>{t("auth.or")}</Divider>
 
                     <Formik
                         initialValues={{

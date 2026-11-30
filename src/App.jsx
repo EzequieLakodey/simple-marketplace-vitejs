@@ -11,6 +11,7 @@ import { Box, CircularProgress } from "@mui/material";
 import { CartProvider } from "./context/Cart/CartContext";
 
 // Components
+import AdminRoute from "./components/AdminRoute/AdminRoute";
 import ErrorBoundary from "./components/ErrorBoundary/ErrorBoundary";
 import Footer from "./components/Footer/Footer";
 import Navigator from "./components/Navigator/Navigator";
@@ -35,6 +36,7 @@ const CheckoutCancel = lazy(
 const NotFound = lazy(() => import("./pages/NotFound/NotFound"));
 const LegalPage = lazy(() => import("./pages/Legal/LegalPage"));
 const Contact = lazy(() => import("./pages/Contact/Contact"));
+const AdminPage = lazy(() => import("./pages/Admin/AdminPage"));
 
 // TanStack
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -139,6 +141,15 @@ function App() {
                                             <Route
                                                 path="/contact"
                                                 element={<Contact />}
+                                            />
+
+                                            <Route
+                                                path="/admin"
+                                                element={
+                                                    <AdminRoute>
+                                                        <AdminPage />
+                                                    </AdminRoute>
+                                                }
                                             />
 
                                             <Route

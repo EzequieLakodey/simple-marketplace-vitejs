@@ -11,10 +11,12 @@ import {
     Box,
     Button,
     Container,
+    Divider,
     Paper,
     TextField,
     Typography,
 } from "@mui/material";
+import GoogleIcon from "@mui/icons-material/Google";
 
 // Formik
 import { Formik } from "formik";
@@ -27,7 +29,7 @@ import { useAuth } from "../../context/Auth/AuthContext";
 
 const Login = () => {
     const { t } = useTranslation();
-    const { login } = useAuth();
+    const { login, loginWithGoogle } = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
     const [error, setError] = useState("");
@@ -54,6 +56,17 @@ const Login = () => {
             setError(t("auth.invalidCredentials"));
         } finally {
             setSubmitting(false);
+        }
+    };
+
+    const handleGoogle = async () => {
+        setError("");
+
+        try {
+            await loginWithGoogle();
+            navigate(from, { replace: true });
+        } catch {
+            setError(t("auth.socialError"));
         }
     };
 
@@ -88,6 +101,17 @@ const Login = () => {
                             {error}
                         </Alert>
                     )}
+
+                    <Button
+                        fullWidth
+                        variant="outlined"
+                        startIcon={<GoogleIcon />}
+                        onClick={handleGoogle}
+                        sx={{ mb: 2 }}>
+                        {t("auth.continueWithGoogle")}
+                    </Button>
+
+                    <Divider sx={{ mb: 2 }}>{t("auth.or")}</Divider>
 
                     <Formik
                         initialValues={{ email: "", password: "" }}
