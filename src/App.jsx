@@ -16,6 +16,7 @@ import Footer from "./components/Footer/Footer";
 import Navigator from "./components/Navigator/Navigator";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
 import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
+import SocialPins from "./components/SocialPins/SocialPins";
 
 // Pages
 const Home = lazy(() => import("./pages/Home/Home"));
@@ -32,6 +33,7 @@ const CheckoutCancel = lazy(
     () => import("./pages/CheckoutCancel/CheckoutCancel")
 );
 const NotFound = lazy(() => import("./pages/NotFound/NotFound"));
+const LegalPage = lazy(() => import("./pages/Legal/LegalPage"));
 
 // TanStack
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -64,6 +66,7 @@ function App() {
                                     display: "flex",
                                     flexDirection: "column",
                                     minHeight: "100vh",
+                                    pb: { xs: 8, md: 0 },
                                 }}>
                                 <Navigator />
 
@@ -133,6 +136,26 @@ function App() {
                                             />
 
                                             <Route
+                                                path="/terms"
+                                                element={
+                                                    <LegalPage
+                                                        titleKey="legal.termsTitle"
+                                                        bodyKey="legal.termsBody"
+                                                    />
+                                                }
+                                            />
+
+                                            <Route
+                                                path="/privacy"
+                                                element={
+                                                    <LegalPage
+                                                        titleKey="legal.privacyTitle"
+                                                        bodyKey="legal.privacyBody"
+                                                    />
+                                                }
+                                            />
+
+                                            <Route
                                                 path="*"
                                                 element={<NotFound />}
                                             />
@@ -141,6 +164,7 @@ function App() {
                                 </Box>
 
                                 <Footer />
+                                <SocialPins />
                             </Box>
                         </ErrorBoundary>
                     </CartProvider>

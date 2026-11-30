@@ -36,7 +36,9 @@
         "notFound": "Product not found",
         "backToShop": "Back to shop",
         "each": "{{price}} each",
-        "inStock": "{{count}} in stock"
+        "inStock": "{{count}} in stock",
+        "onlyLeft": "Only {{count}} left",
+        "outOfStock": "Out of stock"
     },
     "products": {
         "loadError": "We could not load the products.",
@@ -108,8 +110,37 @@
     },
     "footer": {
         "tagline": "A portfolio e-commerce built with React, Vite, Material UI and Firebase.",
+        "companyHeading": "Company",
+        "companyName": "Simple Marketplace S.R.L.",
+        "address": "Av. Corrientes 1234, C1043 Buenos Aires, Argentina",
+        "phone": "+54 11 5555-1234",
+        "email": "hello@simple-marketplace.dev",
+        "taxId": "CUIT 30-12345678-9",
+        "billing": "Billing and invoices available on request.",
+        "hours": "Mon–Fri, 9:00–18:00 (ART)",
+        "viewOnMaps": "View on Google Maps",
+        "legalHeading": "Legal",
+        "contact": "Contact",
+        "terms": "Terms",
+        "privacy": "Privacy",
+        "followHeading": "Follow",
         "rights": "© {{year}} Simple Marketplace",
         "demo": "Demo project — payments run in Stripe test mode."
+    },
+    "social": {
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "linkedin": "LinkedIn",
+        "whatsapp": "WhatsApp",
+        "github": "GitHub",
+        "followUs": "Follow us"
+    },
+    "legal": {
+        "demoNotice": "This is a demo project. Company data, addresses and tax IDs are fictional and for presentation purposes only.",
+        "termsTitle": "Terms of Service",
+        "privacyTitle": "Privacy Policy",
+        "termsBody": "This demo marketplace is provided for portfolio and educational purposes. Orders and payments run in Stripe test mode and do not represent real transactions. The catalog, company information and contact details are fictional. No warranty is provided for the availability or accuracy of the service.",
+        "privacyBody": "This demo stores account data in Firebase Authentication and Firestore, and cart data in your browser's local storage. Contact form messages are stored securely for demonstration purposes. Payment data is handled by Stripe in test mode; no real card data is stored by this application."
     },
     "notFound": {
         "title": "Page not found",

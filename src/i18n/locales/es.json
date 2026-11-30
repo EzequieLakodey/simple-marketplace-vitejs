@@ -36,7 +36,9 @@
         "notFound": "Producto no encontrado",
         "backToShop": "Volver a la tienda",
         "each": "{{price}} c/u",
-        "inStock": "{{count}} disponibles"
+        "inStock": "{{count}} disponibles",
+        "onlyLeft": "Solo quedan {{count}}",
+        "outOfStock": "Sin stock"
     },
     "products": {
         "loadError": "No pudimos cargar los productos.",
@@ -108,8 +110,37 @@
     },
     "footer": {
         "tagline": "Un e-commerce de portfolio construido con React, Vite, Material UI y Firebase.",
+        "companyHeading": "Empresa",
+        "companyName": "Simple Marketplace S.R.L.",
+        "address": "Av. Corrientes 1234, C1043 Buenos Aires, Argentina",
+        "phone": "+54 11 5555-1234",
+        "email": "hello@simple-marketplace.dev",
+        "taxId": "CUIT 30-12345678-9",
+        "billing": "Facturación y comprobantes disponibles a pedido.",
+        "hours": "Lun–Vie, 9:00–18:00 (ART)",
+        "viewOnMaps": "Ver en Google Maps",
+        "legalHeading": "Legal",
+        "contact": "Contacto",
+        "terms": "Términos",
+        "privacy": "Privacidad",
+        "followHeading": "Seguinos",
         "rights": "© {{year}} Simple Marketplace",
         "demo": "Proyecto demo — los pagos corren en modo test de Stripe."
+    },
+    "social": {
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "linkedin": "LinkedIn",
+        "whatsapp": "WhatsApp",
+        "github": "GitHub",
+        "followUs": "Seguinos"
+    },
+    "legal": {
+        "demoNotice": "Este es un proyecto demo. Los datos de la empresa, direcciones y CUIT son ficticios y solo tienen fines de presentación.",
+        "termsTitle": "Términos del servicio",
+        "privacyTitle": "Política de privacidad",
+        "termsBody": "Este marketplace demo se ofrece con fines de portfolio y educativos. Los pedidos y pagos corren en modo test de Stripe y no representan transacciones reales. El catálogo, los datos de la empresa y los datos de contacto son ficticios. No se ofrece garantía sobre la disponibilidad o exactitud del servicio.",
+        "privacyBody": "Este demo guarda datos de cuenta en Firebase Authentication y Firestore, y datos del carrito en el almacenamiento local del navegador. Los mensajes del formulario de contacto se almacenan de forma segura con fines de demostración. Los datos de pago son procesados por Stripe en modo test; esta aplicación no almacena datos reales de tarjetas."
     },
     "notFound": {
         "title": "Página no encontrada",

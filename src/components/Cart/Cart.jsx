@@ -159,6 +159,10 @@ const Cart = () => {
                                             title: item.title,
                                         })}
                                         size="small"
+                                        disabled={
+                                            typeof item.stock === "number" &&
+                                            item.count >= item.stock
+                                        }
                                         onClick={() => incrementItem(item.id)}>
                                         <AddIcon fontSize="small" />
                                     </IconButton>

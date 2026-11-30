@@ -8,6 +8,7 @@ import {
     Card,
     CardContent,
     CardMedia,
+    Chip,
     Typography,
 } from "@mui/material";
 import Grid from "@mui/material/Unstable_Grid2";
@@ -24,7 +25,7 @@ const Item = ({ producto }) => {
     const { t } = useTranslation();
     const navigateToPage = useNavigate();
     const { AddItemsToCart } = useCart();
-    const { id, title, price, image, category, rating } = producto;
+    const { id, title, price, image, category, rating, stock } = producto;
 
     const handleAddToCart = (event) => {
         event.stopPropagation();
@@ -55,6 +56,7 @@ const Item = ({ producto }) => {
                 }}>
                 <Box
                     sx={{
+                        position: "relative",
                         bgcolor: (theme) => theme.palette.imageSurface,
                         p: 2,
                     }}>
@@ -75,6 +77,32 @@ const Item = ({ producto }) => {
                                 "/products/placeholder.svg";
                         }}
                     />
+
+                    {typeof stock === "number" && stock <= 0 && (
+                        <Chip
+                            size="small"
+                            color="error"
+                            label={t("product.outOfStock")}
+                            sx={{ position: "absolute", top: 8, right: 8 }}
+                        />
+                    )}
+
+                    {typeof stock === "number" &&
+                        stock > 0 &&
+                        stock < 10 && (
+                        <Chip
+                            size="small"
+                            color="warning"
+                            label={t("product.onlyLeft", {
+                                count: stock,
+                            })}
+                            sx={{
+                                position: "absolute",
+                                top: 8,
+                                right: 8,
+                            }}
+                        />
+                    )}
                 </Box>
 
                 <CardContent
@@ -131,8 +159,11 @@ const Item = ({ producto }) => {
                         fullWidth
                         variant="contained"
                         color="secondary"
+                        disabled={typeof stock === "number" && stock <= 0}
                         onClick={handleAddToCart}>
-                        {t("product.addToCart")}
+                        {typeof stock === "number" && stock <= 0
+                            ? t("product.outOfStock")
+                            : t("product.addToCart")}
                     </Button>
                 </Box>
             </Card>
@@ -148,6 +179,7 @@ Item.propTypes = {
         image: PropTypes.string.isRequired,
         category: PropTypes.string,
         rating: PropTypes.number,
+        stock: PropTypes.number,
     }).isRequired,
 };
 

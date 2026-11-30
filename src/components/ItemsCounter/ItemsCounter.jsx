@@ -14,9 +14,13 @@ import PropTypes from "prop-types";
 
 /* Imports */
 
-const ItemsCounter = ({ initial, OnAdd }) => {
+const ItemsCounter = ({ initial, OnAdd, maxStock }) => {
     const { t } = useTranslation();
-    const [count, setCount] = useState(initial);
+    const max = typeof maxStock === "number" ? maxStock : Infinity;
+    const outOfStock = max <= 0;
+    const [count, setCount] = useState(() =>
+        Math.max(1, Math.min(initial, Number.isFinite(max) ? max : initial))
+    );
 
     const remove = () => {
         if (count > 1) {
@@ -25,8 +29,21 @@ const ItemsCounter = ({ initial, OnAdd }) => {
     };
 
     const add = () => {
-        setCount(count + 1);
+        if (count < max) {
+            setCount(count + 1);
+        }
     };
+
+    if (outOfStock) {
+        return (
+            <Button
+                variant="contained"
+                size="large"
+                disabled>
+                {t("product.outOfStock")}
+            </Button>
+        );
+    }
 
     return (
         <Box
@@ -47,6 +64,7 @@ const ItemsCounter = ({ initial, OnAdd }) => {
                 }}>
                 <IconButton
                     aria-label="decrease quantity"
+                    disabled={count <= 1}
                     onClick={remove}>
                     <RemoveIcon fontSize="small" />
                 </IconButton>
@@ -59,6 +77,7 @@ const ItemsCounter = ({ initial, OnAdd }) => {
 
                 <IconButton
                     aria-label="increase quantity"
+                    disabled={count >= max}
                     onClick={add}>
                     <AddIcon fontSize="small" />
                 </IconButton>
@@ -78,6 +97,7 @@ const ItemsCounter = ({ initial, OnAdd }) => {
 ItemsCounter.propTypes = {
     initial: PropTypes.number.isRequired,
     OnAdd: PropTypes.func.isRequired,
+    maxStock: PropTypes.number,
 };
 
 export default ItemsCounter;

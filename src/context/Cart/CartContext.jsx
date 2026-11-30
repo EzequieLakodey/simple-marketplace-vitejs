@@ -28,17 +28,21 @@ export const CartProvider = ({ children }) => {
 
     const AddItemsToCart = (data, count = 1) => {
         setCart((prevCart) => {
+            const max = typeof data.stock === "number" ? data.stock : Infinity;
             const existingItem = prevCart.find((item) => item.id === data.id);
 
             if (existingItem) {
                 return prevCart.map((item) =>
                     item.id === data.id
-                        ? { ...item, count: item.count + count }
+                        ? {
+                            ...item,
+                            count: Math.min(item.count + count, max),
+                        }
                         : item
                 );
             }
 
-            return [...prevCart, { ...data, count }];
+            return [...prevCart, { ...data, count: Math.min(count, max) }];
         });
     };
 
@@ -48,9 +52,18 @@ export const CartProvider = ({ children }) => {
 
     const incrementItem = (id) => {
         setCart((prevCart) =>
-            prevCart.map((item) =>
-                item.id === id ? { ...item, count: item.count + 1 } : item
-            )
+            prevCart.map((item) => {
+                if (item.id !== id) {
+                    return item;
+                }
+
+                const max =
+                    typeof item.stock === "number" ? item.stock : Infinity;
+
+                return item.count >= max
+                    ? item
+                    : { ...item, count: item.count + 1 };
+            })
         );
     };
 

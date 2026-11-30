@@ -6,6 +6,7 @@ import {
     Box,
     Button,
     CardMedia,
+    Chip,
     CircularProgress,
     Container,
     Paper,
@@ -144,12 +145,29 @@ const ItemsDetails = () => {
                     </Box>
 
                     {typeof product.stock === "number" && (
-                        <Typography
-                            variant="body2"
-                            color="text.secondary"
-                            sx={{ mb: 2 }}>
-                            {t("product.inStock", { count: product.stock })}
-                        </Typography>
+                        <Box sx={{ mb: 2 }}>
+                            <Chip
+                                size="small"
+                                color={
+                                    product.stock <= 0
+                                        ? "error"
+                                        : product.stock < 10
+                                            ? "warning"
+                                            : "success"
+                                }
+                                label={
+                                    product.stock <= 0
+                                        ? t("product.outOfStock")
+                                        : product.stock < 10
+                                            ? t("product.onlyLeft", {
+                                                count: product.stock,
+                                            })
+                                            : t("product.inStock", {
+                                                count: product.stock,
+                                            })
+                                }
+                            />
+                        </Box>
                     )}
 
                     <Typography
@@ -161,6 +179,7 @@ const ItemsDetails = () => {
 
                     <ItemsCounter
                         initial={1}
+                        maxStock={product.stock}
                         OnAdd={handleAdd}
                     />
                 </Grid>
