@@ -9,6 +9,7 @@ import {
     Chip,
     CircularProgress,
     Container,
+    Divider,
     Paper,
     Typography,
 } from "@mui/material";
@@ -22,6 +23,7 @@ import { useWishlist } from "../../context/Wishlist/WishlistContext";
 
 // Components
 import ItemsCounter from "../ItemsCounter/ItemsCounter";
+import ReviewsSection from "../Reviews/ReviewsSection";
 
 // Data Hook
 import { useProduct } from "../../utils/hooks/useProduct";
@@ -206,6 +208,10 @@ const ItemsDetails = () => {
                     </Box>
                 </Grid>
             </Grid>
+
+            <Divider sx={{ my: 4 }} />
+
+            <ReviewsSection product={product} />
         </Container>
     );
 };

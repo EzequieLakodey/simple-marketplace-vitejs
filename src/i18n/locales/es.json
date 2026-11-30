@@ -205,6 +205,19 @@
         "itemsCount_one": "{{count}} ítem",
         "itemsCount_other": "{{count}} ítems"
     },
+    "reviews": {
+        "title": "Reseñas",
+        "empty": "Todavía no hay reseñas. Sé el primero en reseñar este producto.",
+        "write": "Escribí una reseña",
+        "rating": "Calificación",
+        "comment": "Comentario",
+        "submit": "Publicar reseña",
+        "loginHint": "Iniciá sesión para escribir una reseña.",
+        "already": "Ya reseñaste este producto.",
+        "error": "No pudimos guardar tu reseña.",
+        "success": "¡Gracias! Tu reseña fue publicada.",
+        "average": "{{rating}} de 5"
+    },
     "notFound": {
         "title": "Página no encontrada",
         "hint": "La página que buscás no existe o fue movida.",

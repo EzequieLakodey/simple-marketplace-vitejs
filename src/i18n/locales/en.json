@@ -205,6 +205,19 @@
         "itemsCount_one": "{{count}} item",
         "itemsCount_other": "{{count}} items"
     },
+    "reviews": {
+        "title": "Reviews",
+        "empty": "No reviews yet. Be the first to review this product.",
+        "write": "Write a review",
+        "rating": "Rating",
+        "comment": "Comment",
+        "submit": "Submit review",
+        "loginHint": "Sign in to write a review.",
+        "already": "You already reviewed this product.",
+        "error": "We could not save your review.",
+        "success": "Thanks! Your review was published.",
+        "average": "{{rating}} out of 5"
+    },
     "notFound": {
         "title": "Page not found",
         "hint": "The page you are looking for does not exist or was moved.",
