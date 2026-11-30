@@ -96,15 +96,6 @@ const OrderCreator = () => {
         setError("");
 
         try {
-            sessionStorage.setItem(
-                "pendingOrder",
-                JSON.stringify({
-                    customer: values,
-                    items: cart,
-                    total: cartTotal,
-                })
-            );
-
             const response = await fetch("/api/create-checkout-session", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },

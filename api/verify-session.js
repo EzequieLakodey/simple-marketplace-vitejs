@@ -1,5 +1,7 @@
 import Stripe from "stripe";
 
+import { finalizeOrder } from "../lib/finalizeOrder.js";
+
 const getStripe = () => {
     const secretKey =
         process.env.STRIPE_SECRET_KEY || process.env.STRIPE_API;
@@ -28,10 +30,21 @@ export default async function handler(req, res) {
             expand: ["line_items"],
         });
 
+        let finalization = { processed: false, orderId: null };
+
+        if (session.payment_status === "paid") {
+            finalization = await finalizeOrder({
+                session,
+                source: "success",
+            });
+        }
+
         return res.status(200).json({
             paid: session.payment_status === "paid",
             status: session.payment_status,
             sessionId: session.id,
+            orderId: finalization.orderId || null,
+            alreadyProcessed: Boolean(finalization.alreadyProcessed),
             amountTotal: session.amount_total,
             currency: session.currency,
             userId: session.client_reference_id,

@@ -16,6 +16,7 @@ export default function handler(req, res) {
             stripe: Boolean(
                 process.env.STRIPE_SECRET_KEY || process.env.STRIPE_API
             ),
+            stripeWebhook: Boolean(process.env.STRIPE_WEBHOOK_SECRET),
             firebaseServiceAccount: Boolean(
                 process.env.FIREBASE_SERVICE_ACCOUNT
             ),

@@ -17,10 +17,6 @@ import {
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
 
-// Firebase
-import { addDoc, collection, serverTimestamp } from "firebase/firestore";
-import { db } from "../../utils/firebase/config";
-
 // Context
 import { useAuth } from "../../context/Auth/AuthContext";
 import { useCart } from "../../context/Cart/CartContext";
@@ -30,7 +26,7 @@ const CheckoutSuccess = () => {
     const [searchParams] = useSearchParams();
     const sessionId = searchParams.get("session_id");
     const { user } = useAuth();
-    const { cart, cartTotal, clearCart } = useCart();
+    const { clearCart } = useCart();
     const [status, setStatus] = useState("loading");
     const [orderId, setOrderId] = useState("");
     const hasRun = useRef(false);
@@ -42,7 +38,7 @@ const CheckoutSuccess = () => {
 
         hasRun.current = true;
 
-        const verifyAndStore = async () => {
+        const verifyOrder = async () => {
             if (!sessionId || !user) {
                 setStatus("error");
                 return;
@@ -59,48 +55,15 @@ const CheckoutSuccess = () => {
                 if (
                     !response.ok ||
                     !data.paid ||
+                    !data.orderId ||
                     (data.userId && data.userId !== user.uid)
                 ) {
                     setStatus("error");
                     return;
                 }
 
-                const processedKey = `processed-order-${sessionId}`;
-                const existingOrderId =
-                    sessionStorage.getItem(processedKey);
-
-                if (existingOrderId) {
-                    setOrderId(existingOrderId);
-                    setStatus("paid");
-                    return;
-                }
-
-                const pending = JSON.parse(
-                    sessionStorage.getItem("pendingOrder") || "null"
-                );
-                const items = pending?.items?.length
-                    ? pending.items
-                    : cart;
-                const total = pending?.total || cartTotal;
-                const customer = pending?.customer || {
-                    email: data.customerEmail,
-                };
-
-                const orderRef = await addDoc(collection(db, "orders"), {
-                    userId: user.uid,
-                    items,
-                    total,
-                    customer,
-                    stripeSessionId: sessionId,
-                    status: "paid",
-                    createdAt: serverTimestamp(),
-                });
-
-                sessionStorage.setItem(processedKey, orderRef.id);
-                sessionStorage.removeItem("pendingOrder");
                 clearCart();
-
-                setOrderId(orderRef.id);
+                setOrderId(data.orderId);
                 setStatus("paid");
             } catch (error) {
                 console.error("checkout-success:", error);
@@ -108,8 +71,8 @@ const CheckoutSuccess = () => {
             }
         };
 
-        verifyAndStore();
-    }, [sessionId, user, cart, cartTotal, clearCart]);
+        verifyOrder();
+    }, [sessionId, user, clearCart]);
 
     return (
         <Container maxWidth="sm">

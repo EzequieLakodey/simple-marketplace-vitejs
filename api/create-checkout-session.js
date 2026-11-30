@@ -1,4 +1,8 @@
+import { randomUUID } from "node:crypto";
 import Stripe from "stripe";
+import { FieldValue } from "firebase-admin/firestore";
+
+import { getDb } from "../lib/firebaseAdmin.js";
 
 const getStripe = () => {
     const secretKey =
@@ -84,7 +88,7 @@ export default async function handler(req, res) {
             return res.status(400).json({ error: "Cart is empty." });
         }
 
-        const lineItems = await Promise.all(
+        const validatedItems = await Promise.all(
             items.map(async (item) => {
                 const product = await fetchProduct(item.id);
                 const quantity = Math.min(
@@ -92,43 +96,90 @@ export default async function handler(req, res) {
                     Math.max(1, Math.floor(Number(item.quantity) || 1))
                 );
 
-                return {
-                    quantity,
-                    price_data: {
-                        currency: "usd",
-                        unit_amount: Math.round(product.price * 100),
-                        product_data: {
-                            name: product.title,
-                            images:
-                                product.image && product.image.startsWith("/")
-                                    ? [`${siteUrl}${product.image}`]
-                                    : product.image
-                                    ? [product.image]
-                                    : [],
-                        },
-                    },
-                };
+                return { product, quantity };
             })
         );
 
-        const session = await stripe.checkout.sessions.create({
-            mode: "payment",
-            line_items: lineItems,
-            customer_email: customer?.email,
-            client_reference_id: userId || undefined,
-            metadata: {
-                userId: userId || "",
-                customerName: `${customer?.name || ""} ${
-                    customer?.lastName || ""
-                }`.trim(),
+        const lineItems = validatedItems.map(({ product, quantity }) => ({
+            quantity,
+            price_data: {
+                currency: "usd",
+                unit_amount: Math.round(product.price * 100),
+                product_data: {
+                    name: product.title,
+                    images:
+                        product.image && product.image.startsWith("/")
+                            ? [`${siteUrl}${product.image}`]
+                            : product.image
+                            ? [product.image]
+                            : [],
+                },
             },
-            success_url: `${siteUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
-            cancel_url: `${siteUrl}/checkout/cancel`,
+        }));
+
+        const total = validatedItems.reduce(
+            (sum, { product, quantity }) =>
+                sum + product.price * quantity,
+            0
+        );
+
+        const orderId = randomUUID();
+        const pendingRef = getDb()
+            .collection("pendingOrders")
+            .doc(orderId);
+
+        await pendingRef.set({
+            userId: userId || "",
+            items: validatedItems.map(({ product, quantity }) => ({
+                id: product.id,
+                title: product.title,
+                price: product.price,
+                image: product.image || "",
+                count: quantity,
+            })),
+            total,
+            customer: customer || {},
+            status: "pending",
+            createdAt: FieldValue.serverTimestamp(),
         });
 
-        return res.status(200).json({ id: session.id, url: session.url });
+        let session;
+
+        try {
+            session = await stripe.checkout.sessions.create({
+                mode: "payment",
+                line_items: lineItems,
+                customer_email: customer?.email,
+                client_reference_id: userId || undefined,
+                metadata: {
+                    userId: userId || "",
+                    orderId,
+                    customerName: `${customer?.name || ""} ${
+                        customer?.lastName || ""
+                    }`.trim(),
+                },
+                success_url: `${siteUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
+                cancel_url: `${siteUrl}/checkout/cancel`,
+            });
+        } catch (stripeError) {
+            await pendingRef.delete().catch(() => {});
+            throw stripeError;
+        }
+
+        return res.status(200).json({
+            id: session.id,
+            url: session.url,
+            orderId,
+        });
     } catch (error) {
         console.error("create-checkout-session:", error);
-        return res.status(500).json({ error: error.message });
+
+        const isConfigError = /FIREBASE_SERVICE_ACCOUNT/.test(
+            error.message || ""
+        );
+
+        return res
+            .status(isConfigError ? 503 : 500)
+            .json({ error: error.message });
     }
 }

@@ -23,18 +23,16 @@ service cloud.firestore {
         }
 
         match /orders/{orderId} {
-            allow create: if request.auth != null
-                && request.resource.data.userId == request.auth.uid
-                && request.resource.data.items is list
-                && request.resource.data.items.size() > 0
-                && request.resource.data.total is number
-                && request.resource.data.total > 0
-                && !('password' in request.resource.data);
+            allow create: if false;
             allow read: if isAdmin()
                 || (request.auth != null
                     && resource.data.userId == request.auth.uid);
             allow update: if isAdmin();
             allow delete: if false;
+        }
+
+        match /pendingOrders/{orderId} {
+            allow read, write: if false;
         }
 
         match /messages/{messageId} {

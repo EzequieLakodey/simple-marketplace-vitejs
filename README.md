@@ -89,7 +89,12 @@ The project is intentionally focused on the frontend plus a small serverless lay
 ├── api/                      # Vercel serverless functions
 │   ├── create-checkout-session.js
 │   ├── verify-session.js
-│   └── contact.js
+│   ├── stripe-webhook.js
+│   ├── contact.js
+│   └── health.js
+├── lib/                      # Shared server-side helpers
+│   ├── firebaseAdmin.js
+│   └── finalizeOrder.js
 ├── docs/screenshots/         # README screenshots
 ├── public/
 │   ├── products/             # Self-hosted product images (WebP)
@@ -120,6 +125,7 @@ The project is intentionally focused on the frontend plus a small serverless lay
 - `products/{id}` — `title`, `price`, `description`, `category`, `image`, `stock`, `rating`, `visible`.
 - `users/{uid}` — `displayName`, `email`, `createdAt` (never passwords).
 - `orders/{id}` — `userId`, `items[]`, `total`, `customer`, `stripeSessionId`, `status`, `createdAt`.
+- `pendingOrders/{orderId}` — temporary order created at checkout until payment is finalized.
 - `messages/{id}` — `name`, `email`, `subject`, `message`, `status`, `createdAt`.
 - `reviews/{id}` — `productId`, `userId`, `displayName`, `rating` (1–5), `comment`, `createdAt`.
 
@@ -127,7 +133,8 @@ Security rules (`firestore.rules`):
 
 - `products`: public read only for visible products; only admins can write.
 - `users`: only the owner can read/update; no password fields.
-- `orders`: users create/read their own orders; admins can read all and update status.
+- `orders`: server-only creation; users can read their own orders and admins can read all/update status.
+- `pendingOrders`: no client access (Admin SDK only).
 - `messages`: no client access; admins can read/update. The contact form writes via the Admin SDK.
 - `reviews`: public read; authenticated users can create one review per product (validated 1–5 stars and comment length); owner/admin can update or delete.
 
@@ -164,6 +171,7 @@ VITE_FIREBASE_APP_ID=
 
 # Server-side only (never prefix with VITE_)
 STRIPE_SECRET_KEY=
+STRIPE_WEBHOOK_SECRET=
 PUBLIC_SITE_URL=
 
 # Contact form
@@ -242,6 +250,7 @@ The app is deployed on **Vercel**:
 3. Add the environment variables in **Production** and **Preview**:
     - all `VITE_FIREBASE_*`
     - `STRIPE_SECRET_KEY`
+    - `STRIPE_WEBHOOK_SECRET` (from the Stripe event destination)
     - `PUBLIC_SITE_URL` (e.g. `https://simple-marketplace-tyyp.vercel.app`)
     - `FIREBASE_SERVICE_ACCOUNT` (JSON) for the contact form
     - `KV_REST_API_URL` and `KV_REST_API_TOKEN` for rate limiting
@@ -255,11 +264,23 @@ The app is deployed on **Vercel**:
 ### Payment flow
 
 1. The checkout form posts the cart to `POST /api/create-checkout-session`.
-2. The function validates prices against Firestore and creates a Stripe Checkout Session.
+2. The function validates prices against Firestore, creates a **pending order** and then a Stripe Checkout Session with `metadata.orderId`.
 3. Stripe redirects back to `/checkout/success?session_id=...`.
-4. `/api/verify-session` confirms the payment; the authenticated client stores the order in Firestore and clears the cart.
+4. `/api/verify-session` confirms the payment and calls the same idempotent finalizer used by the webhook.
+5. `POST /api/stripe-webhook` verifies the Stripe signature and finalizes the order: creates `orders/{orderId}`, decrements stock in a transaction and deletes the pending order.
 
-No Stripe webhook is required for this demo.
+Both paths are idempotent: if the order already exists, stock is not decremented again. The handler supports **Thin** and **Snapshot** payload styles.
+
+### Stripe webhook setup
+
+Create an event destination in **Test mode** with:
+
+- **Payload style:** Thin (recommended) or Snapshot — both work.
+- **Scope:** Your account.
+- **Endpoint URL:** `https://<your-domain>/api/stripe-webhook`.
+- **Events:** `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.expired`.
+
+Copy the signing secret (`whsec_...`) into Vercel as `STRIPE_WEBHOOK_SECRET` and redeploy. `checkout.session.expired` cleans up abandoned pending orders.
 
 ## Roadmap
 
@@ -271,8 +292,8 @@ No Stripe webhook is required for this demo.
 - [x] Order history page for authenticated users.
 - [x] Automated tests (Vitest + Testing Library).
 - [x] Reviews and wishlist.
-- [ ] Product image upload to Firebase Storage.
-- [ ] Stripe webhook and transactional stock decrement.
+- [x] Stripe webhook and transactional stock decrement.
+- [ ] Product image upload (Firebase Storage requires the Blaze plan; image URLs are supported).
 
 ## License
 
