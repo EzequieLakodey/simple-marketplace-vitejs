@@ -1,19 +1,19 @@
 // Router Dom
-import { useNavigate } from "react-router";
+import { useNavigate } from "react-router-dom";
 
 // Material Ui
 import {
+    Button,
     Card,
+    CardActionArea,
     CardContent,
     CardMedia,
     Typography,
-    CardActionArea,
-    Button,
 } from "@mui/material";
 import Grid from "@mui/material/Unstable_Grid2";
 
-// Hooks
-import useResizeImage from "../../utils/hooks/useResizeImage";
+// Context
+import { useCart } from "../../context/Cart/CartContext";
 
 // PropTypes
 import PropTypes from "prop-types";
@@ -21,9 +21,14 @@ import PropTypes from "prop-types";
 /* Imports */
 
 const Item = ({ producto }) => {
-    const { width, height } = useResizeImage(13 * 16, 13 * 16);
     const navigateToPage = useNavigate();
-    const { id, title, price, image } = producto;
+    const { AddItemsToCart } = useCart();
+    const { id, title, price, image, rating } = producto;
+
+    const handleAddToCart = (event) => {
+        event.stopPropagation();
+        AddItemsToCart(producto, 1);
+    };
 
     return (
         <Grid
@@ -44,12 +49,17 @@ const Item = ({ producto }) => {
                             className="item-card-img"
                             sx={{ m: 0, p: 0 }}>
                             <CardMedia
-                                style={{ width, height }}
                                 component="img"
                                 image={image}
                                 alt={title}
                                 loading="lazy"
                                 decoding="async"
+                                sx={{
+                                    width: "100%",
+                                    height: 208,
+                                    objectFit: "contain",
+                                    p: 1,
+                                }}
                                 onError={(event) => {
                                     event.currentTarget.onerror = null;
                                     event.currentTarget.src =
@@ -70,7 +80,9 @@ const Item = ({ producto }) => {
                                 className="card-item-rating"
                                 variant="inherit"
                                 component="p">
-                                NOT RATED
+                                {typeof rating === "number"
+                                    ? `★ ${rating.toFixed(1)}`
+                                    : "No rating"}
                             </Typography>
 
                             <Typography
@@ -81,11 +93,13 @@ const Item = ({ producto }) => {
                             </Typography>
                         </CardContent>
                     </CardActionArea>
+
                     <Button
                         variant="contained"
                         color="secondary"
                         sx={{ height: "2rem" }}
-                        fullWidth>
+                        fullWidth
+                        onClick={handleAddToCart}>
                         Add to cart
                     </Button>
                 </Grid>
@@ -100,6 +114,7 @@ Item.propTypes = {
         title: PropTypes.string.isRequired,
         price: PropTypes.number.isRequired,
         image: PropTypes.string.isRequired,
+        rating: PropTypes.number,
     }).isRequired,
 };
 

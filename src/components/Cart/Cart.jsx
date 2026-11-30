@@ -1,103 +1,145 @@
-// React
-import { useContext } from "react";
-
 // React Router Dom
-import { useNavigate } from "react-router";
+import { useNavigate } from "react-router-dom";
 
 // Material ui
 import {
+    Box,
+    Button,
     Card,
     CardContent,
     CardMedia,
-    Typography,
     Container,
-    Button,
     IconButton,
+    Typography,
 } from "@mui/material";
 import Grid from "@mui/material/Unstable_Grid2";
+import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
+import DeleteIcon from "@mui/icons-material/Delete";
 
 // Context
-import { CartContext } from "../../context/Cart/CartContext";
+import { useCart } from "../../context/Cart/CartContext";
 
 /* Imports */
 
 const Cart = () => {
-    const { cart, removeItemFromCart, clearCart } = useContext(CartContext);
+    const {
+        cart,
+        cartTotal,
+        incrementItem,
+        decrementItem,
+        removeItemFromCart,
+        clearCart,
+    } = useCart();
     const navigateToPage = useNavigate();
-    const hasItems = cart.length > 0;
 
     return (
         <article>
             <Container maxWidth={"lg"}>
                 <Grid>
                     <Container className="card-box-container">
-                        {cart.map((i, index) => (
+                        {cart.map((item) => (
                             <Card
                                 className="card-container"
-                                key={index}>
+                                key={item.id}>
                                 <CardContent className="cart-cards-content">
                                     <CardMedia
                                         style={{ maxWidth: 50 }}
                                         component="img"
-                                        image={i.image}
-                                        alt={i.title}
+                                        image={item.image}
+                                        alt={item.title}
+                                        onError={(event) => {
+                                            event.currentTarget.onerror = null;
+                                            event.currentTarget.src =
+                                                "/products/placeholder.svg";
+                                        }}
                                     />
 
                                     <Container className="cart-typography-container">
                                         <Typography
                                             component="p"
                                             variant="inherit">
-                                            {i.title}
+                                            {item.title}
                                         </Typography>
 
                                         <Typography
                                             variant="inherit"
                                             component="p">
-                                            Qty {i.count} ({Math.ceil(i.price)}
-                                            $)
-                                        </Typography>
-
-                                        <Typography
-                                            variant="inherit"
-                                            component="p">
-                                            Total{" "}
-                                            {Math.ceil(i.price) * i.count +
-                                                " $"}
+                                            ${item.price} each
                                         </Typography>
                                     </Container>
 
                                     <IconButton
-                                        onClick={() => {
-                                            removeItemFromCart(i);
+                                        aria-label={`Decrease quantity of ${item.title}`}
+                                        onClick={() => decrementItem(item.id)}>
+                                        <RemoveIcon fontSize="small" />
+                                    </IconButton>
+
+                                    <Typography
+                                        component="span"
+                                        sx={{ minWidth: 24, textAlign: "center" }}>
+                                        {item.count}
+                                    </Typography>
+
+                                    <IconButton
+                                        aria-label={`Increase quantity of ${item.title}`}
+                                        onClick={() => incrementItem(item.id)}>
+                                        <AddIcon fontSize="small" />
+                                    </IconButton>
+
+                                    <Typography
+                                        component="span"
+                                        sx={{
+                                            minWidth: 80,
+                                            textAlign: "right",
+                                            fontWeight: 600,
                                         }}>
-                                        <RemoveIcon fontSize="large" />
+                                        $
+                                        {(item.price * item.count).toFixed(2)}
+                                    </Typography>
+
+                                    <IconButton
+                                        aria-label={`Remove ${item.title}`}
+                                        onClick={() =>
+                                            removeItemFromCart(item)
+                                        }>
+                                        <DeleteIcon fontSize="small" />
                                     </IconButton>
                                 </CardContent>
                             </Card>
                         ))}
 
-                        <Container className="cart-btns-container">
-                            {hasItems && (
-                                <Button
-                                    className="cart-proceed-btn"
-                                    variant="outlined"
-                                    onClick={() => {
-                                        navigateToPage("/order");
-                                    }}>
-                                    Proceed
-                                </Button>
-                            )}
+                        <Box
+                            className="cart-btns-container"
+                            sx={{
+                                display: "flex",
+                                flexDirection: "column",
+                                alignItems: "flex-end",
+                                gap: 1,
+                                mt: 2,
+                            }}>
+                            <Typography variant="h6">
+                                Total: ${cartTotal.toFixed(2)}
+                            </Typography>
 
-                            {hasItems && (
+                            <Box sx={{ display: "flex", gap: 1 }}>
                                 <Button
                                     variant="outlined"
                                     onClick={clearCart}
                                     className="cart-clear-btn">
                                     Clear cart
                                 </Button>
-                            )}
-                        </Container>
+
+                                <Button
+                                    className="cart-proceed-btn"
+                                    variant="contained"
+                                    onClick={() => {
+                                        navigateToPage("/order");
+                                    }}>
+                                    Proceed to checkout
+                                </Button>
+                            </Box>
+                        </Box>
                     </Container>
                 </Grid>
             </Container>

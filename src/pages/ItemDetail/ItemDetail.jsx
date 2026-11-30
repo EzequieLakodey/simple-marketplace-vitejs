@@ -1,13 +1,13 @@
 // Components
-import ItemsDetailsContainer from "../../components/ItemsDetailsContainer/ItemsDetailsContainer";
+import ItemsDetails from "../../components/ItemsDetails/ItemsDetails";
 
 /* Imports */
 
 const ItemDetail = () => {
     return (
-        <article>
-            <ItemsDetailsContainer />
-        </article>
+        <main>
+            <ItemsDetails />
+        </main>
     );
 };
 

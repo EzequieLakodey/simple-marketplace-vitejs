@@ -1,96 +1,134 @@
+// React Router Dom
+import { useNavigate, useParams } from "react-router-dom";
+
+// Material Ui
+import {
+    Box,
+    Button,
+    CardMedia,
+    CircularProgress,
+    Typography,
+} from "@mui/material";
+import Grid from "@mui/material/Unstable_Grid2";
+
 // Context
-import { useContext } from "react";
-import { CartContext } from "../../context/Cart/CartContext";
+import { useCart } from "../../context/Cart/CartContext";
 
 // Components
 import ItemsCounter from "../ItemsCounter/ItemsCounter";
 
-// React Router Dom
-import { useNavigate } from "react-router";
-
-// Material Ui
-import {
-    Card,
-    CardContent,
-    CardMedia,
-    Typography,
-    Container,
-} from "@mui/material";
-import Grid from "@mui/material/Unstable_Grid2";
-
 // Data Hook
-import useGetProductDetails from "../../utils/hooks/useGetProductsDetails";
+import { useProduct } from "../../utils/hooks/useProduct";
 
 /* Imports */
 
 const ItemsDetails = () => {
-    const { AddItemsToCart } = useContext(CartContext);
-    const { data: productsData } = useGetProductDetails();
-
+    const { id } = useParams();
+    const { data: product, isLoading } = useProduct(id);
+    const { AddItemsToCart } = useCart();
     const navigateToPage = useNavigate();
 
-    const OnAdd = (count) => {
-        AddItemsToCart(productsData, count);
-
-        navigateToPage("/");
+    const handleAdd = (count) => {
+        AddItemsToCart(product, count);
+        navigateToPage("/cart");
     };
 
+    if (isLoading) {
+        return (
+            <Box sx={{ display: "flex", justifyContent: "center", py: 8 }}>
+                <CircularProgress color="success" />
+            </Box>
+        );
+    }
+
+    if (!product) {
+        return (
+            <Box sx={{ py: 8, textAlign: "center" }}>
+                <Typography
+                    variant="h5"
+                    component="h1"
+                    gutterBottom>
+                    Product not found
+                </Typography>
+
+                <Button
+                    variant="contained"
+                    onClick={() => navigateToPage("/")}>
+                    Back to shop
+                </Button>
+            </Box>
+        );
+    }
+
     return (
-        <Grid sx={{ display: "flex", justifyContent: "center" }}>
-            <Card className='card-details'>
-                <CardContent>
-                    <Container>
-                        <Typography
-                            variant='inherit'
-                            component='h3'>
-                            {productsData?.title}
-                        </Typography>
+        <Grid
+            container
+            spacing={4}
+            sx={{ justifyContent: "center", py: 4 }}>
+            <Grid
+                xs={12}
+                md={5}>
+                <CardMedia
+                    component="img"
+                    image={product.image}
+                    alt={product.title}
+                    sx={{
+                        width: "100%",
+                        maxHeight: 420,
+                        objectFit: "contain",
+                    }}
+                    onError={(event) => {
+                        event.currentTarget.onerror = null;
+                        event.currentTarget.src =
+                            "/products/placeholder.svg";
+                    }}
+                />
+            </Grid>
 
-                        <Typography
-                            variant='inherit'
-                            component='h5'>
-                            {productsData?.category}
-                        </Typography>
-                    </Container>
-                </CardContent>
+            <Grid
+                xs={12}
+                md={6}>
+                <Typography
+                    variant="overline"
+                    color="text.secondary">
+                    {product.category}
+                </Typography>
 
-                <Container className='card-detail-img'>
-                    <CardMedia
-                        component='img'
-                        image={productsData?.image}
-                        alt={"image" + productsData?.title + productsData?.id}
-                        loading='lazy'
-                        decoding='async'
-                        onError={(event) => {
-                            event.currentTarget.onerror = null;
-                            event.currentTarget.src =
-                                "/products/placeholder.svg";
-                        }}
-                    />
-                </Container>
+                <Typography
+                    variant="h4"
+                    component="h1"
+                    gutterBottom>
+                    {product.title}
+                </Typography>
 
-                <CardContent>
-                    <Container>
-                        <Typography
-                            variant='inherit'
-                            component='h4'>
-                            {productsData?.price} $
-                        </Typography>
-                    </Container>
+                <Typography
+                    variant="h5"
+                    color="primary"
+                    gutterBottom>
+                    ${product.price}
+                </Typography>
 
-                    <Container>
-                        <Typography
-                            variant='inherit'
-                            component='em'>
-                            {productsData?.description}
-                        </Typography>
-                    </Container>
-                </CardContent>
+                {typeof product.rating === "number" && (
+                    <Typography
+                        variant="body2"
+                        color="text.secondary"
+                        gutterBottom>
+                        ★ {product.rating.toFixed(1)}
+                    </Typography>
+                )}
+
+                <Typography
+                    variant="body1"
+                    color="text.secondary"
+                    paragraph>
+                    {product.description}
+                </Typography>
 
                 <ItemsCounter
                     initial={1}
-                    OnAdd={OnAdd}></ItemsCounter>
-            </Card>
+                    OnAdd={handleAdd}
+                />
+            </Grid>
         </Grid>
     );
 };

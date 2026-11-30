@@ -1,35 +1,52 @@
-// React
-import { useContext, useEffect } from "react";
-
 // React Router Dom
-import { useNavigate } from "react-router";
+import { Link as RouterLink } from "react-router-dom";
 
-// Context
-import { CartContext } from "../../context/Cart/CartContext";
+// Material Ui
+import { Box, Button, Container, Typography } from "@mui/material";
 
 // Components
 import Cart from "../../components/Cart/Cart";
 
+// Context
+import { useCart } from "../../context/Cart/CartContext";
+
 /* Imports */
 
 function CartPage() {
-    const { cart } = useContext(CartContext);
-    const navigateToPage = useNavigate();
+    const { cart } = useCart();
 
-    useEffect(() => {
-        if (cart.length === 0) {
-            navigateToPage("/");
-        }
-    }, [cart, navigateToPage]);
+    if (cart.length === 0) {
+        return (
+            <Container>
+                <Box sx={{ py: 8, textAlign: "center" }}>
+                    <Typography
+                        variant="h5"
+                        component="h1"
+                        gutterBottom>
+                        Your cart is empty
+                    </Typography>
 
-    if (cart === 0) {
-        return null;
+                    <Typography
+                        color="text.secondary"
+                        sx={{ mb: 3 }}>
+                        Add some products to start shopping.
+                    </Typography>
+
+                    <Button
+                        component={RouterLink}
+                        to="/"
+                        variant="contained">
+                        Browse products
+                    </Button>
+                </Box>
+            </Container>
+        );
     }
 
     return (
-        <div>
+        <main>
             <Cart />
-        </div>
+        </main>
     );
 }
 

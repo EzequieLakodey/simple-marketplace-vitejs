@@ -1,32 +1,39 @@
-// React
-import { useState } from "react";
-
 // Router Dom
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 
 // Material Ui
 import {
-    MenuItem,
-    FormControl,
-    Select,
-    InputLabel,
     Container,
+    FormControl,
+    InputLabel,
+    MenuItem,
+    Select,
     Typography,
 } from "@mui/material";
 
 // Data Hook
-import useGetCategories from "../../utils/hooks/useGetCategories";
+import { useCategories } from "../../utils/hooks/useCategories";
+
+const formatCategory = (category) =>
+    category
+        .split("-")
+        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(" ");
 
 const CategorySelector = () => {
-    const { data: categories } = useGetCategories();
+    const { data: categories = [] } = useCategories();
     const { categoryId } = useParams();
-    const [selectedCategory, setSelectedCategory] = useState(categoryId || "");
+    const [searchParams] = useSearchParams();
     const navigateToPage = useNavigate();
+    const selectedCategory = categoryId || "All";
 
     const handleCategoryChanger = (category) => {
-        setSelectedCategory(category);
+        const query = searchParams.get("q");
+        const search = query ? `?q=${encodeURIComponent(query)}` : "";
+        const pathname =
+            category === "All" ? "/" : `/category/${category}`;
 
-        navigateToPage(category == "All" ? "/" : `/category/${category}`);
+        navigateToPage(`${pathname}${search}`);
     };
 
     return (
@@ -40,8 +47,8 @@ const CategorySelector = () => {
                     }}
                     label="Category"
                     value={selectedCategory}
-                    onChange={(e) => {
-                        handleCategoryChanger(e.target.value);
+                    onChange={(event) => {
+                        handleCategoryChanger(event.target.value);
                     }}>
                     <MenuItem
                         className="category-selector-options"
@@ -56,7 +63,7 @@ const CategorySelector = () => {
                         </Container>
                     </MenuItem>
 
-                    {categories?.map((category) => (
+                    {categories.map((category) => (
                         <MenuItem
                             key={`menu-item-${category}`}
                             className="category-selector-options"
@@ -65,8 +72,7 @@ const CategorySelector = () => {
                                 <Typography
                                     component={"h3"}
                                     variant="inherit">
-                                    {category.charAt(0).toUpperCase() +
-                                        category.slice(1)}
+                                    {formatCategory(category)}
                                 </Typography>
                             </Container>
                         </MenuItem>
@@ -76,4 +82,5 @@ const CategorySelector = () => {
         </div>
     );
 };
+
 export default CategorySelector;
