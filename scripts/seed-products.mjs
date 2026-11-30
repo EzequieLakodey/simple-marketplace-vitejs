@@ -18,19 +18,13 @@ initializeApp({ credential: cert(serviceAccount) });
 
 const db = getFirestore();
 
-const slugify = (value) =>
-    value
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/(^-|-$)/g, '');
+await db.recursiveDelete(db.collection('products'));
 
 const batch = db.batch();
 
 products.forEach((product) => {
-    const id = slugify(product.title).slice(0, 60);
-    batch.set(db.collection('products').doc(id), product);
+    const { sourceImage, ...data } = product;
+    batch.set(db.collection('products').doc(product.slug), data);
 });
 
 await batch.commit();

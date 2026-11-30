@@ -48,6 +48,13 @@ const Item = ({ producto }) => {
                                 component="img"
                                 image={image}
                                 alt={title}
+                                loading="lazy"
+                                decoding="async"
+                                onError={(event) => {
+                                    event.currentTarget.onerror = null;
+                                    event.currentTarget.src =
+                                        "/products/placeholder.svg";
+                                }}
                             />
                         </CardContent>
 

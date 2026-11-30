@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "lint": "eslint src --ext .js,.jsx",
     "seed": "node scripts/seed-products.mjs",
+    "images:download": "node scripts/download-images.mjs",
     "deploy:rules": "node scripts/deploy-rules.mjs",
     "start": "vite"
   },

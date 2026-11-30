@@ -1,182 +1,266 @@
 [
     {
-        "title": "Fjallraven Foldsack Backpack",
-        "price": 109.95,
-        "description": "Durable everyday backpack with a 15-inch laptop sleeve, padded straps and water-resistant fabric.",
-        "category": "men's clothing",
-        "image": "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_.jpg",
-        "stock": 24,
-        "rating": { "rate": 3.9, "count": 120 }
-    },
-    {
-        "title": "Slim Fit Premium T-Shirt",
-        "price": 22.3,
-        "description": "Breathable cotton t-shirt with a modern slim fit and reinforced collar for everyday wear.",
-        "category": "men's clothing",
-        "image": "https://fakestoreapi.com/img/71-3HjGNDUL._AC_SY879._SX._UX._SY._UY_.jpg",
-        "stock": 80,
-        "rating": { "rate": 4.1, "count": 259 }
-    },
-    {
-        "title": "Mens Cotton Jacket",
-        "price": 55.99,
-        "description": "Lightweight cotton jacket with a clean silhouette, ideal for layering in transitional weather.",
-        "category": "men's clothing",
-        "image": "https://fakestoreapi.com/img/71li-ujtlUL._AC_UX679_.jpg",
-        "stock": 35,
-        "rating": { "rate": 4.7, "count": 500 }
-    },
-    {
-        "title": "Mens Casual Slim Fit Shirt",
-        "price": 15.99,
-        "description": "Versatile casual shirt with a slim fit, soft texture and subtle color for daily outfits.",
-        "category": "men's clothing",
-        "image": "https://fakestoreapi.com/img/71YXzeOuslL._AC_UY879_.jpg",
-        "stock": 60,
-        "rating": { "rate": 2.1, "count": 430 }
-    },
-    {
-        "title": "Legends Naga Chain Bracelet",
-        "price": 695,
-        "description": "Gold and silver dragon station chain bracelet with an intricate hand-finished design.",
-        "category": "jewelery",
-        "image": "https://fakestoreapi.com/img/71pWzhdJNwL._AC_UL640_QL65_ML3_.jpg",
-        "stock": 6,
-        "rating": { "rate": 4.6, "count": 400 }
-    },
-    {
-        "title": "Solid Gold Petite Micropave",
-        "price": 168,
-        "description": "Elegant solid gold ring with a minimal micropave finish, perfect for stacking or solo wear.",
-        "category": "jewelery",
-        "image": "https://fakestoreapi.com/img/61sbMiUnoGL._AC_UL640_QL65_ML3_.jpg",
-        "stock": 12,
-        "rating": { "rate": 3.9, "count": 70 }
-    },
-    {
-        "title": "White Gold Plated Princess Ring",
+        "title": "Essence Mascara Lash Princess",
         "price": 9.99,
-        "description": "Classic white gold plated ring with a princess-cut stone and a comfortable everyday band.",
-        "category": "jewelery",
-        "image": "https://fakestoreapi.com/img/71YAIFU48IL._AC_UL640_QL65_ML3_.jpg",
-        "stock": 40,
-        "rating": { "rate": 3, "count": 400 }
+        "description": "The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula.",
+        "category": "beauty",
+        "slug": "essence-mascara-lash-princess",
+        "image": "/products/essence-mascara-lash-princess.webp",
+        "sourceImage": "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp",
+        "stock": 99,
+        "rating": 2.56
     },
     {
-        "title": "Rose Gold Double Hoop Earrings",
-        "price": 10.99,
-        "description": "Rose gold plated stainless steel double hoop earrings with a polished, tarnish-resistant finish.",
-        "category": "jewelery",
-        "image": "https://fakestoreapi.com/img/51UDEzMJVpL._AC_UL640_QL65_ML3_.jpg",
-        "stock": 50,
-        "rating": { "rate": 1.9, "count": 100 }
+        "title": "Dior J'adore",
+        "price": 89.99,
+        "description": "J'adore by Dior is a luxurious and floral fragrance, known for its blend of ylang-ylang, rose, and jasmine. It embodies femininity and sophistication.",
+        "category": "fragrances",
+        "slug": "dior-j-adore",
+        "image": "/products/dior-j-adore.webp",
+        "sourceImage": "https://cdn.dummyjson.com/product-images/fragrances/dior-j'adore/thumbnail.webp",
+        "stock": 98,
+        "rating": 3.8
     },
     {
-        "title": "WD 2TB Portable External Hard Drive",
-        "price": 64,
-        "description": "Compact USB 3.0 external hard drive with 2TB of storage and plug-and-play compatibility.",
-        "category": "electronics",
-        "image": "https://fakestoreapi.com/img/61IBBVJvSDL._AC_SY879_.jpg",
-        "stock": 18,
-        "rating": { "rate": 3.3, "count": 203 }
-    },
-    {
-        "title": "SanDisk SSD PLUS 1TB Internal SSD",
-        "price": 109,
-        "description": "SATA III internal SSD delivering fast boot times and reliable performance for desktops and laptops.",
-        "category": "electronics",
-        "image": "https://fakestoreapi.com/img/61U7T1koQqL._AC_SX679_.jpg",
-        "stock": 22,
-        "rating": { "rate": 2.9, "count": 470 }
-    },
-    {
-        "title": "Silicon Power 256GB SSD",
-        "price": 109,
-        "description": "2.5-inch 3D NAND SSD with SLC cache for responsive everyday computing and upgrades.",
-        "category": "electronics",
-        "image": "https://fakestoreapi.com/img/71kWymZ+c+L._AC_SX679_.jpg",
-        "stock": 30,
-        "rating": { "rate": 4.8, "count": 319 }
-    },
-    {
-        "title": "WD 4TB Gaming Drive",
-        "price": 114,
-        "description": "Portable 4TB external drive designed for consoles and PC, with fast transfer speeds.",
-        "category": "electronics",
-        "image": "https://fakestoreapi.com/img/61mtL65D4cL._AC_SX679_.jpg",
-        "stock": 15,
-        "rating": { "rate": 4.8, "count": 400 }
-    },
-    {
-        "title": "Acer 21.5-inch Full HD IPS Monitor",
-        "price": 599,
-        "description": "Ultra-thin 21.5-inch IPS monitor with Full HD resolution and wide viewing angles.",
-        "category": "electronics",
-        "image": "https://fakestoreapi.com/img/81QpkIctqPL._AC_SX679_.jpg",
-        "stock": 9,
-        "rating": { "rate": 2.9, "count": 250 }
-    },
-    {
-        "title": "Samsung 49-inch Curved Gaming Monitor",
-        "price": 999.99,
-        "description": "Super ultrawide QLED curved gaming monitor with a 144Hz refresh rate for immersive play.",
-        "category": "electronics",
-        "image": "https://fakestoreapi.com/img/81Zt42ioCgL._AC_SX679_.jpg",
-        "stock": 4,
-        "rating": { "rate": 2.2, "count": 140 }
-    },
-    {
-        "title": "Women's 3-in-1 Snowboard Jacket",
-        "price": 56.99,
-        "description": "Insulated winter jacket with a removable inner layer and adjustable hood for cold days.",
-        "category": "women's clothing",
-        "image": "https://fakestoreapi.com/img/51Y5NI-I5jL._AC_UX679_.jpg",
-        "stock": 28,
-        "rating": { "rate": 2.6, "count": 235 }
-    },
-    {
-        "title": "Hooded Faux Leather Moto Jacket",
-        "price": 29.95,
-        "description": "Edgy faux leather moto jacket with a removable hood and asymmetrical zip closure.",
-        "category": "women's clothing",
-        "image": "https://fakestoreapi.com/img/81XH0e8fefL._AC_UY879_.jpg",
-        "stock": 33,
-        "rating": { "rate": 2.9, "count": 340 }
-    },
-    {
-        "title": "Rain Jacket Women Windbreaker",
-        "price": 39.99,
-        "description": "Lightweight striped rain jacket with a breathable lining and packable hood.",
-        "category": "women's clothing",
-        "image": "https://fakestoreapi.com/img/71HblAHs5xL._AC_UY879_-2.jpg",
-        "stock": 45,
-        "rating": { "rate": 3.8, "count": 679 }
-    },
-    {
-        "title": "Women's Solid Boat Neck Tee",
-        "price": 9.85,
-        "description": "Soft short sleeve tee with a flattering boat neck and a relaxed everyday fit.",
-        "category": "women's clothing",
-        "image": "https://fakestoreapi.com/img/71z3kpMAYsL._AC_UY879_.jpg",
-        "stock": 90,
-        "rating": { "rate": 4.7, "count": 130 }
-    },
-    {
-        "title": "Opna Women's Moisture Tee",
-        "price": 7.95,
-        "description": "Moisture-wicking short sleeve shirt built for training sessions and warm weather.",
-        "category": "women's clothing",
-        "image": "https://fakestoreapi.com/img/51eg55uWmdL._AC_UX679_.jpg",
-        "stock": 120,
-        "rating": { "rate": 4.5, "count": 146 }
-    },
-    {
-        "title": "DANVOUY Casual Cotton T-Shirt",
+        "title": "Olay Ultra Moisture Shea Butter Body Wash",
         "price": 12.99,
-        "description": "Casual cotton t-shirt with a comfortable cut and a clean look for everyday styling.",
-        "category": "women's clothing",
-        "image": "https://fakestoreapi.com/img/61pHAEJ4NMy._AC_UX679_.jpg",
+        "description": "Olay Ultra Moisture Shea Butter Body Wash is a luxurious body wash that hydrates and nourishes your skin with the moisturizing power of shea butter. Enjoy a rich lather and silky-smooth skin.",
+        "category": "skin-care",
+        "slug": "olay-ultra-moisture-shea-butter-body-wash",
+        "image": "/products/olay-ultra-moisture-shea-butter-body-wash.webp",
+        "sourceImage": "https://cdn.dummyjson.com/product-images/skin-care/olay-ultra-moisture-shea-butter-body-wash/thumbnail.webp",
+        "stock": 34,
+        "rating": 4.51
+    },
+    {
+        "title": "Knoll Saarinen Executive Conference Chair",
+        "price": 499.99,
+        "description": "The Knoll Saarinen Executive Conference Chair is a modern and ergonomic chair, perfect for your office or conference room with its timeless design.",
+        "category": "furniture",
+        "slug": "knoll-saarinen-executive-conference-chair",
+        "image": "/products/knoll-saarinen-executive-conference-chair.webp",
+        "sourceImage": "https://cdn.dummyjson.com/product-images/furniture/knoll-saarinen-executive-conference-chair/thumbnail.webp",
+        "stock": 26,
+        "rating": 4.88
+    },
+    {
+        "title": "Table Lamp",
+        "price": 49.99,
+        "description": "The Table Lamp is a functional and decorative lighting solution for your living space. With a modern design, it provides both ambient and task lighting, enhancing the atmosphere.",
+        "category": "home-decoration",
+        "slug": "table-lamp",
+        "image": "/products/table-lamp.webp",
+        "sourceImage": "https://cdn.dummyjson.com/product-images/home-decoration/table-lamp/thumbnail.webp",
+        "stock": 9,
+        "rating": 3.55
+    },
+    {
+        "title": "Boxed Blender",
+        "price": 39.99,
+        "description": "The Boxed Blender is a powerful and compact blender perfect for smoothies, shakes, and more. Its convenient design and multiple functions make it a versatile kitchen appliance.",
+        "category": "kitchen-accessories",
+        "slug": "boxed-blender",
+        "image": "/products/boxed-blender.webp",
+        "sourceImage": "https://cdn.dummyjson.com/product-images/kitchen-accessories/boxed-blender/thumbnail.webp",
+        "stock": 9,
+        "rating": 4.56
+    },
+    {
+        "title": "Apple",
+        "price": 1.99,
+        "description": "Fresh and crisp apples, perfect for snacking or incorporating into various recipes.",
+        "category": "groceries",
+        "slug": "apple",
+        "image": "/products/apple.webp",
+        "sourceImage": "https://cdn.dummyjson.com/product-images/groceries/apple/thumbnail.webp",
+        "stock": 8,
+        "rating": 4.19
+    },
+    {
+        "title": "Apple MacBook Pro 14 Inch Space Grey",
+        "price": 1999.99,
+        "description": "The MacBook Pro 14 Inch in Space Grey is a powerful and sleek laptop, featuring Apple's M1 Pro chip for exceptional performance and a stunning Retina display.",
+        "category": "laptops",
+        "slug": "apple-macbook-pro-14-inch-space-grey",
+        "image": "/products/apple-macbook-pro-14-inch-space-grey.webp",
+        "sourceImage": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+        "stock": 24,
+        "rating": 3.65
+    },
+    {
+        "title": "iPhone 13 Pro",
+        "price": 1099.99,
+        "description": "The iPhone 13 Pro is a cutting-edge smartphone with a powerful camera system, high-performance chip, and stunning display. It offers advanced features for users who demand top-notch technology.",
+        "category": "smartphones",
+        "slug": "iphone-13-pro",
+        "image": "/products/iphone-13-pro.webp",
+        "sourceImage": "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/thumbnail.webp",
+        "stock": 56,
+        "rating": 4.12
+    },
+    {
+        "title": "Samsung Galaxy Tab S8 Plus Grey",
+        "price": 599.99,
+        "description": "The Samsung Galaxy Tab S8 Plus in Grey is a high-performance Android tablet by Samsung. With a large AMOLED display, powerful processor, and S Pen support, it's ideal for productivity and entertainment.",
+        "category": "tablets",
+        "slug": "samsung-galaxy-tab-s8-plus-grey",
+        "image": "/products/samsung-galaxy-tab-s8-plus-grey.webp",
+        "sourceImage": "https://cdn.dummyjson.com/product-images/tablets/samsung-galaxy-tab-s8-plus-grey/thumbnail.webp",
+        "stock": 62,
+        "rating": 4.68
+    },
+    {
+        "title": "Apple AirPods Max Silver",
+        "price": 549.99,
+        "description": "The Apple AirPods Max in Silver are premium over-ear headphones with high-fidelity audio, adaptive EQ, and active noise cancellation. Experience immersive sound in style.",
+        "category": "mobile-accessories",
+        "slug": "apple-airpods-max-silver",
+        "image": "/products/apple-airpods-max-silver.webp",
+        "sourceImage": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
+        "stock": 59,
+        "rating": 3.47
+    },
+    {
+        "title": "Blue & Black Check Shirt",
+        "price": 29.99,
+        "description": "The Blue & Black Check Shirt is a stylish and comfortable men's shirt featuring a classic check pattern. Made from high-quality fabric, it's suitable for both casual and semi-formal occasions.",
+        "category": "mens-shirts",
+        "slug": "blue-black-check-shirt",
+        "image": "/products/blue-black-check-shirt.webp",
+        "sourceImage": "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/thumbnail.webp",
+        "stock": 38,
+        "rating": 3.64
+    },
+    {
+        "title": "Nike Air Jordan 1 Red And Black",
+        "price": 149.99,
+        "description": "The Nike Air Jordan 1 in Red and Black is an iconic basketball sneaker known for its stylish design and high-performance features, making it a favorite among sneaker enthusiasts and athletes.",
+        "category": "mens-shoes",
+        "slug": "nike-air-jordan-1-red-and-black",
+        "image": "/products/nike-air-jordan-1-red-and-black.webp",
+        "sourceImage": "https://cdn.dummyjson.com/product-images/mens-shoes/nike-air-jordan-1-red-and-black/thumbnail.webp",
+        "stock": 7,
+        "rating": 4.77
+    },
+    {
+        "title": "Brown Leather Belt Watch",
+        "price": 89.99,
+        "description": "The Brown Leather Belt Watch is a stylish timepiece with a classic design. Featuring a genuine leather strap and a sleek dial, it adds a touch of sophistication to your look.",
+        "category": "mens-watches",
+        "slug": "brown-leather-belt-watch",
+        "image": "/products/brown-leather-belt-watch.webp",
+        "sourceImage": "https://cdn.dummyjson.com/product-images/mens-watches/brown-leather-belt-watch/thumbnail.webp",
+        "stock": 32,
+        "rating": 4.19
+    },
+    {
+        "title": "Black Women's Gown",
+        "price": 129.99,
+        "description": "The Black Women's Gown is an elegant and timeless evening gown. With a sleek black design, it's perfect for formal events and special occasions, exuding sophistication and style.",
+        "category": "womens-dresses",
+        "slug": "black-women-s-gown",
+        "image": "/products/black-women-s-gown.webp",
+        "sourceImage": "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/thumbnail.webp",
+        "stock": 25,
+        "rating": 3.64
+    },
+    {
+        "title": "Heshe Women's Leather Bag",
+        "price": 129.99,
+        "description": "The Heshe Women's Leather Bag is a luxurious and high-quality leather bag for the sophisticated woman. With a timeless design and durable craftsmanship, it's a versatile accessory.",
+        "category": "womens-bags",
+        "slug": "heshe-women-s-leather-bag",
+        "image": "/products/heshe-women-s-leather-bag.webp",
+        "sourceImage": "https://cdn.dummyjson.com/product-images/womens-bags/heshe-women's-leather-bag/thumbnail.webp",
+        "stock": 99,
+        "rating": 4.92
+    },
+    {
+        "title": "Calvin Klein Heel Shoes",
+        "price": 79.99,
+        "description": "Calvin Klein Heel Shoes are elegant and sophisticated, designed for formal occasions. With a classic design and high-quality materials, they complement your stylish ensemble.",
+        "category": "womens-shoes",
+        "slug": "calvin-klein-heel-shoes",
+        "image": "/products/calvin-klein-heel-shoes.webp",
+        "sourceImage": "https://cdn.dummyjson.com/product-images/womens-shoes/calvin-klein-heel-shoes/thumbnail.webp",
+        "stock": 93,
+        "rating": 4.92
+    },
+    {
+        "title": "Green Crystal Earring",
+        "price": 29.99,
+        "description": "The Green Crystal Earring is a dazzling accessory that features a vibrant green crystal. With a classic design, it adds a touch of elegance to your ensemble, perfect for formal or special occasions.",
+        "category": "womens-jewellery",
+        "slug": "green-crystal-earring",
+        "image": "/products/green-crystal-earring.webp",
+        "sourceImage": "https://cdn.dummyjson.com/product-images/womens-jewellery/green-crystal-earring/thumbnail.webp",
+        "stock": 54,
+        "rating": 3.96
+    },
+    {
+        "title": "Women's Wrist Watch",
+        "price": 129.99,
+        "description": "The Women's Wrist Watch is a versatile and fashionable timepiece for everyday wear. With a comfortable strap and a simple yet elegant design, it complements various styles.",
+        "category": "womens-watches",
+        "slug": "women-s-wrist-watch",
+        "image": "/products/women-s-wrist-watch.webp",
+        "sourceImage": "https://cdn.dummyjson.com/product-images/womens-watches/women's-wrist-watch/thumbnail.webp",
+        "stock": 12,
+        "rating": 3.52
+    },
+    {
+        "title": "Blue Frock",
+        "price": 29.99,
+        "description": "The Blue Frock is a charming and stylish dress for various occasions. With a vibrant blue color and a comfortable design, it adds a touch of elegance to your wardrobe.",
+        "category": "tops",
+        "slug": "blue-frock",
+        "image": "/products/blue-frock.webp",
+        "sourceImage": "https://cdn.dummyjson.com/product-images/tops/blue-frock/thumbnail.webp",
+        "stock": 52,
+        "rating": 4.17
+    },
+    {
+        "title": "Basketball",
+        "price": 14.99,
+        "description": "The Basketball is a standard ball used in basketball games. It is designed for dribbling, shooting, and passing in the game of basketball, suitable for both indoor and outdoor play.",
+        "category": "sports-accessories",
+        "slug": "basketball",
+        "image": "/products/basketball.webp",
+        "sourceImage": "https://cdn.dummyjson.com/product-images/sports-accessories/basketball/thumbnail.webp",
         "stock": 75,
-        "rating": { "rate": 3.6, "count": 145 }
+        "rating": 4.66
+    },
+    {
+        "title": "Green and Black Glasses",
+        "price": 34.99,
+        "description": "The Green and Black Glasses feature a bold combination of green and black colors, adding a touch of vibrancy to your eyewear collection. They are both stylish and eye-catching.",
+        "category": "sunglasses",
+        "slug": "green-and-black-glasses",
+        "image": "/products/green-and-black-glasses.webp",
+        "sourceImage": "https://cdn.dummyjson.com/product-images/sunglasses/green-and-black-glasses/thumbnail.webp",
+        "stock": 24,
+        "rating": 4.55
+    },
+    {
+        "title": "Scooter Motorcycle",
+        "price": 2999.99,
+        "description": "The Scooter Motorcycle is a practical and fuel-efficient bike ideal for urban commuting. It features a step-through design and user-friendly controls for easy maneuverability.",
+        "category": "motorcycle",
+        "slug": "scooter-motorcycle",
+        "image": "/products/scooter-motorcycle.webp",
+        "sourceImage": "https://cdn.dummyjson.com/product-images/motorcycle/scooter-motorcycle/thumbnail.webp",
+        "stock": 84,
+        "rating": 2.53
+    },
+    {
+        "title": "Carbon Steel Wok",
+        "price": 29.99,
+        "description": "The Carbon Steel Wok is a versatile cooking pan suitable for stir-frying, sautéing, and deep frying. Its sturdy construction ensures even heat distribution for delicious meals.",
+        "category": "kitchen-accessories",
+        "slug": "carbon-steel-wok",
+        "image": "/products/carbon-steel-wok.webp",
+        "sourceImage": "https://cdn.dummyjson.com/product-images/kitchen-accessories/carbon-steel-wok/thumbnail.webp",
+        "stock": 40,
+        "rating": 4.05
     }
 ]

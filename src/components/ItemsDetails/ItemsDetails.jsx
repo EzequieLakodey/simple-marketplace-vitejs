@@ -59,6 +59,13 @@ const ItemsDetails = () => {
                         component='img'
                         image={productsData?.image}
                         alt={"image" + productsData?.title + productsData?.id}
+                        loading='lazy'
+                        decoding='async'
+                        onError={(event) => {
+                            event.currentTarget.onerror = null;
+                            event.currentTarget.src =
+                                "/products/placeholder.svg";
+                        }}
                     />
                 </Container>
 
