@@ -43,7 +43,9 @@ The project is intentionally focused on the frontend plus a small serverless lay
 - **Filters sidebar** with categories grouped by family, counts, multi-select (`?categories=`) and a mobile drawer.
 - **Pagination** with URL state (`?page=`), skeletons and empty states.
 - **Stock badges**: “Only X left” (<10), “Out of stock” and disabled purchase actions.
+- **Wishlist** persisted in `localStorage`, with heart actions on cards and product details.
 - **Cart** persisted in `localStorage` with quantity limits and totals.
+- **Product reviews** with average rating and one review per authenticated user.
 - **Dark / light mode** with persistence and system preference detection.
 - **Bilingual UI** (English / Spanish) with automatic detection and persistence.
 - **Responsive layout**, sticky social pins and a company footer with a map link.
@@ -52,7 +54,8 @@ The project is intentionally focused on the frontend plus a small serverless lay
 **Accounts & checkout**
 
 - **Authentication** with Firebase Auth: email/password and **Google**.
-- **Protected routes** for account and checkout.
+- **Protected routes** for account, orders and checkout.
+- **Order history** at `/orders` with item details and status.
 - **Stripe Checkout** (test mode) with server-side price validation.
 - **Orders** stored in Firestore after the payment is verified.
 
@@ -118,6 +121,7 @@ The project is intentionally focused on the frontend plus a small serverless lay
 - `users/{uid}` — `displayName`, `email`, `createdAt` (never passwords).
 - `orders/{id}` — `userId`, `items[]`, `total`, `customer`, `stripeSessionId`, `status`, `createdAt`.
 - `messages/{id}` — `name`, `email`, `subject`, `message`, `status`, `createdAt`.
+- `reviews/{id}` — `productId`, `userId`, `displayName`, `rating` (1–5), `comment`, `createdAt`.
 
 Security rules (`firestore.rules`):
 
@@ -125,6 +129,7 @@ Security rules (`firestore.rules`):
 - `users`: only the owner can read/update; no password fields.
 - `orders`: users create/read their own orders; admins can read all and update status.
 - `messages`: no client access; admins can read/update. The contact form writes via the Admin SDK.
+- `reviews`: public read; authenticated users can create one review per product (validated 1–5 stars and comment length); owner/admin can update or delete.
 
 ## Getting started
 
@@ -204,12 +209,16 @@ npx vercel dev
 | `npm run dev`                  | Start Vite dev server                          |
 | `npm run build`                | Production build                               |
 | `npm run preview`              | Preview the production build                   |
-| `npm run lint`                 | Run ESLint                                     |
+| `npm run lint` | Run ESLint |
+| `npm test` | Run the Vitest test suite |
+| `npm run test:watch` | Run tests in watch mode |
 | `npm run seed`                 | Reset and seed `products` in Firestore         |
 | `npm run images:download`      | Download catalog images into `public/products` |
 | `npm run seed:demo`            | Create/update the demo user                    |
 | `npm run admin:grant -- email` | Grant the `admin` custom claim to a user       |
-| `npm run deploy:rules`         | Deploy Firestore security rules                |
+| `npm run deploy:rules` | Deploy Firestore security rules |
+
+> **CI:** the GitHub Actions workflow is versioned at `docs/ci-workflow.yml`. Move it to `.github/workflows/ci.yml` (requires the `workflow` token scope) to enable lint, tests and build on every push/PR.
 
 ## Admin panel
 
@@ -256,11 +265,11 @@ No Stripe webhook is required for this demo.
 - [x] Stock states and admin product management.
 - [x] Google authentication and admin roles.
 - [x] Contact form with rate limiting.
-- [ ] Order history page for authenticated users.
+- [x] Order history page for authenticated users.
+- [x] Automated tests (Vitest + Testing Library).
+- [x] Reviews and wishlist.
 - [ ] Product image upload to Firebase Storage.
 - [ ] Stripe webhook and transactional stock decrement.
-- [ ] Automated tests (Vitest + React Testing Library).
-- [ ] Reviews / wishlist.
 
 ## License
 
