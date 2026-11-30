@@ -12,6 +12,22 @@
         "switchToDark": "Cambiar a modo oscuro",
         "switchToLight": "Cambiar a modo claro"
     },
+    "filters": {
+        "title": "Filtros",
+        "button": "Filtros",
+        "clear": "Limpiar",
+        "showResults": "Ver resultados",
+        "selected_one": "{{count}} seleccionado",
+        "selected_other": "{{count}} seleccionados",
+        "families": {
+            "electronics": "Electrónica",
+            "fashion": "Moda",
+            "home": "Hogar",
+            "beauty": "Belleza",
+            "lifestyle": "Estilo de vida",
+            "other": "Otros"
+        }
+    },
     "account": {
         "menu": "Cuenta",
         "myAccount": "Mi cuenta",

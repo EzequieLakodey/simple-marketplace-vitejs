@@ -12,6 +12,22 @@
         "switchToDark": "Switch to dark mode",
         "switchToLight": "Switch to light mode"
     },
+    "filters": {
+        "title": "Filters",
+        "button": "Filters",
+        "clear": "Clear",
+        "showResults": "Show results",
+        "selected_one": "{{count}} selected",
+        "selected_other": "{{count}} selected",
+        "families": {
+            "electronics": "Electronics",
+            "fashion": "Fashion",
+            "home": "Home",
+            "beauty": "Beauty",
+            "lifestyle": "Lifestyle",
+            "other": "Other"
+        }
+    },
     "account": {
         "menu": "Account",
         "myAccount": "My account",

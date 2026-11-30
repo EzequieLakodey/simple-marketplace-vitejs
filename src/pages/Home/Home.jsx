@@ -5,8 +5,7 @@ import { Box, Button, Container, Typography } from "@mui/material";
 import Grid from "@mui/material/Unstable_Grid2";
 
 // Components
-import CategorySelector from "../../components/CategorySelector/CategorySelector";
-import ItemsListContainer from "../../components/ItemsListContainer/ItemsListContainer";
+import Catalog from "../../components/Catalog/Catalog";
 
 const HERO_IMAGES = [
     "/products/iphone-13-pro.webp",
@@ -109,33 +108,7 @@ const Home = () => {
                 maxWidth="lg"
                 id="catalog"
                 sx={{ py: 6, scrollMarginTop: 88 }}>
-                <Box
-                    sx={{
-                        display: "flex",
-                        flexWrap: "wrap",
-                        justifyContent: "space-between",
-                        alignItems: "flex-end",
-                        gap: 2,
-                        mb: 4,
-                    }}>
-                    <Box>
-                        <Typography
-                            variant="h2"
-                            component="h2">
-                            {t("home.shopTitle")}
-                        </Typography>
-
-                        <Typography
-                            color="text.secondary"
-                            sx={{ mt: 0.5 }}>
-                            {t("home.shopSubtitle")}
-                        </Typography>
-                    </Box>
-
-                    <CategorySelector />
-                </Box>
-
-                <ItemsListContainer />
+                <Catalog />
             </Container>
         </Box>
     );
