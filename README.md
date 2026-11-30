@@ -14,16 +14,16 @@ A modern e-commerce demo built as a portfolio project with **React 18**, **Vite*
 
 ## Screenshots
 
-| Home (light) | Home (dark) |
-|---|---|
+| Home (light)                                   | Home (dark)                                  |
+| ---------------------------------------------- | -------------------------------------------- |
 | ![Home light](docs/screenshots/home-light.png) | ![Home dark](docs/screenshots/home-dark.png) |
 
-| Catalog & filters | Admin panel |
-|---|---|
+| Catalog & filters                              | Admin panel                                            |
+| ---------------------------------------------- | ------------------------------------------------------ |
 | ![Catalog](docs/screenshots/home-products.png) | ![Admin products](docs/screenshots/admin-products.png) |
 
-| Contact | Orders |
-|---|---|
+| Contact                                  | Orders                                             |
+| ---------------------------------------- | -------------------------------------------------- |
 | ![Contact](docs/screenshots/contact.png) | ![Admin orders](docs/screenshots/admin-orders.png) |
 
 ---
@@ -66,18 +66,18 @@ The project is intentionally focused on the frontend plus a small serverless lay
 
 ## Tech stack
 
-| Layer | Technology |
-|---|---|
-| UI | React 18, Material UI v5, Emotion |
-| Build | Vite 4 |
-| Routing | React Router v6 |
-| Data fetching | TanStack React Query v4 |
-| Forms | Formik + Yup |
-| Backend | Firebase (Firestore + Authentication) |
-| Payments | Stripe Checkout (Vercel serverless functions) |
-| Rate limiting | Upstash Redis + Ratelimit |
-| i18n | i18next + react-i18next |
-| Tooling | ESLint, Sass, Firebase Admin SDK (scripts) |
+| Layer         | Technology                                    |
+| ------------- | --------------------------------------------- |
+| UI            | React 18, Material UI v5, Emotion             |
+| Build         | Vite 4                                        |
+| Routing       | React Router v6                               |
+| Data fetching | TanStack React Query v4                       |
+| Forms         | Formik + Yup                                  |
+| Backend       | Firebase (Firestore + Authentication)         |
+| Payments      | Stripe Checkout (Vercel serverless functions) |
+| Rate limiting | Upstash Redis + Ratelimit                     |
+| i18n          | i18next + react-i18next                       |
+| Tooling       | ESLint, Sass, Firebase Admin SDK (scripts)    |
 
 ## Architecture
 
@@ -163,8 +163,8 @@ PUBLIC_SITE_URL=
 
 # Contact form
 FIREBASE_SERVICE_ACCOUNT=
-UPSTASH_REDIS_REST_URL=
-UPSTASH_REDIS_REST_TOKEN=
+KV_REST_API_URL=
+KV_REST_API_TOKEN=
 ```
 
 > `VITE_*` variables are inlined at build time. The Stripe secret, the Firebase service account and the Upstash credentials are only read by the serverless functions.
@@ -199,17 +199,17 @@ npx vercel dev
 
 ## Scripts
 
-| Script | Description |
-|---|---|
-| `npm run dev` | Start Vite dev server |
-| `npm run build` | Production build |
-| `npm run preview` | Preview the production build |
-| `npm run lint` | Run ESLint |
-| `npm run seed` | Reset and seed `products` in Firestore |
-| `npm run images:download` | Download catalog images into `public/products` |
-| `npm run seed:demo` | Create/update the demo user |
-| `npm run admin:grant -- email` | Grant the `admin` custom claim to a user |
-| `npm run deploy:rules` | Deploy Firestore security rules |
+| Script                         | Description                                    |
+| ------------------------------ | ---------------------------------------------- |
+| `npm run dev`                  | Start Vite dev server                          |
+| `npm run build`                | Production build                               |
+| `npm run preview`              | Preview the production build                   |
+| `npm run lint`                 | Run ESLint                                     |
+| `npm run seed`                 | Reset and seed `products` in Firestore         |
+| `npm run images:download`      | Download catalog images into `public/products` |
+| `npm run seed:demo`            | Create/update the demo user                    |
+| `npm run admin:grant -- email` | Grant the `admin` custom claim to a user       |
+| `npm run deploy:rules`         | Deploy Firestore security rules                |
 
 ## Admin panel
 
@@ -230,11 +230,11 @@ The app is deployed on **Vercel**:
 1. Import the repository in Vercel.
 2. Install command: `npm install`. Build command: `npm run build`.
 3. Add the environment variables in **Production** and **Preview**:
-   - all `VITE_FIREBASE_*`
-   - `STRIPE_SECRET_KEY`
-   - `PUBLIC_SITE_URL` (e.g. `https://simple-marketplace-tyyp.vercel.app`)
-   - `FIREBASE_SERVICE_ACCOUNT` (JSON) for the contact form
-   - `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` for rate limiting
+    - all `VITE_FIREBASE_*`
+    - `STRIPE_SECRET_KEY`
+    - `PUBLIC_SITE_URL` (e.g. `https://simple-marketplace-tyyp.vercel.app`)
+    - `FIREBASE_SERVICE_ACCOUNT` (JSON) for the contact form
+    - `KV_REST_API_URL` and `KV_REST_API_TOKEN` for rate limiting
 4. `vercel.json` adds the SPA rewrite and keeps `/api/*` as serverless functions.
 5. Add the Vercel domain to Firebase **Authorized domains**.
 

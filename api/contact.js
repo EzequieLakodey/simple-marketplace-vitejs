@@ -15,8 +15,8 @@ const getRateLimiter = () => {
         return rateLimiter;
     }
 
-    const url = process.env.UPSTASH_REDIS_REST_URL;
-    const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+    const url = process.env.KV_REST_API_URL;
+    const token = process.env.KV_REST_API_TOKEN;
 
     if (!url || !token) {
         rateLimiter = null;
@@ -36,7 +36,7 @@ const getRateLimiter = () => {
 const fallbackRateLimit = (ip) => {
     const now = Date.now();
     const recent = (fallbackHits.get(ip) || []).filter(
-        (timestamp) => now - timestamp < WINDOW_MS
+        (timestamp) => now - timestamp < WINDOW_MS,
     );
 
     if (recent.length >= LIMIT) {
@@ -170,7 +170,7 @@ export default async function handler(req, res) {
         console.error("contact:", error);
 
         const isConfigError = /FIREBASE_SERVICE_ACCOUNT/.test(
-            error.message || ""
+            error.message || "",
         );
 
         return res

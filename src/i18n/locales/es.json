@@ -34,7 +34,8 @@
         "login": "Iniciar sesión",
         "register": "Crear cuenta",
         "logout": "Cerrar sesión",
-        "guest": "Invitado"
+        "guest": "Invitado",
+        "myOrders": "Mis pedidos"
     },
     "home": {
         "heroEyebrow": "Nueva temporada",
@@ -175,6 +176,34 @@
         "privacyTitle": "Política de privacidad",
         "termsBody": "Este marketplace demo se ofrece con fines de portfolio y educativos. Los pedidos y pagos corren en modo test de Stripe y no representan transacciones reales. El catálogo, los datos de la empresa y los datos de contacto son ficticios. No se ofrece garantía sobre la disponibilidad o exactitud del servicio.",
         "privacyBody": "Este demo guarda datos de cuenta en Firebase Authentication y Firestore, y datos del carrito en el almacenamiento local del navegador. Los mensajes del formulario de contacto se almacenan de forma segura con fines de demostración. Los datos de pago son procesados por Stripe en modo test; esta aplicación no almacena datos reales de tarjetas."
+    },
+    "wishlist": {
+        "title": "Lista de deseos",
+        "add": "Guardar en lista de deseos",
+        "remove": "Quitar de la lista de deseos",
+        "empty": "Tu lista de deseos está vacía",
+        "emptyHint": "Guardá los productos que te gusten y encontrálos acá.",
+        "browse": "Ver productos",
+        "count_one": "{{count}} producto guardado",
+        "count_other": "{{count}} productos guardados"
+    },
+    "orders": {
+        "title": "Mis pedidos",
+        "empty": "Todavía no tenés pedidos.",
+        "emptyHint": "Tus compras van a aparecer acá.",
+        "browse": "Ver productos",
+        "order": "Pedido",
+        "date": "Fecha",
+        "total": "Total",
+        "status": "Estado",
+        "items": "Ítems",
+        "details": "Detalle",
+        "close": "Cerrar",
+        "paid": "Pagado",
+        "completed": "Completado",
+        "orderDetails": "Detalle del pedido",
+        "itemsCount_one": "{{count}} ítem",
+        "itemsCount_other": "{{count}} ítems"
     },
     "notFound": {
         "title": "Página no encontrada",

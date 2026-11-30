@@ -34,7 +34,8 @@
         "login": "Sign in",
         "register": "Create account",
         "logout": "Log out",
-        "guest": "Guest user"
+        "guest": "Guest user",
+        "myOrders": "My orders"
     },
     "home": {
         "heroEyebrow": "New season",
@@ -175,6 +176,34 @@
         "privacyTitle": "Privacy Policy",
         "termsBody": "This demo marketplace is provided for portfolio and educational purposes. Orders and payments run in Stripe test mode and do not represent real transactions. The catalog, company information and contact details are fictional. No warranty is provided for the availability or accuracy of the service.",
         "privacyBody": "This demo stores account data in Firebase Authentication and Firestore, and cart data in your browser's local storage. Contact form messages are stored securely for demonstration purposes. Payment data is handled by Stripe in test mode; no real card data is stored by this application."
+    },
+    "wishlist": {
+        "title": "Wishlist",
+        "add": "Save to wishlist",
+        "remove": "Remove from wishlist",
+        "empty": "Your wishlist is empty",
+        "emptyHint": "Save products you like and find them here later.",
+        "browse": "Browse products",
+        "count_one": "{{count}} saved product",
+        "count_other": "{{count}} saved products"
+    },
+    "orders": {
+        "title": "My orders",
+        "empty": "You have no orders yet.",
+        "emptyHint": "Your purchases will appear here.",
+        "browse": "Browse products",
+        "order": "Order",
+        "date": "Date",
+        "total": "Total",
+        "status": "Status",
+        "items": "Items",
+        "details": "Details",
+        "close": "Close",
+        "paid": "Paid",
+        "completed": "Completed",
+        "orderDetails": "Order details",
+        "itemsCount_one": "{{count}} item",
+        "itemsCount_other": "{{count}} items"
     },
     "notFound": {
         "title": "Page not found",

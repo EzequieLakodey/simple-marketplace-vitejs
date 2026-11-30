@@ -9,6 +9,7 @@ import { Box, CircularProgress } from "@mui/material";
 
 // Context
 import { CartProvider } from "./context/Cart/CartContext";
+import { WishlistProvider } from "./context/Wishlist/WishlistContext";
 
 // Components
 import AdminRoute from "./components/AdminRoute/AdminRoute";
@@ -37,6 +38,8 @@ const NotFound = lazy(() => import("./pages/NotFound/NotFound"));
 const LegalPage = lazy(() => import("./pages/Legal/LegalPage"));
 const Contact = lazy(() => import("./pages/Contact/Contact"));
 const AdminPage = lazy(() => import("./pages/Admin/AdminPage"));
+const OrdersPage = lazy(() => import("./pages/Orders/OrdersPage"));
+const WishlistPage = lazy(() => import("./pages/Wishlist/WishlistPage"));
 
 // TanStack
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -63,127 +66,143 @@ function App() {
                 <ScrollToTop />
                 <QueryClientProvider client={queryClient}>
                     <CartProvider>
-                        <ErrorBoundary>
-                            <Box
-                                sx={{
-                                    display: "flex",
-                                    flexDirection: "column",
-                                    minHeight: "100vh",
-                                    pb: { xs: 8, md: 0 },
-                                }}>
-                                <Navigator />
+                        <WishlistProvider>
+                            <ErrorBoundary>
+                                <Box
+                                    sx={{
+                                        display: "flex",
+                                        flexDirection: "column",
+                                        minHeight: "100vh",
+                                        pb: { xs: 8, md: 0 },
+                                    }}>
+                                    <Navigator />
 
-                                <Box sx={{ flexGrow: 1 }}>
-                                    <Suspense fallback={<PageFallback />}>
-                                        <Routes>
-                                            <Route
-                                                path="/"
-                                                element={<Home />}
-                                            />
+                                    <Box sx={{ flexGrow: 1 }}>
+                                        <Suspense fallback={<PageFallback />}>
+                                            <Routes>
+                                                <Route
+                                                    path="/"
+                                                    element={<Home />}
+                                                />
 
-                                            <Route
-                                                path="/category/:categoryId"
-                                                element={<Home />}
-                                            />
+                                                <Route
+                                                    path="/category/:categoryId"
+                                                    element={<Home />}
+                                                />
 
-                                            <Route
-                                                path="/item/:id"
-                                                element={<ItemDetail />}
-                                            />
+                                                <Route
+                                                    path="/item/:id"
+                                                    element={<ItemDetail />}
+                                                />
 
-                                            <Route
-                                                path="/cart"
-                                                element={<CartPage />}
-                                            />
+                                                <Route
+                                                    path="/cart"
+                                                    element={<CartPage />}
+                                                />
 
-                                            <Route
-                                                path="/login"
-                                                element={<Login />}
-                                            />
+                                                <Route
+                                                    path="/wishlist"
+                                                    element={<WishlistPage />}
+                                                />
 
-                                            <Route
-                                                path="/register"
-                                                element={<Register />}
-                                            />
+                                                <Route
+                                                    path="/login"
+                                                    element={<Login />}
+                                                />
 
-                                            <Route
-                                                path="/order"
-                                                element={
-                                                    <ProtectedRoute>
-                                                        <OrderForm />
-                                                    </ProtectedRoute>
-                                                }
-                                            />
+                                                <Route
+                                                    path="/register"
+                                                    element={<Register />}
+                                                />
 
-                                            <Route
-                                                path="/user"
-                                                element={
-                                                    <ProtectedRoute>
-                                                        <UserData />
-                                                    </ProtectedRoute>
-                                                }
-                                            />
+                                                <Route
+                                                    path="/order"
+                                                    element={
+                                                        <ProtectedRoute>
+                                                            <OrderForm />
+                                                        </ProtectedRoute>
+                                                    }
+                                                />
 
-                                            <Route
-                                                path="/checkout/success"
-                                                element={
-                                                    <ProtectedRoute>
-                                                        <CheckoutSuccess />
-                                                    </ProtectedRoute>
-                                                }
-                                            />
+                                                <Route
+                                                    path="/user"
+                                                    element={
+                                                        <ProtectedRoute>
+                                                            <UserData />
+                                                        </ProtectedRoute>
+                                                    }
+                                                />
 
-                                            <Route
-                                                path="/checkout/cancel"
-                                                element={<CheckoutCancel />}
-                                            />
+                                                <Route
+                                                    path="/orders"
+                                                    element={
+                                                        <ProtectedRoute>
+                                                            <OrdersPage />
+                                                        </ProtectedRoute>
+                                                    }
+                                                />
 
-                                            <Route
-                                                path="/contact"
-                                                element={<Contact />}
-                                            />
+                                                <Route
+                                                    path="/checkout/success"
+                                                    element={
+                                                        <ProtectedRoute>
+                                                            <CheckoutSuccess />
+                                                        </ProtectedRoute>
+                                                    }
+                                                />
 
-                                            <Route
-                                                path="/admin"
-                                                element={
-                                                    <AdminRoute>
-                                                        <AdminPage />
-                                                    </AdminRoute>
-                                                }
-                                            />
+                                                <Route
+                                                    path="/checkout/cancel"
+                                                    element={<CheckoutCancel />}
+                                                />
 
-                                            <Route
-                                                path="/terms"
-                                                element={
-                                                    <LegalPage
-                                                        titleKey="legal.termsTitle"
-                                                        bodyKey="legal.termsBody"
-                                                    />
-                                                }
-                                            />
+                                                <Route
+                                                    path="/contact"
+                                                    element={<Contact />}
+                                                />
 
-                                            <Route
-                                                path="/privacy"
-                                                element={
-                                                    <LegalPage
-                                                        titleKey="legal.privacyTitle"
-                                                        bodyKey="legal.privacyBody"
-                                                    />
-                                                }
-                                            />
+                                                <Route
+                                                    path="/admin"
+                                                    element={
+                                                        <AdminRoute>
+                                                            <AdminPage />
+                                                        </AdminRoute>
+                                                    }
+                                                />
 
-                                            <Route
-                                                path="*"
-                                                element={<NotFound />}
-                                            />
-                                        </Routes>
-                                    </Suspense>
+                                                <Route
+                                                    path="/terms"
+                                                    element={
+                                                        <LegalPage
+                                                            titleKey="legal.termsTitle"
+                                                            bodyKey="legal.termsBody"
+                                                        />
+                                                    }
+                                                />
+
+                                                <Route
+                                                    path="/privacy"
+                                                    element={
+                                                        <LegalPage
+                                                            titleKey="legal.privacyTitle"
+                                                            bodyKey="legal.privacyBody"
+                                                        />
+                                                    }
+                                                />
+
+                                                <Route
+                                                    path="*"
+                                                    element={<NotFound />}
+                                                />
+                                            </Routes>
+                                        </Suspense>
+                                    </Box>
+
+                                    <Footer />
+                                    <SocialPins />
                                 </Box>
-
-                                <Footer />
-                                <SocialPins />
-                            </Box>
-                        </ErrorBoundary>
+                            </ErrorBoundary>
+                        </WishlistProvider>
                     </CartProvider>
                 </QueryClientProvider>
             </Router>

@@ -81,6 +81,13 @@ const DashBoard = () => {
                             onClick={handleCloseUserMenu}>
                             {t("account.myAccount")}
                         </MenuItem>,
+                        <MenuItem
+                            key="orders"
+                            component={NavLink}
+                            to="/orders"
+                            onClick={handleCloseUserMenu}>
+                            {t("account.myOrders")}
+                        </MenuItem>,
                         <Divider key="divider" />,
                         <MenuItem
                             key="logout"

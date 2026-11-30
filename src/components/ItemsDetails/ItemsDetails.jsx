@@ -13,9 +13,12 @@ import {
     Typography,
 } from "@mui/material";
 import Grid from "@mui/material/Unstable_Grid2";
+import FavoriteIcon from "@mui/icons-material/Favorite";
+import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 
 // Context
 import { useCart } from "../../context/Cart/CartContext";
+import { useWishlist } from "../../context/Wishlist/WishlistContext";
 
 // Components
 import ItemsCounter from "../ItemsCounter/ItemsCounter";
@@ -30,7 +33,9 @@ const ItemsDetails = () => {
     const { id } = useParams();
     const { data: product, isLoading } = useProduct(id);
     const { AddItemsToCart } = useCart();
+    const { isWishlisted, toggleWishlist } = useWishlist();
     const navigateToPage = useNavigate();
+    const wishlisted = isWishlisted(id);
 
     const handleAdd = (count) => {
         AddItemsToCart(product, count);
@@ -182,6 +187,23 @@ const ItemsDetails = () => {
                         maxStock={product.stock}
                         OnAdd={handleAdd}
                     />
+
+                    <Box sx={{ mt: 2 }}>
+                        <Button
+                            variant="outlined"
+                            startIcon={
+                                wishlisted ? (
+                                    <FavoriteIcon />
+                                ) : (
+                                    <FavoriteBorderIcon />
+                                )
+                            }
+                            onClick={() => toggleWishlist(product.id)}>
+                            {wishlisted
+                                ? t("wishlist.remove")
+                                : t("wishlist.add")}
+                        </Button>
+                    </Box>
                 </Grid>
             </Grid>
         </Container>

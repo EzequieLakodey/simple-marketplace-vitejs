@@ -10,6 +10,7 @@ import ColorModeToggle from "./ColorModeToggle/ColorModeToggle";
 import DashBoard from "./DashBoard/DashBoard";
 import LanguageSwitcher from "./LanguageSwitcher/LanguageSwitcher";
 import Searcher from "./Searcher/Searcher";
+import WishlistButton from "./WishlistButton/WishlistButton";
 
 const Header = () => {
     const { t } = useTranslation();
@@ -78,6 +79,7 @@ const Header = () => {
 
                     <LanguageSwitcher />
                     <ColorModeToggle />
+                    <WishlistButton />
                     <CartButton />
                     <DashBoard />
                 </Toolbar>

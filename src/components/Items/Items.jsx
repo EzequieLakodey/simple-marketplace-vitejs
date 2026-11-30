@@ -9,12 +9,16 @@ import {
     CardContent,
     CardMedia,
     Chip,
+    IconButton,
     Typography,
 } from "@mui/material";
 import Grid from "@mui/material/Unstable_Grid2";
+import FavoriteIcon from "@mui/icons-material/Favorite";
+import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 
 // Context
 import { useCart } from "../../context/Cart/CartContext";
+import { useWishlist } from "../../context/Wishlist/WishlistContext";
 
 // PropTypes
 import PropTypes from "prop-types";
@@ -25,7 +29,9 @@ const Item = ({ producto }) => {
     const { t } = useTranslation();
     const navigateToPage = useNavigate();
     const { AddItemsToCart } = useCart();
+    const { isWishlisted, toggleWishlist } = useWishlist();
     const { id, title, price, image, category, rating, stock } = producto;
+    const wishlisted = isWishlisted(id);
 
     const handleAddToCart = (event) => {
         event.stopPropagation();
@@ -77,6 +83,36 @@ const Item = ({ producto }) => {
                                 "/products/placeholder.svg";
                         }}
                     />
+
+                    <IconButton
+                        size="small"
+                        aria-label={
+                            wishlisted
+                                ? t("wishlist.remove")
+                                : t("wishlist.add")
+                        }
+                        onClick={(event) => {
+                            event.stopPropagation();
+                            toggleWishlist(id);
+                        }}
+                        sx={{
+                            position: "absolute",
+                            top: 8,
+                            left: 8,
+                            bgcolor: "background.paper",
+                            "&:hover": {
+                                bgcolor: "background.paper",
+                            },
+                        }}>
+                        {wishlisted ? (
+                            <FavoriteIcon
+                                fontSize="small"
+                                color="secondary"
+                            />
+                        ) : (
+                            <FavoriteBorderIcon fontSize="small" />
+                        )}
+                    </IconButton>
 
                     {typeof stock === "number" && stock <= 0 && (
                         <Chip
