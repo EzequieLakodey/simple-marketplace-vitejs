@@ -252,7 +252,7 @@ The app is deployed on **Vercel**:
     - `STRIPE_SECRET_KEY`
     - `STRIPE_WEBHOOK_SECRET` (from the Stripe event destination)
     - `PUBLIC_SITE_URL` (e.g. `https://simple-marketplace-tyyp.vercel.app`)
-    - `FIREBASE_SERVICE_ACCOUNT` (JSON) for the contact form
+    - `FIREBASE_SERVICE_ACCOUNT` (the **full JSON** of the service account, not the client email) for the contact form and checkout
     - `KV_REST_API_URL` and `KV_REST_API_TOKEN` for rate limiting
 4. `vercel.json` adds the SPA rewrite and keeps `/api/*` as serverless functions.
 5. Add the Vercel domain to Firebase **Authorized domains**.
