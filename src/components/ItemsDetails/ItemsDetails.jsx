@@ -77,7 +77,7 @@ const ItemsDetails = () => {
                     <Paper
                         elevation={0}
                         sx={{
-                            bgcolor: "#f5f3ef",
+                            bgcolor: (theme) => theme.palette.imageSurface,
                             border: "1px solid",
                             borderColor: "divider",
                             borderRadius: 4,

@@ -340,7 +340,8 @@ const OrderCreator = () => {
                                     sx={{
                                         width: 56,
                                         height: 56,
-                                        bgcolor: "#f5f3ef",
+                                        bgcolor: (theme) =>
+                                            theme.palette.imageSurface,
                                         borderRadius: 2,
                                         p: 0.5,
                                         flexShrink: 0,

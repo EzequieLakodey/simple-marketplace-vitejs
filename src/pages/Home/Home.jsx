@@ -22,7 +22,7 @@ const Home = () => {
         <Box component="main">
             <Box
                 sx={{
-                    bgcolor: "#f3efe8",
+                    bgcolor: (theme) => theme.palette.heroSurface,
                     borderBottom: "1px solid",
                     borderColor: "divider",
                 }}>
@@ -91,11 +91,11 @@ const Home = () => {
                                             width: "100%",
                                             aspectRatio: "1",
                                             objectFit: "contain",
-                                            bgcolor: "#fff",
+                                            bgcolor: "background.paper",
                                             borderRadius: 4,
                                             p: 2,
-                                            boxShadow:
-                                                "0 10px 30px rgba(31,41,55,0.08)",
+                                            boxShadow: (theme) =>
+                                                `0 10px 30px ${theme.palette.shadow}`,
                                         }}
                                     />
                                 ))}

@@ -90,7 +90,8 @@ const Cart = () => {
                                         width: 80,
                                         height: 80,
                                         flexShrink: 0,
-                                        bgcolor: "#f5f3ef",
+                                        bgcolor: (theme) =>
+                                            theme.palette.imageSurface,
                                         borderRadius: 2,
                                         p: 1,
                                     }}>

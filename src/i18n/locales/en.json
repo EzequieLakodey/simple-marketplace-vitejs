@@ -8,6 +8,10 @@
         "category": "Category",
         "all": "All"
     },
+    "theme": {
+        "switchToDark": "Switch to dark mode",
+        "switchToLight": "Switch to light mode"
+    },
     "account": {
         "menu": "Account",
         "myAccount": "My account",

@@ -49,10 +49,15 @@ const Item = ({ producto }) => {
                     transition: "transform 0.2s ease, box-shadow 0.2s ease",
                     "&:hover": {
                         transform: "translateY(-4px)",
-                        boxShadow: "0 16px 40px rgba(31,41,55,0.10)",
+                        boxShadow: (theme) =>
+                            `0 16px 40px ${theme.palette.shadow}`,
                     },
                 }}>
-                <Box sx={{ bgcolor: "#f5f3ef", p: 2 }}>
+                <Box
+                    sx={{
+                        bgcolor: (theme) => theme.palette.imageSurface,
+                        p: 2,
+                    }}>
                     <CardMedia
                         component="img"
                         image={image}

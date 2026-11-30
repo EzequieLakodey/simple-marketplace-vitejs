@@ -1,6 +1,4 @@
 import { createRoot } from "react-dom/client";
-import { ThemeProvider } from "@mui/material/styles";
-import CssBaseline from "@mui/material/CssBaseline";
 
 // Fonts
 import "@fontsource/poppins/300.css";
@@ -16,18 +14,15 @@ import "./src/i18n";
 
 // Context
 import { AuthProvider } from "./src/context/Auth/AuthContext";
-
-// Theme
-import { theme } from "./src/theme";
+import { ColorModeProvider } from "./src/context/ColorMode/ColorModeContext";
 
 /* Imports */
 const root = createRoot(document.getElementById("app"));
 
 root.render(
-    <ThemeProvider theme={theme}>
-        <CssBaseline />
+    <ColorModeProvider>
         <AuthProvider>
             <App />
         </AuthProvider>
-    </ThemeProvider>
+    </ColorModeProvider>
 );

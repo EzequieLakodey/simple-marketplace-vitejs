@@ -37,7 +37,7 @@ const Searcher = () => {
                 height: 40,
                 px: 1.5,
                 borderRadius: 999,
-                bgcolor: "#f3f1ec",
+                bgcolor: (theme) => theme.palette.surfaceMuted,
             }}>
             <SearchIcon
                 fontSize="small"

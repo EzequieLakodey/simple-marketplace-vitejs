@@ -6,6 +6,7 @@ import { AppBar, Box, Container, Toolbar, Typography } from "@mui/material";
 
 // Components
 import CartButton from "./CartButton/CartButton";
+import ColorModeToggle from "./ColorModeToggle/ColorModeToggle";
 import DashBoard from "./DashBoard/DashBoard";
 import LanguageSwitcher from "./LanguageSwitcher/LanguageSwitcher";
 import Searcher from "./Searcher/Searcher";
@@ -46,7 +47,8 @@ const Header = () => {
                                 height: 34,
                                 borderRadius: 2,
                                 bgcolor: "secondary.main",
-                                color: "#fff",
+                                color: (theme) =>
+                                    theme.palette.secondary.contrastText,
                                 display: "grid",
                                 placeItems: "center",
                                 fontFamily: "'DM Serif Display', serif",
@@ -75,6 +77,7 @@ const Header = () => {
                     </Box>
 
                     <LanguageSwitcher />
+                    <ColorModeToggle />
                     <CartButton />
                     <DashBoard />
                 </Toolbar>
