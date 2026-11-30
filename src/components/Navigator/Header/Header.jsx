@@ -1,13 +1,13 @@
 // Context
-import { useContext } from 'react';
-import { CartContext } from '../../../context/Cart/CartContext';
+import { useContext } from "react";
+import { CartContext } from "../../../context/Cart/CartContext";
 
 // Components
-import DashBoard from './DashBoard/DashBoard';
-import Searcher from './Searcher/Searcher';
+import DashBoard from "./DashBoard/DashBoard";
+import Searcher from "./Searcher/Searcher";
 
 // Router Dom
-import { NavLink } from 'react-router-dom';
+import { NavLink } from "react-router-dom";
 
 // Material Ui
 import {
@@ -16,8 +16,8 @@ import {
     Container,
     Tooltip,
     MenuItem,
-} from '@mui/material';
-import Grid from '@mui/material/Unstable_Grid2';
+} from "@mui/material";
+import Grid from "@mui/material/Unstable_Grid2";
 
 /* Imports */
 
@@ -26,7 +26,7 @@ const Header = () => {
     return (
         <header>
             <Container
-                maxWidth={'lg'}
+                maxWidth={"lg"}
                 className='header-container'>
                 <Grid
                     container
@@ -40,7 +40,7 @@ const Header = () => {
                         <Toolbar
                             disableGutters
                             className='header-toolbar'>
-                            <NavLink to={'/cart'}>
+                            <NavLink to={"/cart"}>
                                 <MenuItem
                                     disableGutters
                                     className='header-menu-items'>

@@ -1,11 +1,11 @@
 // Components
-import ItemsDetails from '../ItemsDetails/ItemsDetails';
+import ItemsDetails from "../ItemsDetails/ItemsDetails";
 
 // Material Ui
-import CircularProgress from '@mui/material/CircularProgress';
+import CircularProgress from "@mui/material/CircularProgress";
 
 // Data Hook
-import useGetProductDetails from '../../utils/hooks/useGetProductsDetails';
+import useGetProductDetails from "../../utils/hooks/useGetProductsDetails";
 
 /* Imports */
 

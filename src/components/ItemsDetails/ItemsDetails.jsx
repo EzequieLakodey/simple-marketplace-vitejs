@@ -1,12 +1,12 @@
 // Context
-import { useContext } from 'react';
-import { CartContext } from '../../context/Cart/CartContext';
+import { useContext } from "react";
+import { CartContext } from "../../context/Cart/CartContext";
 
 // Components
-import ItemsCounter from '../ItemsCounter/ItemsCounter';
+import ItemsCounter from "../ItemsCounter/ItemsCounter";
 
 // React Router Dom
-import { useNavigate } from 'react-router';
+import { useNavigate } from "react-router";
 
 // Material Ui
 import {
@@ -15,11 +15,11 @@ import {
     CardMedia,
     Typography,
     Container,
-} from '@mui/material';
-import Grid from '@mui/material/Unstable_Grid2';
+} from "@mui/material";
+import Grid from "@mui/material/Unstable_Grid2";
 
 // Data Hook
-import useGetProductDetails from '../../utils/hooks/useGetProductsDetails';
+import useGetProductDetails from "../../utils/hooks/useGetProductsDetails";
 
 /* Imports */
 
@@ -32,11 +32,11 @@ const ItemsDetails = () => {
     const OnAdd = (count) => {
         AddItemsToCart(productsData, count);
 
-        navigateToPage('/');
+        navigateToPage("/");
     };
 
     return (
-        <Grid sx={{ display: 'flex', justifyContent: 'center' }}>
+        <Grid sx={{ display: "flex", justifyContent: "center" }}>
             <Card className='card-details'>
                 <CardContent>
                     <Container>
@@ -58,7 +58,7 @@ const ItemsDetails = () => {
                     <CardMedia
                         component='img'
                         image={productsData?.image}
-                        alt={'image' + productsData?.title + productsData?.id}
+                        alt={"image" + productsData?.title + productsData?.id}
                     />
                 </Container>
 

@@ -1,16 +1,16 @@
 // Router Dom
-import { NavLink } from 'react-router-dom';
+import { NavLink } from "react-router-dom";
 
 // Material Ui
-import { Toolbar, Typography, Container, MenuItem } from '@mui/material';
-import Grid from '@mui/material/Unstable_Grid2';
+import { Toolbar, Typography, Container, MenuItem } from "@mui/material";
+import Grid from "@mui/material/Unstable_Grid2";
 
 /* Imports */
 
 function NavBar() {
     return (
         <nav>
-            <Container maxWidth={'lg'}>
+            <Container maxWidth={"lg"}>
                 <Grid
                     container
                     className='navbar-grid-container'
@@ -24,11 +24,11 @@ function NavBar() {
                         <Toolbar
                             disableGutters
                             className='navbar-toolbar'>
-                            <NavLink to={'/'}>
+                            <NavLink to={"/"}>
                                 <Typography
                                     element='h1'
                                     className='nav-title'>
-                                    BoombleGoom
+                                    Simple Marketplace
                                 </Typography>
                             </NavLink>
                         </Toolbar>

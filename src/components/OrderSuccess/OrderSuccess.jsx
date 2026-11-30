@@ -1,8 +1,8 @@
 // Material Ui
-import { Alert, Stack } from '@mui/material';
+import { Alert, Stack } from "@mui/material";
 
 // PropTypes
-import PropTypes from 'prop-types';
+import PropTypes from "prop-types";
 
 /* Imports */
 

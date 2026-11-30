@@ -1,8 +1,8 @@
 // Material Ui
-import { InputBase } from '@mui/material';
+import { InputBase } from "@mui/material";
 
 // Icons
-import SearchIcon from '@mui/icons-material/Search';
+import SearchIcon from "@mui/icons-material/Search";
 
 /* Imports */
 
@@ -15,7 +15,7 @@ const Searcher = () => {
 
             <InputBase
                 placeholder='Search…'
-                inputProps={{ 'aria-label': 'search' }}
+                inputProps={{ "aria-label": "search" }}
                 className='input-base'
             />
         </div>

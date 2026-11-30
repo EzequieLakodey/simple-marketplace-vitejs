@@ -1,15 +1,15 @@
 // React
-import { createContext, useEffect, useState } from 'react';
+import { createContext, useEffect, useState } from "react";
 
 // Router Dom
-import { useNavigate } from 'react-router';
+import { useNavigate } from "react-router";
 
 // Material Ui
-import Badge from '@mui/material/Badge';
-import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
+import Badge from "@mui/material/Badge";
+import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 
 // PropTypes
-import PropTypes from 'prop-types';
+import PropTypes from "prop-types";
 
 /* Imports */
 
@@ -28,10 +28,10 @@ export const CartProvider = ({ children }) => {
         return (
             <Badge
                 badgeContent={total}
-                sx={{ color: 'rgba(255,255,255,0.5)' }}>
+                sx={{ color: "rgba(255,255,255,0.5)" }}>
                 <ShoppingCartIcon
-                    onClick={() => navigateToPage('/cart')}
-                    sx={{ color: 'rgba(255,255,255,0.7)' }}
+                    onClick={() => navigateToPage("/cart")}
+                    sx={{ color: "rgba(255,255,255,0.7)" }}
                     className='cart-icon'
                 />
             </Badge>
@@ -58,23 +58,23 @@ export const CartProvider = ({ children }) => {
     const removeItemFromCart = (data) => {
         const refreshCart = cart.filter((i) => i.id !== data.id);
         setCart(refreshCart);
-        localStorage.removeItem('cart');
+        localStorage.removeItem("cart");
     };
 
     const clearCart = () => {
         setCart([]);
-        navigateToPage('/');
+        navigateToPage("/");
     };
 
     useEffect(() => {
-        const getStoredCart = localStorage.getItem('cart');
+        const getStoredCart = localStorage.getItem("cart");
         if (getStoredCart) {
             setCart(JSON.parse(getStoredCart));
         }
     }, []);
 
     useEffect(() => {
-        localStorage.setItem('cart', JSON.stringify(cart));
+        localStorage.setItem("cart", JSON.stringify(cart));
     }, [cart]);
 
     return (

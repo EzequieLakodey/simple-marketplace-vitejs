@@ -5,6 +5,9 @@ import Items from "../Items/Items";
 import { CircularProgress } from "@mui/material";
 import Grid from "@mui/material/Unstable_Grid2";
 
+// PropTypes
+import PropTypes from "prop-types";
+
 /* Imports */
 
 const ItemsList = ({ data, isLoading }) => {
@@ -31,6 +34,11 @@ const ItemsList = ({ data, isLoading }) => {
             )}
         </>
     );
+};
+
+ItemsList.propTypes = {
+    data: PropTypes.arrayOf(PropTypes.object),
+    isLoading: PropTypes.bool,
 };
 
 export default ItemsList;

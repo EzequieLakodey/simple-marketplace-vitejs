@@ -1,0 +1,182 @@
+[
+    {
+        "title": "Fjallraven Foldsack Backpack",
+        "price": 109.95,
+        "description": "Durable everyday backpack with a 15-inch laptop sleeve, padded straps and water-resistant fabric.",
+        "category": "men's clothing",
+        "image": "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_.jpg",
+        "stock": 24,
+        "rating": { "rate": 3.9, "count": 120 }
+    },
+    {
+        "title": "Slim Fit Premium T-Shirt",
+        "price": 22.3,
+        "description": "Breathable cotton t-shirt with a modern slim fit and reinforced collar for everyday wear.",
+        "category": "men's clothing",
+        "image": "https://fakestoreapi.com/img/71-3HjGNDUL._AC_SY879._SX._UX._SY._UY_.jpg",
+        "stock": 80,
+        "rating": { "rate": 4.1, "count": 259 }
+    },
+    {
+        "title": "Mens Cotton Jacket",
+        "price": 55.99,
+        "description": "Lightweight cotton jacket with a clean silhouette, ideal for layering in transitional weather.",
+        "category": "men's clothing",
+        "image": "https://fakestoreapi.com/img/71li-ujtlUL._AC_UX679_.jpg",
+        "stock": 35,
+        "rating": { "rate": 4.7, "count": 500 }
+    },
+    {
+        "title": "Mens Casual Slim Fit Shirt",
+        "price": 15.99,
+        "description": "Versatile casual shirt with a slim fit, soft texture and subtle color for daily outfits.",
+        "category": "men's clothing",
+        "image": "https://fakestoreapi.com/img/71YXzeOuslL._AC_UY879_.jpg",
+        "stock": 60,
+        "rating": { "rate": 2.1, "count": 430 }
+    },
+    {
+        "title": "Legends Naga Chain Bracelet",
+        "price": 695,
+        "description": "Gold and silver dragon station chain bracelet with an intricate hand-finished design.",
+        "category": "jewelery",
+        "image": "https://fakestoreapi.com/img/71pWzhdJNwL._AC_UL640_QL65_ML3_.jpg",
+        "stock": 6,
+        "rating": { "rate": 4.6, "count": 400 }
+    },
+    {
+        "title": "Solid Gold Petite Micropave",
+        "price": 168,
+        "description": "Elegant solid gold ring with a minimal micropave finish, perfect for stacking or solo wear.",
+        "category": "jewelery",
+        "image": "https://fakestoreapi.com/img/61sbMiUnoGL._AC_UL640_QL65_ML3_.jpg",
+        "stock": 12,
+        "rating": { "rate": 3.9, "count": 70 }
+    },
+    {
+        "title": "White Gold Plated Princess Ring",
+        "price": 9.99,
+        "description": "Classic white gold plated ring with a princess-cut stone and a comfortable everyday band.",
+        "category": "jewelery",
+        "image": "https://fakestoreapi.com/img/71YAIFU48IL._AC_UL640_QL65_ML3_.jpg",
+        "stock": 40,
+        "rating": { "rate": 3, "count": 400 }
+    },
+    {
+        "title": "Rose Gold Double Hoop Earrings",
+        "price": 10.99,
+        "description": "Rose gold plated stainless steel double hoop earrings with a polished, tarnish-resistant finish.",
+        "category": "jewelery",
+        "image": "https://fakestoreapi.com/img/51UDEzMJVpL._AC_UL640_QL65_ML3_.jpg",
+        "stock": 50,
+        "rating": { "rate": 1.9, "count": 100 }
+    },
+    {
+        "title": "WD 2TB Portable External Hard Drive",
+        "price": 64,
+        "description": "Compact USB 3.0 external hard drive with 2TB of storage and plug-and-play compatibility.",
+        "category": "electronics",
+        "image": "https://fakestoreapi.com/img/61IBBVJvSDL._AC_SY879_.jpg",
+        "stock": 18,
+        "rating": { "rate": 3.3, "count": 203 }
+    },
+    {
+        "title": "SanDisk SSD PLUS 1TB Internal SSD",
+        "price": 109,
+        "description": "SATA III internal SSD delivering fast boot times and reliable performance for desktops and laptops.",
+        "category": "electronics",
+        "image": "https://fakestoreapi.com/img/61U7T1koQqL._AC_SX679_.jpg",
+        "stock": 22,
+        "rating": { "rate": 2.9, "count": 470 }
+    },
+    {
+        "title": "Silicon Power 256GB SSD",
+        "price": 109,
+        "description": "2.5-inch 3D NAND SSD with SLC cache for responsive everyday computing and upgrades.",
+        "category": "electronics",
+        "image": "https://fakestoreapi.com/img/71kWymZ+c+L._AC_SX679_.jpg",
+        "stock": 30,
+        "rating": { "rate": 4.8, "count": 319 }
+    },
+    {
+        "title": "WD 4TB Gaming Drive",
+        "price": 114,
+        "description": "Portable 4TB external drive designed for consoles and PC, with fast transfer speeds.",
+        "category": "electronics",
+        "image": "https://fakestoreapi.com/img/61mtL65D4cL._AC_SX679_.jpg",
+        "stock": 15,
+        "rating": { "rate": 4.8, "count": 400 }
+    },
+    {
+        "title": "Acer 21.5-inch Full HD IPS Monitor",
+        "price": 599,
+        "description": "Ultra-thin 21.5-inch IPS monitor with Full HD resolution and wide viewing angles.",
+        "category": "electronics",
+        "image": "https://fakestoreapi.com/img/81QpkIctqPL._AC_SX679_.jpg",
+        "stock": 9,
+        "rating": { "rate": 2.9, "count": 250 }
+    },
+    {
+        "title": "Samsung 49-inch Curved Gaming Monitor",
+        "price": 999.99,
+        "description": "Super ultrawide QLED curved gaming monitor with a 144Hz refresh rate for immersive play.",
+        "category": "electronics",
+        "image": "https://fakestoreapi.com/img/81Zt42ioCgL._AC_SX679_.jpg",
+        "stock": 4,
+        "rating": { "rate": 2.2, "count": 140 }
+    },
+    {
+        "title": "Women's 3-in-1 Snowboard Jacket",
+        "price": 56.99,
+        "description": "Insulated winter jacket with a removable inner layer and adjustable hood for cold days.",
+        "category": "women's clothing",
+        "image": "https://fakestoreapi.com/img/51Y5NI-I5jL._AC_UX679_.jpg",
+        "stock": 28,
+        "rating": { "rate": 2.6, "count": 235 }
+    },
+    {
+        "title": "Hooded Faux Leather Moto Jacket",
+        "price": 29.95,
+        "description": "Edgy faux leather moto jacket with a removable hood and asymmetrical zip closure.",
+        "category": "women's clothing",
+        "image": "https://fakestoreapi.com/img/81XH0e8fefL._AC_UY879_.jpg",
+        "stock": 33,
+        "rating": { "rate": 2.9, "count": 340 }
+    },
+    {
+        "title": "Rain Jacket Women Windbreaker",
+        "price": 39.99,
+        "description": "Lightweight striped rain jacket with a breathable lining and packable hood.",
+        "category": "women's clothing",
+        "image": "https://fakestoreapi.com/img/71HblAHs5xL._AC_UY879_-2.jpg",
+        "stock": 45,
+        "rating": { "rate": 3.8, "count": 679 }
+    },
+    {
+        "title": "Women's Solid Boat Neck Tee",
+        "price": 9.85,
+        "description": "Soft short sleeve tee with a flattering boat neck and a relaxed everyday fit.",
+        "category": "women's clothing",
+        "image": "https://fakestoreapi.com/img/71z3kpMAYsL._AC_UY879_.jpg",
+        "stock": 90,
+        "rating": { "rate": 4.7, "count": 130 }
+    },
+    {
+        "title": "Opna Women's Moisture Tee",
+        "price": 7.95,
+        "description": "Moisture-wicking short sleeve shirt built for training sessions and warm weather.",
+        "category": "women's clothing",
+        "image": "https://fakestoreapi.com/img/51eg55uWmdL._AC_UX679_.jpg",
+        "stock": 120,
+        "rating": { "rate": 4.5, "count": 146 }
+    },
+    {
+        "title": "DANVOUY Casual Cotton T-Shirt",
+        "price": 12.99,
+        "description": "Casual cotton t-shirt with a comfortable cut and a clean look for everyday styling.",
+        "category": "women's clothing",
+        "image": "https://fakestoreapi.com/img/61pHAEJ4NMy._AC_UX679_.jpg",
+        "stock": 75,
+        "rating": { "rate": 3.6, "count": 145 }
+    }
+]

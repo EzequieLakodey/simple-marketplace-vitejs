@@ -8,8 +8,6 @@ const ItemsListContainer = () => {
     const { categoryId } = useParams();
     const { data, isLoading, error } = useGetProducts(categoryId);
 
-    console.log("🚀 ~ ItemsListContainer ~ data:", data);
-
     return (
         <>
             <ItemsList

@@ -1,5 +1,5 @@
 // React
-import { useState } from 'react';
+import { useState } from "react";
 
 // Material Ui
 import {
@@ -8,14 +8,14 @@ import {
     Button,
     CardActions,
     Container,
-} from '@mui/material';
+} from "@mui/material";
 
 // Mui Icons
-import AddIcon from '@mui/icons-material/Add';
-import RemoveIcon from '@mui/icons-material/Remove';
+import AddIcon from "@mui/icons-material/Add";
+import RemoveIcon from "@mui/icons-material/Remove";
 
 // PropTypes
-import PropTypes from 'prop-types';
+import PropTypes from "prop-types";
 
 /* Imports */
 

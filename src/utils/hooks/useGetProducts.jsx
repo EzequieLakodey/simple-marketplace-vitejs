@@ -1,16 +1,14 @@
 // FireBase
 import { collection, getDocs, query, where } from "firebase/firestore";
-import { db } from "../firebase/FireBaseConfig";
-// Tanstack Query
-import { useQuery } from "@tanstack/react-query";
-import { useLocation } from "react-router";
+import { db } from "../firebase/config";
+// React
 import { useState, useEffect } from "react";
 
 /* Imports */
 
 // useGetProducts.jsx
 
-const consultaBaseFirestore = collection(db, "Fake Store Api ");
+const consultaBaseFirestore = collection(db, "products");
 
 const fetchProducts = async () => {
     const capturaDeConsulta = await getDocs(consultaBaseFirestore);
@@ -18,7 +16,6 @@ const fetchProducts = async () => {
         ...doc.data(),
         id: doc.id,
     }));
-    console.log("🚀 ~ productos ~ productos:", productos);
     return productos;
 };
 
@@ -32,11 +29,6 @@ const fetchProductsByCategory = async (categoryId) => {
         ...doc.data(),
         id: doc.id,
     }));
-    console.log("🚀 ~ fetchProductsByCategory ~ categoryId:", categoryId);
-    console.log(
-        "🚀 ~ productosFiltrados ~ productosFiltrados:",
-        productosFiltrados
-    );
     return productosFiltrados;
 };
 
@@ -49,7 +41,6 @@ export const useGetProducts = (categoryId) => {
         const invocadorDeProductos = async () => {
             setIsLoading(true);
             try {
-                let url = "http://localhost:5173/";
                 if (categoryId) {
                     const productos = await fetchProductsByCategory(categoryId);
                     setData(productos);

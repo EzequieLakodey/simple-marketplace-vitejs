@@ -1,24 +1,24 @@
 // React
-import { useState, useContext } from 'react';
+import { useState, useContext } from "react";
 
 // Context
-import { CartContext } from '../../context/Cart/CartContext';
+import { CartContext } from "../../context/Cart/CartContext";
 
 // Components
-import OrderSuccess from '../OrderSuccess/OrderSuccess';
+import OrderSuccess from "../OrderSuccess/OrderSuccess";
 
 // Material ui
-import { Typography, Container, Box, Button, TextField } from '@mui/material';
+import { Typography, Container, Box, Button, TextField } from "@mui/material";
 
 // Firebase
-import { collection, addDoc } from 'firebase/firestore';
-import { db } from '../../utils/firebase/FireBaseConfig';
+import { collection, addDoc } from "firebase/firestore";
+import { db } from "../../utils/firebase/config";
 
 // Formik
-import { Field, Formik } from 'formik';
+import { Field, Formik } from "formik";
 
 // Yup
-import * as yup from 'yup';
+import * as yup from "yup";
 
 /* Imports */
 
@@ -34,28 +34,28 @@ const validationMessages = (fieldName, min, max) => {
 const yupSchema = yup.object().shape({
     name: yup
         .string()
-        .min(4, validationMessages('Name', 4, 20).min)
-        .max(20, validationMessages('Name', 4, 20).max)
-        .required(validationMessages('Name', 4, 20).required),
+        .min(4, validationMessages("Name", 4, 20).min)
+        .max(20, validationMessages("Name", 4, 20).max)
+        .required(validationMessages("Name", 4, 20).required),
     lastName: yup
         .string()
-        .min(4, validationMessages('Last name', 4, 20).min)
-        .max(20, validationMessages('Last name', 4, 20).max)
-        .required(validationMessages('Last name', 4, 20).required),
+        .min(4, validationMessages("Last name", 4, 20).min)
+        .max(20, validationMessages("Last name", 4, 20).max)
+        .required(validationMessages("Last name", 4, 20).required),
     city: yup
         .string()
-        .min(4, validationMessages('City', 4, 20).min)
-        .max(20, validationMessages('City', 4, 20).max)
-        .required(validationMessages('City', 4, 20).required),
+        .min(4, validationMessages("City", 4, 20).min)
+        .max(20, validationMessages("City", 4, 20).max)
+        .required(validationMessages("City", 4, 20).required),
     postalCode: yup
         .string()
-        .min(4, validationMessages('Postal Code', 4, 20).min)
-        .max(20, validationMessages('Postal Code', 4, 20).max)
-        .required(validationMessages('Postal Code', 4, 20).required),
+        .min(4, validationMessages("Postal Code", 4, 20).min)
+        .max(20, validationMessages("Postal Code", 4, 20).max)
+        .required(validationMessages("Postal Code", 4, 20).required),
     email: yup
         .string()
-        .email(validationMessages('Email', null, null).email)
-        .required(validationMessages('Email', null, null).required),
+        .email(validationMessages("Email", null, null).email)
+        .required(validationMessages("Email", null, null).required),
 });
 
 const renderFormFields = (fields) => {
@@ -84,26 +84,26 @@ const renderFormFields = (fields) => {
 };
 
 const initialState = {
-    name: '',
-    lastName: '',
-    city: '',
-    postalCode: '',
-    email: '',
+    name: "",
+    lastName: "",
+    city: "",
+    postalCode: "",
+    email: "",
 };
 const formFields = [
-    { name: 'name', label: 'Name' },
-    { name: 'lastName', label: 'Last Name' },
-    { name: 'email', label: 'E-mail' },
-    { name: 'postalCode', label: 'Postal Code' },
-    { name: 'city', label: 'City' },
+    { name: "name", label: "Name" },
+    { name: "lastName", label: "Last Name" },
+    { name: "email", label: "E-mail" },
+    { name: "postalCode", label: "Postal Code" },
+    { name: "city", label: "City" },
 ];
 
 const Order = () => {
     const { setCart } = useContext(CartContext);
-    const [orderID, setOrderID] = useState('');
+    const [orderID, setOrderID] = useState("");
 
     const handleSubmit = async (values, { resetForm }) => {
-        const docRef = await addDoc(collection(db, 'Orders'), values);
+        const docRef = await addDoc(collection(db, "Orders"), values);
         setOrderID(docRef.id);
         resetForm();
         setCart([]);

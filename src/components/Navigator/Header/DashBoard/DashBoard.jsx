@@ -1,101 +1,105 @@
-/* eslint-disable indent */
 // React
-import { useState } from 'react';
-// Material Ui
-import {
-    Box,
-    IconButton,
-    Menu,
-    Avatar,
-    Tooltip,
-    MenuItem,
-} from '@mui/material';
+import { useState } from "react";
 
 // React Router Dom
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from "react-router-dom";
 
-// Auth0
-import { useAuth0 } from '@auth0/auth0-react';
+// Material Ui
+import {
+    Avatar,
+    Box,
+    Divider,
+    IconButton,
+    Menu,
+    MenuItem,
+    Tooltip,
+} from "@mui/material";
 
-/* Imports */
+// Context
+import { useAuth } from "../../../../context/Auth/AuthContext";
 
 const DashBoard = () => {
-    const { user, isAuthenticated, loginWithRedirect, logout } = useAuth0();
+    const { user, logout } = useAuth();
+    const navigate = useNavigate();
     const [anchorElUser, setAnchorElUser] = useState(null);
+
     const handleOpenUserMenu = (event) => {
         setAnchorElUser(event.currentTarget);
     };
+
     const handleCloseUserMenu = () => {
         setAnchorElUser(null);
     };
 
-    const settings = isAuthenticated
-        ? [
-              {
-                  label: 'Log out',
-                  path: null,
-              },
-              {
-                  label: 'Account',
-                  path: `${user?.nickname}/account`,
-              },
-              { label: 'Markers', path: `${user?.nickname}/markers` },
-              { label: 'History', path: `${user?.nickname}/history` },
-              { label: 'Settings', path: `${user?.nickname}/settings` },
-              { label: 'Help', path: `${user?.nickname}/help` },
-          ]
-        : [
-              { label: 'Sign in', path: `${user?.nickname}/login` },
-              { label: 'Settings', path: `${user?.nickname}/settings` },
-              { label: 'Help', path: `${user?.nickname}/help` },
-          ];
-
-    const handleMenuItemClick = (index) => {
-        if (isAuthenticated && settings[index].label === 'Log out') {
-            logout();
-        } else if (!isAuthenticated && settings[index].label === 'Sign in') {
-            loginWithRedirect();
-        } else {
-            handleCloseUserMenu();
-        }
+    const handleLogout = async () => {
+        handleCloseUserMenu();
+        await logout();
+        navigate("/");
     };
 
+    const initials = user?.displayName?.charAt(0)?.toUpperCase() || "?";
+
     return (
-        <div className='dashboard-container'>
+        <div className="dashboard-container">
             <Box>
-                <Tooltip title='Open settings'>
+                <Tooltip title={user ? "Account" : "Sign in"}>
                     <IconButton
-                        className='settings-btn'
+                        className="settings-btn"
                         onClick={handleOpenUserMenu}>
                         <Avatar
-                            src={user?.picture}
-                            alt='User profile image'
-                            className='dashboard-user-icon'
-                        />
+                            src={user?.photoURL || undefined}
+                            alt={user?.displayName || "Guest user"}
+                            className="dashboard-user-icon">
+                            {initials}
+                        </Avatar>
                     </IconButton>
                 </Tooltip>
             </Box>
-            <Box className='user-settings-container'>
+
+            <Box className="user-settings-container">
                 <Menu
-                    id='menu-appbar'
+                    id="menu-appbar"
                     anchorEl={anchorElUser}
                     anchorOrigin={{
-                        vertical: 'top',
-                        horizontal: 'right',
+                        vertical: "top",
+                        horizontal: "right",
                     }}
                     keepMounted
-                    transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+                    transformOrigin={{ vertical: "top", horizontal: "right" }}
                     open={Boolean(anchorElUser)}
                     onClose={handleCloseUserMenu}>
-                    {settings.map((link, index) => (
-                        <MenuItem
-                            key={index}
-                            onClick={() => handleMenuItemClick(index)}
-                            component={NavLink}
-                            to={link.path}>
-                            {link.label}
-                        </MenuItem>
-                    ))}
+                    {user
+                        ? [
+                            <MenuItem
+                                key="account"
+                                component={NavLink}
+                                to="/user"
+                                onClick={handleCloseUserMenu}>
+                                  My account
+                            </MenuItem>,
+                            <Divider key="divider" />,
+                            <MenuItem
+                                key="logout"
+                                onClick={handleLogout}>
+                                  Log out
+                            </MenuItem>,
+                        ]
+                        : [
+                            <MenuItem
+                                key="login"
+                                component={NavLink}
+                                to="/login"
+                                onClick={handleCloseUserMenu}>
+                                  Sign in
+                            </MenuItem>,
+                            <MenuItem
+                                key="register"
+                                component={NavLink}
+                                to="/register"
+                                onClick={handleCloseUserMenu}>
+                                  Create account
+                            </MenuItem>,
+                        ]}
                 </Menu>
             </Box>
         </div>

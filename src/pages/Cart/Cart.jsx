@@ -1,14 +1,14 @@
 // React
-import { useContext, useEffect } from 'react';
+import { useContext, useEffect } from "react";
 
 // React Router Dom
-import { useNavigate } from 'react-router';
+import { useNavigate } from "react-router";
 
 // Context
-import { CartContext } from '../../context/Cart/CartContext';
+import { CartContext } from "../../context/Cart/CartContext";
 
 // Components
-import Cart from '../../components/Cart/Cart';
+import Cart from "../../components/Cart/Cart";
 
 /* Imports */
 
@@ -18,7 +18,7 @@ function CartPage() {
 
     useEffect(() => {
         if (cart.length === 0) {
-            navigateToPage('/');
+            navigateToPage("/");
         }
     }, [cart, navigateToPage]);
 

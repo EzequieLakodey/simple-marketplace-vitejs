@@ -1,5 +1,5 @@
 // Components
-import ItemsDetailsContainer from '../../components/ItemsDetailsContainer/ItemsDetailsContainer';
+import ItemsDetailsContainer from "../../components/ItemsDetailsContainer/ItemsDetailsContainer";
 
 /* Imports */
 
