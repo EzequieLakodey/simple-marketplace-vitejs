@@ -204,6 +204,15 @@ const Footer = () => {
 
                             <Link
                                 component={RouterLink}
+                                to="/contact"
+                                underline="hover"
+                                color="inherit"
+                                variant="body2">
+                                {t("footer.contact")}
+                            </Link>
+
+                            <Link
+                                component={RouterLink}
                                 to="/terms"
                                 underline="hover"
                                 color="inherit"

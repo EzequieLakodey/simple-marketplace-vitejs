@@ -100,6 +100,21 @@
         "max": "{{field}} debe tener como máximo {{max}} caracteres",
         "passwordMatch": "Las contraseñas deben coincidir"
     },
+    "contact": {
+        "title": "Contactanos",
+        "subtitle": "¿Consultas sobre un producto, un pedido o el demo? Escribinos y te respondemos.",
+        "name": "Nombre",
+        "email": "Email",
+        "subject": "Asunto",
+        "message": "Mensaje",
+        "send": "Enviar mensaje",
+        "sending": "Enviando…",
+        "success": "¡Gracias! Tu mensaje fue enviado.",
+        "error": "No pudimos enviar tu mensaje. Intentá de nuevo.",
+        "rateLimited": "Demasiados mensajes. Esperá unos minutos e intentá de nuevo.",
+        "privacy": "Solo usamos tus datos para responderte.",
+        "infoHeading": "Información de contacto"
+    },
     "checkout": {
         "title": "Checkout",
         "subtitle": "Ingresá tus datos de envío para completar la compra.",

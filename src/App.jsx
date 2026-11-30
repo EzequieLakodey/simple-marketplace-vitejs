@@ -34,6 +34,7 @@ const CheckoutCancel = lazy(
 );
 const NotFound = lazy(() => import("./pages/NotFound/NotFound"));
 const LegalPage = lazy(() => import("./pages/Legal/LegalPage"));
+const Contact = lazy(() => import("./pages/Contact/Contact"));
 
 // TanStack
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -133,6 +134,11 @@ function App() {
                                             <Route
                                                 path="/checkout/cancel"
                                                 element={<CheckoutCancel />}
+                                            />
+
+                                            <Route
+                                                path="/contact"
+                                                element={<Contact />}
                                             />
 
                                             <Route
