@@ -1,10 +1,26 @@
+// React
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 // Material Ui
-import { Box, Container, Typography } from "@mui/material";
+import {
+    Alert,
+    Box,
+    Container,
+    Tab,
+    Tabs,
+    Typography,
+} from "@mui/material";
+
+// Components
+import AdminMessages from "./AdminMessages";
+import AdminOrders from "./AdminOrders";
+import AdminOverview from "./AdminOverview";
+import AdminProducts from "./AdminProducts";
 
 const AdminPage = () => {
     const { t } = useTranslation();
+    const [tab, setTab] = useState(0);
 
     return (
         <Box component="main">
@@ -18,9 +34,32 @@ const AdminPage = () => {
                     {t("admin.title")}
                 </Typography>
 
-                <Typography color="text.secondary">
-                    {t("admin.placeholder")}
-                </Typography>
+                <Alert
+                    severity="info"
+                    sx={{ mb: 3 }}>
+                    {t("admin.demoNote")}
+                </Alert>
+
+                <Tabs
+                    value={tab}
+                    onChange={(_event, value) => setTab(value)}
+                    variant="scrollable"
+                    allowScrollButtonsMobile
+                    sx={{
+                        mb: 3,
+                        borderBottom: "1px solid",
+                        borderColor: "divider",
+                    }}>
+                    <Tab label={t("admin.tabs.overview")} />
+                    <Tab label={t("admin.tabs.products")} />
+                    <Tab label={t("admin.tabs.orders")} />
+                    <Tab label={t("admin.tabs.messages")} />
+                </Tabs>
+
+                {tab === 0 && <AdminOverview />}
+                {tab === 1 && <AdminProducts />}
+                {tab === 2 && <AdminOrders />}
+                {tab === 3 && <AdminMessages />}
             </Container>
         </Box>
     );
