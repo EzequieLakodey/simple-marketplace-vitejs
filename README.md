@@ -168,6 +168,7 @@ PUBLIC_SITE_URL=
 
 # Contact form
 FIREBASE_SERVICE_ACCOUNT=
+# Vercel/Upstash integration names (also accept UPSTASH_REDIS_REST_*)
 KV_REST_API_URL=
 KV_REST_API_TOKEN=
 ```
@@ -248,6 +249,8 @@ The app is deployed on **Vercel**:
 5. Add the Vercel domain to Firebase **Authorized domains**.
 
 > Without `FIREBASE_SERVICE_ACCOUNT` the contact endpoint returns `503`. Without Upstash it falls back to an in-memory limiter, which is not reliable across serverless instances.
+>
+> `GET /api/health` reports which integrations are configured (booleans only, no secrets).
 
 ### Payment flow
 

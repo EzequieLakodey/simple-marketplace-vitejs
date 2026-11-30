@@ -1,0 +1,26 @@
+export default function handler(req, res) {
+    if (req.method !== "GET") {
+        return res.status(405).json({ error: "Method not allowed" });
+    }
+
+    const upstashUrl =
+        process.env.UPSTASH_REDIS_REST_URL ||
+        process.env.KV_REST_API_URL;
+    const upstashToken =
+        process.env.UPSTASH_REDIS_REST_TOKEN ||
+        process.env.KV_REST_API_TOKEN;
+
+    return res.status(200).json({
+        ok: true,
+        env: {
+            stripe: Boolean(
+                process.env.STRIPE_SECRET_KEY || process.env.STRIPE_API
+            ),
+            firebaseServiceAccount: Boolean(
+                process.env.FIREBASE_SERVICE_ACCOUNT
+            ),
+            upstash: Boolean(upstashUrl && upstashToken),
+            publicSiteUrl: Boolean(process.env.PUBLIC_SITE_URL),
+        },
+    });
+}

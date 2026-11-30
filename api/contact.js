@@ -15,8 +15,12 @@ const getRateLimiter = () => {
         return rateLimiter;
     }
 
-    const url = process.env.KV_REST_API_URL;
-    const token = process.env.KV_REST_API_TOKEN;
+    const url =
+        process.env.KV_REST_API_URL ||
+        process.env.UPSTASH_REDIS_REST_URL;
+    const token =
+        process.env.KV_REST_API_TOKEN ||
+        process.env.UPSTASH_REDIS_REST_TOKEN;
 
     if (!url || !token) {
         rateLimiter = null;
@@ -169,12 +173,24 @@ export default async function handler(req, res) {
     } catch (error) {
         console.error("contact:", error);
 
-        const isConfigError = /FIREBASE_SERVICE_ACCOUNT/.test(
-            error.message || "",
-        );
+        const message = error.message || "";
+        let reason = "unknown";
 
-        return res
-            .status(isConfigError ? 503 : 500)
-            .json({ error: "Could not send message" });
+        if (/FIREBASE_SERVICE_ACCOUNT is not configured/.test(message)) {
+            reason = "missing_service_account";
+        } else if (/FIREBASE_SERVICE_ACCOUNT is not valid JSON/.test(message)) {
+            reason = "invalid_service_account";
+        }
+
+        const status =
+            reason === "missing_service_account" ||
+            reason === "invalid_service_account"
+                ? 503
+                : 500;
+
+        return res.status(status).json({
+            error: "Could not send message",
+            reason,
+        });
     }
 }
