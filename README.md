@@ -1,5 +1,7 @@
 # Simple Marketplace
 
+[![CI](https://github.com/EzequieLakodey/simple-marketplace-vitejs/actions/workflows/ci.yml/badge.svg)](https://github.com/EzequieLakodey/simple-marketplace-vitejs/actions/workflows/ci.yml)
+
 A modern e-commerce demo built as a portfolio project with **React 18**, **Vite**, **Material UI**, **Firebase** and **Stripe**.
 
 > **Live demo:** https://simple-marketplace-tyyp.vercel.app/
