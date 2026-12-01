@@ -85,7 +85,10 @@ const AdminOrders = () => {
             "customer",
             "email",
             "items",
+            "subtotal",
+            "tax",
             "total",
+            "currency",
             "status",
         ];
 
@@ -100,7 +103,10 @@ const AdminOrders = () => {
             items: (order.items || [])
                 .map((item) => `${item.title} x${item.count}`)
                 .join(" | "),
+            subtotal: (Number(order.subtotal ?? order.total) || 0).toFixed(2),
+            tax: (Number(order.tax ?? 0) || 0).toFixed(2),
             total: (Number(order.total) || 0).toFixed(2),
+            currency: (order.currency || "usd").toUpperCase(),
             status: order.status || "paid",
         }));
 
@@ -247,7 +253,8 @@ const AdminOrders = () => {
                                     <TableCell align="right">
                                         {formatCurrency(
                                             order.total,
-                                            i18n.language
+                                            i18n.language,
+                                            order.currency || "usd"
                                         )}
                                     </TableCell>
 
@@ -356,7 +363,9 @@ const AdminOrders = () => {
                                                     (Number(item.price) || 0) *
                                                         (Number(item.count) ||
                                                             0),
-                                                    i18n.language
+                                                    i18n.language,
+                                                    selectedOrder.currency ||
+                                                        "usd"
                                                 )}
                                             </Typography>
                                         </Box>
@@ -370,6 +379,45 @@ const AdminOrders = () => {
                                 sx={{
                                     display: "flex",
                                     justifyContent: "space-between",
+                                    mb: 1,
+                                }}>
+                                <Typography color="text.secondary">
+                                    {t("admin.orders.subtotal")}
+                                </Typography>
+                                <Typography>
+                                    {formatCurrency(
+                                        selectedOrder.subtotal ??
+                                            selectedOrder.total,
+                                        i18n.language,
+                                        selectedOrder.currency || "usd"
+                                    )}
+                                </Typography>
+                            </Box>
+
+                            <Box
+                                sx={{
+                                    display: "flex",
+                                    justifyContent: "space-between",
+                                    mb: 1.5,
+                                }}>
+                                <Typography color="text.secondary">
+                                    {t("admin.orders.taxes")}
+                                </Typography>
+                                <Typography>
+                                    {formatCurrency(
+                                        selectedOrder.tax ?? 0,
+                                        i18n.language,
+                                        selectedOrder.currency || "usd"
+                                    )}
+                                </Typography>
+                            </Box>
+
+                            <Divider sx={{ mb: 1.5 }} />
+
+                            <Box
+                                sx={{
+                                    display: "flex",
+                                    justifyContent: "space-between",
                                 }}>
                                 <Typography sx={{ fontWeight: 600 }}>
                                     {t("admin.orders.total")}
@@ -377,7 +425,8 @@ const AdminOrders = () => {
                                 <Typography sx={{ fontWeight: 600 }}>
                                     {formatCurrency(
                                         selectedOrder.total,
-                                        i18n.language
+                                        i18n.language,
+                                        selectedOrder.currency || "usd"
                                     )}
                                 </Typography>
                             </Box>

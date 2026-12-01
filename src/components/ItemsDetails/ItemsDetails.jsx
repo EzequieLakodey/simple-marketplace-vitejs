@@ -28,16 +28,24 @@ import ReviewsSection from "../Reviews/ReviewsSection";
 // Data Hook
 import { useProduct } from "../../utils/hooks/useProduct";
 
+// Utils
+import { formatCurrency } from "../../utils/formatCurrency";
+import { DEFAULT_TAX_RATE } from "../../utils/tax";
+
 /* Imports */
 
 const ItemsDetails = () => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const { id } = useParams();
     const { data: product, isLoading } = useProduct(id);
     const { AddItemsToCart } = useCart();
     const { isWishlisted, toggleWishlist } = useWishlist();
     const navigateToPage = useNavigate();
     const wishlisted = isWishlisted(id);
+    const taxRate =
+        typeof product?.taxRate === "number"
+            ? product.taxRate
+            : DEFAULT_TAX_RATE;
 
     const handleAdd = (count) => {
         AddItemsToCart(product, count);
@@ -139,7 +147,7 @@ const ItemsDetails = () => {
                         <Typography
                             variant="h4"
                             color="primary">
-                            ${product.price}
+                            {formatCurrency(product.price, i18n.language)}
                         </Typography>
 
                         {typeof product.rating === "number" && (
@@ -150,6 +158,14 @@ const ItemsDetails = () => {
                             </Typography>
                         )}
                     </Box>
+
+                    <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        display="block"
+                        sx={{ mb: 2 }}>
+                        {t("product.taxNote", { rate: taxRate })}
+                    </Typography>
 
                     {typeof product.stock === "number" && (
                         <Box sx={{ mb: 2 }}>

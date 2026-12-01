@@ -158,7 +158,8 @@ const OrdersPage = () => {
                                                 <TableCell align="right">
                                                     {formatCurrency(
                                                         order.total,
-                                                        i18n.language
+                                                        i18n.language,
+                                                        order.currency || "usd"
                                                     )}
                                                 </TableCell>
 
@@ -249,7 +250,9 @@ const OrdersPage = () => {
                                                     (Number(item.price) || 0) *
                                                         (Number(item.count) ||
                                                             0),
-                                                    i18n.language
+                                                    i18n.language,
+                                                    selectedOrder.currency ||
+                                                        "usd"
                                                 )}
                                             </Typography>
                                         </Box>
@@ -263,6 +266,45 @@ const OrdersPage = () => {
                                 sx={{
                                     display: "flex",
                                     justifyContent: "space-between",
+                                    mb: 1,
+                                }}>
+                                <Typography color="text.secondary">
+                                    {t("orders.subtotal")}
+                                </Typography>
+                                <Typography>
+                                    {formatCurrency(
+                                        selectedOrder.subtotal ??
+                                            selectedOrder.total,
+                                        i18n.language,
+                                        selectedOrder.currency || "usd"
+                                    )}
+                                </Typography>
+                            </Box>
+
+                            <Box
+                                sx={{
+                                    display: "flex",
+                                    justifyContent: "space-between",
+                                    mb: 1.5,
+                                }}>
+                                <Typography color="text.secondary">
+                                    {t("orders.taxes")}
+                                </Typography>
+                                <Typography>
+                                    {formatCurrency(
+                                        selectedOrder.tax ?? 0,
+                                        i18n.language,
+                                        selectedOrder.currency || "usd"
+                                    )}
+                                </Typography>
+                            </Box>
+
+                            <Divider sx={{ mb: 1.5 }} />
+
+                            <Box
+                                sx={{
+                                    display: "flex",
+                                    justifyContent: "space-between",
                                 }}>
                                 <Typography sx={{ fontWeight: 600 }}>
                                     {t("orders.total")}
@@ -270,7 +312,8 @@ const OrdersPage = () => {
                                 <Typography sx={{ fontWeight: 600 }}>
                                     {formatCurrency(
                                         selectedOrder.total,
-                                        i18n.language
+                                        i18n.language,
+                                        selectedOrder.currency || "usd"
                                     )}
                                 </Typography>
                             </Box>

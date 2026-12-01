@@ -128,6 +128,9 @@ const AdminProducts = () => {
                                 {t("admin.products.price")}
                             </TableCell>
                             <TableCell align="right">
+                                {t("admin.products.tax")}
+                            </TableCell>
+                            <TableCell align="right">
                                 {t("admin.products.stock")}
                             </TableCell>
                             <TableCell align="center">
@@ -175,6 +178,10 @@ const AdminProducts = () => {
                                             product.price,
                                             i18n.language
                                         )}
+                                    </TableCell>
+
+                                    <TableCell align="right">
+                                        {Number(product.taxRate ?? 21)}%
                                     </TableCell>
 
                                     <TableCell align="right">

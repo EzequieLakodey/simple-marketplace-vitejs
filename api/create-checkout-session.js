@@ -3,6 +3,10 @@ import Stripe from "stripe";
 import { FieldValue } from "firebase-admin/firestore";
 
 import { getDb } from "../lib/firebaseAdmin.js";
+import {
+    STORE_CURRENCY,
+    calculateOrderTotals,
+} from "../shared/tax.js";
 
 const getStripe = () => {
     const secretKey =
@@ -64,12 +68,16 @@ const fetchProduct = async (id) => {
     );
     const title = fields.title?.stringValue;
     const image = fields.image?.stringValue;
+    const rawTaxRate = Number(
+        fields.taxRate?.doubleValue ?? fields.taxRate?.integerValue ?? 21
+    );
+    const taxRate = Number.isFinite(rawTaxRate) ? rawTaxRate : 21;
 
     if (!title || !Number.isFinite(price) || price <= 0) {
         throw new Error(`Product ${id} is invalid.`);
     }
 
-    return { id, title, price, image };
+    return { id, title, price, image, taxRate };
 };
 
 export default async function handler(req, res) {
@@ -100,10 +108,18 @@ export default async function handler(req, res) {
             })
         );
 
+        const totals = calculateOrderTotals(
+            validatedItems.map(({ product, quantity }) => ({
+                price: product.price,
+                count: quantity,
+                taxRate: product.taxRate,
+            }))
+        );
+
         const lineItems = validatedItems.map(({ product, quantity }) => ({
             quantity,
             price_data: {
-                currency: "usd",
+                currency: STORE_CURRENCY,
                 unit_amount: Math.round(product.price * 100),
                 product_data: {
                     name: product.title,
@@ -117,11 +133,18 @@ export default async function handler(req, res) {
             },
         }));
 
-        const total = validatedItems.reduce(
-            (sum, { product, quantity }) =>
-                sum + product.price * quantity,
-            0
-        );
+        if (totals.taxCents > 0) {
+            lineItems.push({
+                quantity: 1,
+                price_data: {
+                    currency: STORE_CURRENCY,
+                    unit_amount: totals.taxCents,
+                    product_data: {
+                        name: "Taxes",
+                    },
+                },
+            });
+        }
 
         const orderId = randomUUID();
         const pendingRef = getDb()
@@ -135,9 +158,13 @@ export default async function handler(req, res) {
                 title: product.title,
                 price: product.price,
                 image: product.image || "",
+                taxRate: product.taxRate,
                 count: quantity,
             })),
-            total,
+            subtotal: totals.subtotal,
+            tax: totals.tax,
+            total: totals.total,
+            currency: STORE_CURRENCY,
             customer: customer || {},
             status: "pending",
             createdAt: FieldValue.serverTimestamp(),
@@ -170,6 +197,10 @@ export default async function handler(req, res) {
             id: session.id,
             url: session.url,
             orderId,
+            subtotal: totals.subtotal,
+            tax: totals.tax,
+            total: totals.total,
+            currency: STORE_CURRENCY,
         });
     } catch (error) {
         console.error("create-checkout-session:", error);

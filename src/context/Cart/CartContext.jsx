@@ -1,6 +1,9 @@
 // React
 import { createContext, useContext, useEffect, useState } from "react";
 
+// Utils
+import { calculateOrderTotals } from "../../utils/tax";
+
 // PropTypes
 import PropTypes from "prop-types";
 
@@ -86,10 +89,7 @@ export const CartProvider = ({ children }) => {
     const clearCart = () => setCart([]);
 
     const cartCount = cart.reduce((total, item) => total + item.count, 0);
-    const cartTotal = cart.reduce(
-        (total, item) => total + item.price * item.count,
-        0
-    );
+    const totals = calculateOrderTotals(cart);
 
     return (
         <CartContext.Provider
@@ -97,7 +97,9 @@ export const CartProvider = ({ children }) => {
                 cart,
                 setCart,
                 cartCount,
-                cartTotal,
+                cartSubtotal: totals.subtotal,
+                cartTax: totals.tax,
+                cartTotal: totals.total,
                 AddItemsToCart,
                 removeItemFromCart,
                 incrementItem,

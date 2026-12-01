@@ -17,6 +17,7 @@ import AdminMessages from "./AdminMessages";
 import AdminOrders from "./AdminOrders";
 import AdminOverview from "./AdminOverview";
 import AdminProducts from "./AdminProducts";
+import AdminTaxes from "./AdminTaxes";
 
 const AdminPage = () => {
     const { t } = useTranslation();
@@ -52,14 +53,16 @@ const AdminPage = () => {
                     }}>
                     <Tab label={t("admin.tabs.overview")} />
                     <Tab label={t("admin.tabs.products")} />
+                    <Tab label={t("admin.tabs.taxes")} />
                     <Tab label={t("admin.tabs.orders")} />
                     <Tab label={t("admin.tabs.messages")} />
                 </Tabs>
 
                 {tab === 0 && <AdminOverview />}
                 {tab === 1 && <AdminProducts />}
-                {tab === 2 && <AdminOrders />}
-                {tab === 3 && <AdminMessages />}
+                {tab === 2 && <AdminTaxes />}
+                {tab === 3 && <AdminOrders />}
+                {tab === 4 && <AdminMessages />}
             </Container>
         </Box>
     );

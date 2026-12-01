@@ -75,6 +75,16 @@ const ProductDialog = ({ open, product, onClose }) => {
             .required(
                 t("validation.required", { field: t("admin.products.stock") })
             ),
+        taxRate: yup
+            .number()
+            .typeError(
+                t("validation.required", { field: t("admin.taxes.rate") })
+            )
+            .min(0)
+            .max(100)
+            .required(
+                t("validation.required", { field: t("admin.taxes.rate") })
+            ),
         description: yup.string(),
         visible: yup.boolean(),
     });
@@ -86,6 +96,7 @@ const ProductDialog = ({ open, product, onClose }) => {
         description: product?.description || "",
         image: product?.image || "",
         stock: product?.stock ?? 0,
+        taxRate: product?.taxRate ?? 21,
         visible: product?.visible !== false,
     };
 
@@ -99,6 +110,7 @@ const ProductDialog = ({ open, product, onClose }) => {
             description: values.description.trim(),
             image: values.image.trim(),
             stock: Number(values.stock),
+            taxRate: Number(values.taxRate),
             visible: Boolean(values.visible),
         };
 
@@ -188,7 +200,15 @@ const ProductDialog = ({ open, product, onClose }) => {
                                     fullWidth
                                 />
 
-                                <Box sx={{ display: "flex", gap: 2 }}>
+                                <Box
+                                    sx={{
+                                        display: "flex",
+                                        flexDirection: {
+                                            xs: "column",
+                                            sm: "row",
+                                        },
+                                        gap: 2,
+                                    }}>
                                     <TextField
                                         name="price"
                                         label={t("admin.products.price")}
@@ -225,6 +245,28 @@ const ProductDialog = ({ open, product, onClose }) => {
                                             touched.stock && errors.stock
                                         }
                                         inputProps={{ min: 0, step: 1 }}
+                                        fullWidth
+                                    />
+
+                                    <TextField
+                                        name="taxRate"
+                                        label={t("admin.taxes.rate")}
+                                        type="number"
+                                        value={values.taxRate}
+                                        onChange={handleChange}
+                                        onBlur={handleBlur}
+                                        error={
+                                            touched.taxRate &&
+                                            Boolean(errors.taxRate)
+                                        }
+                                        helperText={
+                                            touched.taxRate && errors.taxRate
+                                        }
+                                        inputProps={{
+                                            min: 0,
+                                            max: 100,
+                                            step: "0.5",
+                                        }}
                                         fullWidth
                                     />
                                 </Box>

@@ -9,6 +9,9 @@ import { Link as RouterLink } from "react-router-dom";
 import { useAuth } from "../../context/Auth/AuthContext";
 import { useCart } from "../../context/Cart/CartContext";
 
+// Utils
+import { formatCurrency } from "../../utils/formatCurrency";
+
 // Material ui
 import {
     Alert,
@@ -35,14 +38,10 @@ import * as yup from "yup";
 const OrderCreator = () => {
     const { t, i18n } = useTranslation();
     const { user } = useAuth();
-    const { cart, cartTotal } = useCart();
+    const { cart, cartSubtotal, cartTax, cartTotal } = useCart();
     const [error, setError] = useState("");
 
-    const formatPrice = (value) =>
-        new Intl.NumberFormat(i18n.language, {
-            style: "currency",
-            currency: "USD",
-        }).format(value);
+    const formatPrice = (value) => formatCurrency(value, i18n.language);
 
     const checkoutSchema = yup.object().shape({
         name: yup
@@ -372,6 +371,34 @@ const OrderCreator = () => {
                     </Box>
 
                     <Divider sx={{ my: 2 }} />
+
+                    <Box
+                        sx={{
+                            display: "flex",
+                            justifyContent: "space-between",
+                            mb: 1,
+                        }}>
+                        <Typography color="text.secondary">
+                            {t("cart.subtotal")}
+                        </Typography>
+                        <Typography>
+                            {formatPrice(cartSubtotal)}
+                        </Typography>
+                    </Box>
+
+                    <Box
+                        sx={{
+                            display: "flex",
+                            justifyContent: "space-between",
+                            mb: 1.5,
+                        }}>
+                        <Typography color="text.secondary">
+                            {t("cart.taxes")}
+                        </Typography>
+                        <Typography>{formatPrice(cartTax)}</Typography>
+                    </Box>
+
+                    <Divider sx={{ mb: 1.5 }} />
 
                     <Box
                         sx={{

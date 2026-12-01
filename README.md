@@ -41,6 +41,7 @@ The project is intentionally focused on the frontend plus a small serverless lay
 **Storefront**
 
 - **Catalog** with self-hosted WebP images and graceful fallbacks.
+- **ARS pricing** with **21% VAT (exclusive)**, editable per product or in batch by category.
 - **Search** across title, description and category (`?q=`), accent-insensitive.
 - **Filters sidebar** with categories grouped by family, counts, multi-select (`?categories=`) and a mobile drawer.
 - **Pagination** with URL state (`?page=`), skeletons and empty states.
@@ -64,8 +65,9 @@ The project is intentionally focused on the frontend plus a small serverless lay
 **Admin panel** (`/admin`, admin role required)
 
 - Overview with products, hidden products, low stock, orders, revenue and new messages.
-- Product management: create, edit, stock, visibility toggle.
-- Orders: status filter, details and “mark completed”.
+- Product management: create, edit, stock, visibility toggle and **tax rate** per product.
+- **Taxes tab**: apply a tax rate to a whole category in one batch.
+- Orders: status filter, details with subtotal/tax/total and “mark completed”.
 - **CSV export** of orders.
 - Contact inbox: view, mark read and archive.
 
@@ -124,9 +126,9 @@ The project is intentionally focused on the frontend plus a small serverless lay
 
 ### Data model (Firestore)
 
-- `products/{id}` — `title`, `price`, `description`, `category`, `image`, `stock`, `rating`, `visible`.
+- `products/{id}` — `title`, `price`, `taxRate`, `description`, `category`, `image`, `stock`, `rating`, `visible`.
 - `users/{uid}` — `displayName`, `email`, `createdAt` (never passwords).
-- `orders/{id}` — `userId`, `items[]`, `total`, `customer`, `stripeSessionId`, `status`, `createdAt`.
+- `orders/{id}` — `userId`, `items[]`, `subtotal`, `tax`, `total`, `currency`, `customer`, `stripeSessionId`, `status`, `createdAt`.
 - `pendingOrders/{orderId}` — temporary order created at checkout until payment is finalized.
 - `messages/{id}` — `name`, `email`, `subject`, `message`, `status`, `createdAt`.
 - `reviews/{id}` — `productId`, `userId`, `displayName`, `rating` (1–5), `comment`, `createdAt`.
@@ -223,7 +225,8 @@ npx vercel dev
 | `npm run lint` | Run ESLint |
 | `npm test` | Run the Vitest test suite |
 | `npm run test:watch` | Run tests in watch mode |
-| `npm run seed`                 | Reset and seed `products` in Firestore         |
+| `npm run seed` | Reset and seed `products` in Firestore |
+| `npm run catalog:ars` | Migrate existing products to ARS prices and the default tax rate |
 | `npm run images:download`      | Download catalog images into `public/products` |
 | `npm run seed:demo`            | Create/update the demo user                    |
 | `npm run admin:grant -- email` | Grant the `admin` custom claim to a user       |
@@ -266,7 +269,7 @@ The app is deployed on **Vercel**:
 ### Payment flow
 
 1. The checkout form posts the cart to `POST /api/create-checkout-session`.
-2. The function validates prices against Firestore, creates a **pending order** and then a Stripe Checkout Session with `metadata.orderId`.
+2. The function validates prices against Firestore, calculates **subtotal + 21% VAT + total**, creates a **pending order** and then a Stripe Checkout Session (ARS) with a `Taxes` line item.
 3. Stripe redirects back to `/checkout/success?session_id=...`.
 4. `/api/verify-session` confirms the payment and calls the same idempotent finalizer used by the webhook.
 5. `POST /api/stripe-webhook` verifies the Stripe signature and finalizes the order: creates `orders/{orderId}`, decrements stock in a transaction and deletes the pending order.
@@ -295,6 +298,7 @@ Copy the signing secret (`whsec_...`) into Vercel as `STRIPE_WEBHOOK_SECRET` and
 - [x] Automated tests (Vitest + Testing Library).
 - [x] Reviews and wishlist.
 - [x] Stripe webhook and transactional stock decrement.
+- [x] Per-product taxes (21% VAT exclusive) and ARS pricing.
 - [ ] Product image upload (Firebase Storage requires the Blaze plan; image URLs are supported).
 
 ## License

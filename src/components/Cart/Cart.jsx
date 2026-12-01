@@ -21,6 +21,9 @@ import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
 // Context
 import { useCart } from "../../context/Cart/CartContext";
 
+// Utils
+import { formatCurrency } from "../../utils/formatCurrency";
+
 /* Imports */
 
 const Cart = () => {
@@ -28,6 +31,8 @@ const Cart = () => {
     const {
         cart,
         cartCount,
+        cartSubtotal,
+        cartTax,
         cartTotal,
         incrementItem,
         decrementItem,
@@ -36,11 +41,7 @@ const Cart = () => {
     } = useCart();
     const navigateToPage = useNavigate();
 
-    const formatPrice = (value) =>
-        new Intl.NumberFormat(i18n.language, {
-            style: "currency",
-            currency: "USD",
-        }).format(value);
+    const formatPrice = (value) => formatCurrency(value, i18n.language);
 
     return (
         <Container
@@ -221,6 +222,34 @@ const Cart = () => {
                                 {t("cart.itemsCount", { count: cartCount })}
                             </Typography>
                         </Box>
+
+                        <Box
+                            sx={{
+                                display: "flex",
+                                justifyContent: "space-between",
+                                mb: 1,
+                            }}>
+                            <Typography color="text.secondary">
+                                {t("cart.subtotal")}
+                            </Typography>
+                            <Typography>
+                                {formatPrice(cartSubtotal)}
+                            </Typography>
+                        </Box>
+
+                        <Box
+                            sx={{
+                                display: "flex",
+                                justifyContent: "space-between",
+                                mb: 1.5,
+                            }}>
+                            <Typography color="text.secondary">
+                                {t("cart.taxes")}
+                            </Typography>
+                            <Typography>{formatPrice(cartTax)}</Typography>
+                        </Box>
+
+                        <Divider sx={{ mb: 1.5 }} />
 
                         <Box
                             sx={{

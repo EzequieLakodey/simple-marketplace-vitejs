@@ -20,13 +20,16 @@ import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import { useCart } from "../../context/Cart/CartContext";
 import { useWishlist } from "../../context/Wishlist/WishlistContext";
 
+// Utils
+import { formatCurrency } from "../../utils/formatCurrency";
+
 // PropTypes
 import PropTypes from "prop-types";
 
 /* Imports */
 
 const Item = ({ producto }) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const navigateToPage = useNavigate();
     const { AddItemsToCart } = useCart();
     const { isWishlisted, toggleWishlist } = useWishlist();
@@ -177,7 +180,7 @@ const Item = ({ producto }) => {
                         <Typography
                             variant="h6"
                             sx={{ fontWeight: 600 }}>
-                            ${price}
+                            {formatCurrency(price, i18n.language)}
                         </Typography>
 
                         <Typography

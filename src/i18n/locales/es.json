@@ -55,7 +55,8 @@
         "each": "{{price}} c/u",
         "inStock": "{{count}} disponibles",
         "onlyLeft": "Solo quedan {{count}}",
-        "outOfStock": "Sin stock"
+        "outOfStock": "Sin stock",
+        "taxNote": "Los impuestos ({{rate}}%) se suman al finalizar la compra."
     },
     "products": {
         "loadError": "No pudimos cargar los productos.",
@@ -67,6 +68,8 @@
         "empty": "Tu carrito está vacío",
         "emptyHint": "Agregá productos para empezar a comprar.",
         "browse": "Ver productos",
+        "subtotal": "Subtotal",
+        "taxes": "Impuestos",
         "total": "Total",
         "clear": "Vaciar carrito",
         "checkout": "Ir al pago",
@@ -194,6 +197,8 @@
         "browse": "Ver productos",
         "order": "Pedido",
         "date": "Fecha",
+        "subtotal": "Subtotal",
+        "taxes": "Impuestos",
         "total": "Total",
         "status": "Estado",
         "items": "Ítems",
@@ -231,6 +236,7 @@
         "tabs": {
             "overview": "Resumen",
             "products": "Productos",
+            "taxes": "Impuestos",
             "orders": "Pedidos",
             "messages": "Mensajes"
         },
@@ -249,6 +255,7 @@
             "title": "Título",
             "category": "Categoría",
             "price": "Precio",
+            "tax": "Impuesto",
             "stock": "Stock",
             "visible": "Visible",
             "actions": "Acciones",
@@ -270,6 +277,8 @@
             "completed": "Completados",
             "customer": "Cliente",
             "items": "Ítems",
+            "subtotal": "Subtotal",
+            "taxes": "Impuestos",
             "total": "Total",
             "status": "Estado",
             "date": "Fecha",
@@ -295,6 +304,19 @@
             "archive": "Archivar",
             "view": "Ver",
             "messageDetails": "Mensaje"
+        },
+        "taxes": {
+            "title": "Tasas de impuestos",
+            "note": "Aplicá una tasa a todos los productos de una categoría. Después podés editar productos individuales.",
+            "category": "Categoría",
+            "products": "Productos",
+            "currentRate": "Tasa actual",
+            "mixed": "Mixta",
+            "rate": "Tasa (%)",
+            "apply": "Aplicar",
+            "applied": "Tasa de impuesto actualizada.",
+            "empty": "No se encontraron productos.",
+            "saveError": "No pudimos actualizar la tasa."
         }
     },
     "common": {

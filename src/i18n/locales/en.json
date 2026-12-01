@@ -55,7 +55,8 @@
         "each": "{{price}} each",
         "inStock": "{{count}} in stock",
         "onlyLeft": "Only {{count}} left",
-        "outOfStock": "Out of stock"
+        "outOfStock": "Out of stock",
+        "taxNote": "Taxes ({{rate}}%) are added at checkout."
     },
     "products": {
         "loadError": "We could not load the products.",
@@ -67,6 +68,8 @@
         "empty": "Your cart is empty",
         "emptyHint": "Add some products to start shopping.",
         "browse": "Browse products",
+        "subtotal": "Subtotal",
+        "taxes": "Taxes",
         "total": "Total",
         "clear": "Clear cart",
         "checkout": "Proceed to checkout",
@@ -194,6 +197,8 @@
         "browse": "Browse products",
         "order": "Order",
         "date": "Date",
+        "subtotal": "Subtotal",
+        "taxes": "Taxes",
         "total": "Total",
         "status": "Status",
         "items": "Items",
@@ -231,6 +236,7 @@
         "tabs": {
             "overview": "Overview",
             "products": "Products",
+            "taxes": "Taxes",
             "orders": "Orders",
             "messages": "Messages"
         },
@@ -249,6 +255,7 @@
             "title": "Title",
             "category": "Category",
             "price": "Price",
+            "tax": "Tax",
             "stock": "Stock",
             "visible": "Visible",
             "actions": "Actions",
@@ -270,6 +277,8 @@
             "completed": "Completed",
             "customer": "Customer",
             "items": "Items",
+            "subtotal": "Subtotal",
+            "taxes": "Taxes",
             "total": "Total",
             "status": "Status",
             "date": "Date",
@@ -295,6 +304,19 @@
             "archive": "Archive",
             "view": "View",
             "messageDetails": "Message"
+        },
+        "taxes": {
+            "title": "Tax rates",
+            "note": "Apply a rate to every product in a category. You can still edit individual products.",
+            "category": "Category",
+            "products": "Products",
+            "currentRate": "Current rate",
+            "mixed": "Mixed",
+            "rate": "Rate (%)",
+            "apply": "Apply",
+            "applied": "Tax rate updated.",
+            "empty": "No products found.",
+            "saveError": "Could not update the tax rate."
         }
     },
     "common": {

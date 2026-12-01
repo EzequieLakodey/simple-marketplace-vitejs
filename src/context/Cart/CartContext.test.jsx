@@ -10,6 +10,7 @@ const product = {
     price: 10,
     stock: 3,
     image: "/products/placeholder.svg",
+    taxRate: 0,
 };
 
 const wrapper = ({ children }) => <CartProvider>{children}</CartProvider>;
@@ -98,5 +99,20 @@ describe("CartContext", () => {
         });
 
         expect(JSON.parse(localStorage.getItem("cart"))).toHaveLength(1);
+    });
+
+    it("calculates exclusive taxes for the cart total", () => {
+        const { result } = renderHook(() => useCart(), { wrapper });
+
+        act(() => {
+            result.current.AddItemsToCart(
+                { ...product, taxRate: 21 },
+                1
+            );
+        });
+
+        expect(result.current.cartSubtotal).toBe(10);
+        expect(result.current.cartTax).toBe(2.1);
+        expect(result.current.cartTotal).toBe(12.1);
     });
 });

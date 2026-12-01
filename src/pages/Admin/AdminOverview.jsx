@@ -29,7 +29,7 @@ const StatCard = ({ label, value }) => (
         }}>
         <Typography
             variant="h4"
-            sx={{ fontWeight: 600 }}>
+            sx={{ fontWeight: 600, whiteSpace: "pre-line" }}>
             {value}
         </Typography>
 
@@ -53,11 +53,25 @@ const AdminOverview = () => {
     const { data: orders = [] } = useAdminOrders();
     const { data: messages = [] } = useAdminMessages();
 
-    const revenue = orders
+    const revenueByCurrency = orders
         .filter(
             (order) => order.status === "paid" || order.status === "completed"
         )
-        .reduce((total, order) => total + (Number(order.total) || 0), 0);
+        .reduce((accumulator, order) => {
+            const currency = (order.currency || "usd").toUpperCase();
+            accumulator[currency] =
+                (accumulator[currency] || 0) + (Number(order.total) || 0);
+            return accumulator;
+        }, {});
+
+    const revenueLabel =
+        Object.keys(revenueByCurrency).length > 0
+            ? Object.entries(revenueByCurrency)
+                .map(([currency, total]) =>
+                    formatCurrency(total, i18n.language, currency)
+                )
+                .join("\n")
+            : formatCurrency(0, i18n.language);
     const pending = orders.filter(
         (order) => order.status !== "completed"
     ).length;
@@ -111,7 +125,7 @@ const AdminOverview = () => {
                 md={3}>
                 <StatCard
                     label={t("admin.overview.revenue")}
-                    value={formatCurrency(revenue, i18n.language)}
+                    value={revenueLabel}
                 />
             </Grid>
 

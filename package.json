@@ -15,7 +15,8 @@
     "admin:grant": "node scripts/set-admin.mjs",
     "images:download": "node scripts/download-images.mjs",
     "deploy:rules": "node scripts/deploy-rules.mjs",
-    "start": "vite"
+    "start": "vite",
+    "catalog:ars": "node scripts/update-catalog-ars.mjs"
   },
   "devDependencies": {
     "@testing-library/dom": "^9.3.4",
