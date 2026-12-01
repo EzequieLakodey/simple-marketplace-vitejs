@@ -131,6 +131,7 @@
         "city": "Ciudad",
         "postalCode": "Código postal",
         "pay": "Pagar con tarjeta",
+        "payMercadoPago": "Pagar con Mercado Pago",
         "processing": "Redirigiendo al pago seguro…",
         "error": "No pudimos iniciar el pago. Intentá de nuevo.",
         "summary": "Resumen del pedido",
@@ -140,11 +141,14 @@
         "orderId": "ID del pedido: {{id}}",
         "verifying": "Verificando tu pago…",
         "notPaid": "No pudimos confirmar el pago.",
+        "pendingTitle": "Pago pendiente",
+        "pendingMessage": "Estamos esperando la confirmación de Mercado Pago. Tu pedido aparecerá cuando se apruebe.",
         "cancelTitle": "Checkout cancelado",
         "cancelMessage": "El pago fue cancelado. Tu carrito sigue disponible.",
         "backToCart": "Volver al carrito",
         "continueShopping": "Seguir comprando",
-        "secureNote": "Los pagos se procesan con Stripe en modo test."
+        "secureNote": "Los pagos se procesan con Stripe en modo test.",
+        "mpNote": "Los pagos se procesan con Mercado Pago en modo test."
     },
     "footer": {
         "tagline": "Un e-commerce de portfolio construido con React, Vite, Material UI y Firebase.",

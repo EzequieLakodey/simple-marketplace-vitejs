@@ -33,6 +33,7 @@ export default function handler(req, res) {
                 process.env.STRIPE_SECRET_KEY || process.env.STRIPE_API
             ),
             stripeWebhook: Boolean(process.env.STRIPE_WEBHOOK_SECRET),
+            mercadopago: Boolean(process.env.MP_ACCESS_TOKEN),
             firebaseServiceAccount: serviceAccountValid,
             firebaseServiceAccountConfigured: Boolean(rawServiceAccount),
             upstash: Boolean(upstashUrl && upstashToken),

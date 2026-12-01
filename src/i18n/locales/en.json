@@ -131,6 +131,7 @@
         "city": "City",
         "postalCode": "Postal code",
         "pay": "Pay with card",
+        "payMercadoPago": "Pay with Mercado Pago",
         "processing": "Redirecting to secure payment…",
         "error": "We could not start the payment. Please try again.",
         "summary": "Order summary",
@@ -140,11 +141,14 @@
         "orderId": "Order ID: {{id}}",
         "verifying": "Verifying your payment…",
         "notPaid": "We could not confirm the payment.",
+        "pendingTitle": "Payment pending",
+        "pendingMessage": "We are waiting for Mercado Pago to confirm your payment. Your order will appear once approved.",
         "cancelTitle": "Checkout cancelled",
         "cancelMessage": "Your payment was cancelled. Your cart is still available.",
         "backToCart": "Back to cart",
         "continueShopping": "Continue shopping",
-        "secureNote": "Payments are processed by Stripe in test mode."
+        "secureNote": "Payments are processed by Stripe in test mode.",
+        "mpNote": "Payments are processed by Mercado Pago in test mode."
     },
     "footer": {
         "tagline": "A portfolio e-commerce built with React, Vite, Material UI and Firebase.",

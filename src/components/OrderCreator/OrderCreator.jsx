@@ -95,7 +95,7 @@ const OrderCreator = () => {
         setError("");
 
         try {
-            const response = await fetch("/api/create-checkout-session", {
+            const response = await fetch("/api/create-mp-preference", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
@@ -110,11 +110,11 @@ const OrderCreator = () => {
 
             const data = await response.json();
 
-            if (!response.ok || !data.url) {
+            if (!response.ok || !data.init_point) {
                 throw new Error(data.error || "Checkout failed");
             }
 
-            window.location.assign(data.url);
+            window.location.assign(data.init_point);
         } catch (checkoutError) {
             setError(
                 checkoutError.message === "Checkout failed"
@@ -278,14 +278,14 @@ const OrderCreator = () => {
                                     sx={{ gridColumn: { sm: "1 / -1" } }}>
                                     {isSubmitting
                                         ? t("checkout.processing")
-                                        : t("checkout.pay")}
+                                        : t("checkout.payMercadoPago")}
                                 </Button>
 
                                 <Typography
                                     variant="caption"
                                     color="text.secondary"
                                     sx={{ gridColumn: { sm: "1 / -1" } }}>
-                                    {t("checkout.secureNote")}
+                                    {t("checkout.mpNote")}
                                 </Typography>
                             </Box>
                         )}

@@ -32,7 +32,7 @@ A modern e-commerce demo built as a portfolio project with **React 18**, **Vite*
 
 ## About
 
-Simple Marketplace is a full e-commerce experience: a Firestore catalog, search and filters, authentication (email/password and Google), a persistent cart, a Stripe Checkout flow with orders stored in Firestore, an admin panel, and a contact inbox with rate limiting.
+Simple Marketplace is a full e-commerce experience: a Firestore catalog, search and filters, authentication (email/password and Google), a persistent cart, a **Mercado Pago Checkout Pro** flow (ARS) with orders stored in Firestore, an admin panel, and a contact inbox with rate limiting. Stripe endpoints remain available for USD/legacy use.
 
 The project is intentionally focused on the frontend plus a small serverless layer for payments and contact. It is not a production business; it is a showcase of architecture, UX and code quality.
 
@@ -59,7 +59,7 @@ The project is intentionally focused on the frontend plus a small serverless lay
 - **Authentication** with Firebase Auth: email/password and **Google**.
 - **Protected routes** for account, orders and checkout.
 - **Order history** at `/orders` with item details and status.
-- **Stripe Checkout** (test mode) with server-side price validation.
+- **Mercado Pago Checkout Pro** (ARS, test mode) with server-side price validation and tax line. Stripe endpoints remain for USD/legacy.
 - **Orders** stored in Firestore after the payment is verified.
 
 **Admin panel** (`/admin`, admin role required)
@@ -81,7 +81,7 @@ The project is intentionally focused on the frontend plus a small serverless lay
 | Data fetching | TanStack React Query v4                       |
 | Forms         | Formik + Yup                                  |
 | Backend       | Firebase (Firestore + Authentication)         |
-| Payments      | Stripe Checkout (Vercel serverless functions) |
+| Payments      | Mercado Pago Checkout Pro (ARS) + Stripe (optional/legacy) |
 | Rate limiting | Upstash Redis + Ratelimit                     |
 | i18n          | i18next + react-i18next                       |
 | Tooling       | ESLint, Sass, Firebase Admin SDK (scripts)    |
@@ -91,6 +91,9 @@ The project is intentionally focused on the frontend plus a small serverless lay
 ```
 .
 ├── api/                      # Vercel serverless functions
+│   ├── create-mp-preference.js
+│   ├── verify-mp-payment.js
+│   ├── mp-webhook.js
 │   ├── create-checkout-session.js
 │   ├── verify-session.js
 │   ├── stripe-webhook.js
@@ -98,6 +101,8 @@ The project is intentionally focused on the frontend plus a small serverless lay
 │   └── health.js
 ├── lib/                      # Shared server-side helpers
 │   ├── firebaseAdmin.js
+│   ├── checkout.js
+│   ├── mercadopago.js
 │   └── finalizeOrder.js
 ├── docs/screenshots/         # README screenshots
 ├── public/
@@ -176,6 +181,10 @@ VITE_FIREBASE_APP_ID=
 # Server-side only (never prefix with VITE_)
 STRIPE_SECRET_KEY=
 STRIPE_WEBHOOK_SECRET=
+
+# Mercado Pago (primary, ARS)
+MP_ACCESS_TOKEN=
+MP_SANDBOX=true
 PUBLIC_SITE_URL=
 
 # Contact form
@@ -254,8 +263,9 @@ The app is deployed on **Vercel**:
 2. Install command: `npm install`. Build command: `npm run build`.
 3. Add the environment variables in **Production** and **Preview**:
     - all `VITE_FIREBASE_*`
-    - `STRIPE_SECRET_KEY`
-    - `STRIPE_WEBHOOK_SECRET` (from the Stripe event destination)
+    - `STRIPE_SECRET_KEY` (optional/legacy)
+    - `STRIPE_WEBHOOK_SECRET` (optional/legacy)
+    - `MP_ACCESS_TOKEN` and `MP_SANDBOX=true` for Mercado Pago test mode
     - `PUBLIC_SITE_URL` (e.g. `https://simple-marketplace-tyyp.vercel.app`)
     - `FIREBASE_SERVICE_ACCOUNT` (the **full JSON** of the service account, not the client email) for the contact form and checkout
     - `KV_REST_API_URL` and `KV_REST_API_TOKEN` for rate limiting
@@ -266,17 +276,25 @@ The app is deployed on **Vercel**:
 >
 > `GET /api/health` reports which integrations are configured (booleans only, no secrets).
 
-### Payment flow
+### Payment flow (Mercado Pago)
 
-1. The checkout form posts the cart to `POST /api/create-checkout-session`.
-2. The function validates prices against Firestore, calculates **subtotal + 21% VAT + total**, creates a **pending order** and then a Stripe Checkout Session (ARS) with a `Taxes` line item.
-3. Stripe redirects back to `/checkout/success?session_id=...`.
-4. `/api/verify-session` confirms the payment and calls the same idempotent finalizer used by the webhook.
-5. `POST /api/stripe-webhook` verifies the Stripe signature and finalizes the order: creates `orders/{orderId}`, decrements stock in a transaction and deletes the pending order.
+1. The checkout form posts the cart to `POST /api/create-mp-preference`.
+2. The function validates prices, calculates **subtotal + 21% VAT + total**, creates a pending order and a Mercado Pago preference (with an `Impuestos` line item).
+3. Mercado Pago redirects back to `/checkout/success?provider=mercadopago&payment_id=...&external_reference=...`.
+4. `/api/verify-mp-payment` fetches the payment, finalizes the order and decrements stock (idempotent).
+5. `POST /api/mp-webhook` is the backup path: it fetches the payment by ID and runs the same idempotent finalizer. Pending payments show a “Payment pending” screen.
 
-Both paths are idempotent: if the order already exists, stock is not decremented again. The handler supports **Thin** and **Snapshot** payload styles.
+Stripe endpoints (`create-checkout-session`, `verify-session`, `stripe-webhook`) remain for USD/legacy use. Note: on this Stripe account ARS card payments are declined by Stripe; Mercado Pago handles ARS.
 
-### Stripe webhook setup
+### Mercado Pago setup
+
+1. Create an application in the Mercado Pago developer panel and copy the **test Access Token**.
+2. Add `MP_ACCESS_TOKEN` and `MP_SANDBOX=true` to Vercel (Production/Preview) and `.env`.
+3. Use test users and Mercado Pago test cards.
+4. The webhook URL is sent in the preference (`notification_url`), so no extra dashboard setup is required.
+5. Set `MP_SANDBOX=false` (or remove it) when switching to production credentials.
+
+### Stripe webhook setup (optional/legacy)
 
 Create an event destination in **Test mode** with:
 
@@ -299,6 +317,7 @@ Copy the signing secret (`whsec_...`) into Vercel as `STRIPE_WEBHOOK_SECRET` and
 - [x] Reviews and wishlist.
 - [x] Stripe webhook and transactional stock decrement.
 - [x] Per-product taxes (21% VAT exclusive) and ARS pricing.
+- [x] Mercado Pago Checkout Pro (ARS) with webhook and idempotent finalization.
 - [ ] Product image upload (Firebase Storage requires the Blaze plan; image URLs are supported).
 
 ## License
